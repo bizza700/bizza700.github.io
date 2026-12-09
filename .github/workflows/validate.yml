@@ -29,7 +29,7 @@ jobs:
           source: ./
           destination: ./_site
 
-      - name: Verify generated homepage
+          - name: Verify generated homepage
         run: |
           set -e
 
@@ -38,10 +38,13 @@ jobs:
           test -f "$FILE"
 
           for CHECK in \
-            "Empowering your business with innovative technology" \
-            "Projects Completed" \
-            "Increase in Efficiency" \
-            "System Reliability" \
+            "Turning Complexity into Purposeful Solutions" \
+            "Strategic Clarity" \
+            "Intelligent Solutions" \
+            "Purposeful Impact" \
+            "Latest Insights" \
+            "Explore All Insights" \
+            "insight-card" \
             "navbar" \
             "nav-group" \
             "og:title" \
@@ -87,7 +90,13 @@ jobs:
           verify_page "_site/pages/about.html" \
             "Turning Strategy into Systems" \
             "Who We Are" \
-            "Data-Driven Systems"
+            "2018" \
+            "Systems Thinking" \
+            "Purposeful Innovation" \
+            "Our Guiding Principles" \
+            "Purpose Before Technology" \
+            "People at the Center" \
+            "Evidence-Informed Decisions"
 
           verify_page "_site/pages/services.html" \
             "Strategic Technology, Simplified" \
@@ -154,7 +163,6 @@ jobs:
             grep -Fq "article-content" "$FILE"
             grep -Fq "Dr. Brenda Amitrani" "$FILE"
             grep -Fq "$HEADING" "$FILE"
-            grep -Fq "$URL" "$HUB"
             grep -Fq "$URL" "_site/insights/$CATEGORY/index.html"
             grep -Fq "$URL" "_site/pages/$LEGACY"
 

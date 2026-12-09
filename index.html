@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Empowering Innovation
-description: Advanced Bytes helps leaders streamline operations through people-centered, innovative technology solutions.
+description: "Advanced Bytes connects strategy, governance, data, and technology to help organizations turn complex challenges into purposeful solutions."
 author: Advanced Bytes LLC
 permalink: /
 ---
@@ -10,14 +10,14 @@ permalink: /
 
 <section class="hero">
 
-  <div class="tag">TECHNOLOGY STRATEGY</div>
+  <div class="tag">STRATEGY | GOVERNANCE | TECHNOLOGY</div>
 
-  <h1>Empowering your business with innovative technology</h1>
+  <h1>Turning Complexity into Purposeful Solutions</h1>
 
   <p class="subtitle">
-    From strategic systems design to automated workflows,
-    we help leaders unlock efficiency through practical,
-    people-centered technology.
+    Connecting strategy, leadership, data, and technology
+    to help organizations navigate complexity and build
+    systems that support meaningful outcomes.
   </p>
 
   <a href="{{ '/pages/services.html' | relative_url }}" class="button">
@@ -26,40 +26,69 @@ permalink: /
 
 </section>
 
-<!-- Performance Metrics Section -->
+<!-- Value Proposition Section -->
 
 <section class="metrics">
 
   <div class="card" data-aos="fade-up" data-aos-delay="200">
 
-    <h2>50+</h2>
-    <p>Projects Completed</p>
+    <h2>Strategic Clarity</h2>
+
+    <p>Turning complex challenges into clear direction.</p>
 
     <img
-      src="{{ '/assets/icons/gear-icon.png' | relative_url }}"
-      alt="Gear Icon">
+      src="{{ '/assets/icons/strategy-icon.png' | relative_url }}"
+      alt="">
 
   </div>
 
   <div class="card" data-aos="fade-up" data-aos-delay="200">
 
-    <h2>95%</h2>
-    <p>Increase in Efficiency</p>
+    <h2>Intelligent Solutions</h2>
+
+    <p>Connecting data, technology, and informed decision-making.</p>
 
     <img
-      src="{{ '/assets/icons/efficiency-icon.png' | relative_url }}"
-      alt="Efficiency Icon">
+      src="{{ '/assets/icons/datadriven-icon.png' | relative_url }}"
+      alt="">
 
   </div>
 
   <div class="card" data-aos="fade-up" data-aos-delay="200">
 
-    <h2>99.9%</h2>
-    <p>System Reliability</p>
+    <h2>Purposeful Impact</h2>
+
+    <p>Designing systems that support meaningful, sustainable outcomes.</p>
 
     <img
       src="{{ '/assets/icons/reliability-icon.png' | relative_url }}"
-      alt="Reliability Icon">
+      alt="">
+
+  </div>
+
+</section>
+
+<!-- Latest Insights Section -->
+
+<section class="about-section">
+
+  <h2>Latest Insights</h2>
+
+  <p>
+    Perspectives, research, and analysis on governance,
+    educational leadership, accountability, technology,
+    and policy developments.
+  </p>
+
+  {% assign latest_articles = site.posts | slice: 0, 3 %}
+
+  {% include article-list.html articles=latest_articles %}
+
+  <div class="article-navigation">
+
+    <a href="{{ '/insights/' | relative_url }}" class="button">
+      Explore All Insights
+    </a>
 
   </div>
 
