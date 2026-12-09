@@ -1,4 +1,4 @@
-﻿---
+---
 layout: article
 title: "Publishing System Validation"
 subtitle: "Advanced Bytes publishing infrastructure test"

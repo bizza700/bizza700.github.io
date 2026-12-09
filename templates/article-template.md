@@ -1,4 +1,4 @@
-﻿---
+---
 layout: article
 title: "Article Title"
 subtitle: "Optional supporting subtitle"
