@@ -144,7 +144,10 @@ jobs:
 
       - name: Verify Insights publishing system
         run: |
-          set -e
+          set -ex
+
+          echo "Generated Insights files:"
+          find _site/insights -type f | sort
 
           HUB="_site/insights/index.html"
           ARTICLE="_site/insights/legislative-updates/2026/12/08/publishing-system-validation/index.html"
