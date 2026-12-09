@@ -31,6 +31,8 @@ jobs:
 
       - name: Verify generated homepage
         run: |
+          set -e
+
           FILE="_site/index.html"
 
           test -f "$FILE"
@@ -40,6 +42,9 @@ jobs:
             "Projects Completed" \
             "Increase in Efficiency" \
             "System Reliability" \
+            "navbar" \
+            "nav-group" \
+            "og:title" \
             "newsletter-form" \
             "assets/css/style.css" \
             "assets/icons/AB_logo.png" \
