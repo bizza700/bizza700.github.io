@@ -1,0 +1,45 @@
+﻿{% assign articles = include.articles %}
+
+{% if articles.size > 0 %}
+
+  <div class="insights-list">
+
+    {% for post in articles %}
+
+      <article class="about-card insight-card">
+
+        <div class="insight-card-meta">
+          {{ post.categories.first | replace: '-', ' ' | upcase }}
+          |
+          {{ post.date | date: "%B %d, %Y" }}
+        </div>
+
+        <h3>
+          <a href="{{ post.url | relative_url }}">
+            {{ post.title | escape }}
+          </a>
+        </h3>
+
+        {% if post.description %}
+          <p>{{ post.description | escape }}</p>
+        {% elsif post.subtitle %}
+          <p>{{ post.subtitle | escape }}</p>
+        {% else %}
+          <p>{{ post.excerpt | strip_html | truncatewords: 35 | escape }}</p>
+        {% endif %}
+
+        <a href="{{ post.url | relative_url }}" class="insight-read-more">
+          Read Article
+        </a>
+
+      </article>
+
+    {% endfor %}
+
+  </div>
+
+{% else %}
+
+  <p>New publications will be available soon.</p>
+
+{% endif %}

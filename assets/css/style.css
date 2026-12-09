@@ -647,6 +647,72 @@ footer {
 
 }
 
+/* ==================================================
+   INSIGHTS PUBLISHING HUB
+   ================================================== */
+
+.insights-hero {
+  height: auto;
+  min-height: auto;
+  padding: 100px 24px 48px;
+}
+
+.insights-category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-lg);
+}
+
+.insights-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.insight-card {
+  padding: var(--space-xl);
+}
+
+.insight-card-meta {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  margin-bottom: var(--space-md);
+}
+
+.insights-category-grid h3 a,
+.insight-card h3 a {
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.insight-read-more {
+  display: inline-block;
+  color: var(--color-gold);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  margin-top: var(--space-md);
+}
+
+.insight-read-more:hover,
+.insight-card h3 a:hover,
+.insights-category-grid h3 a:hover {
+  text-decoration: underline;
+  color: var(--color-gold-hover);
+}
+
+@media (max-width: 768px) {
+
+  .insights-hero {
+    padding: 64px 20px 32px;
+  }
+
+  .insight-card {
+    padding: var(--space-lg);
+  }
+
+}
+
 /*
 .contact-form {
   background-color: #000;

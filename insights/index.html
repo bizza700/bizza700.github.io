@@ -1,0 +1,62 @@
+﻿---
+layout: default
+title: Insights
+description: Legislative intelligence, governance, leadership, accountability, and education policy insights from Advanced Bytes.
+author: Advanced Bytes LLC
+permalink: /insights/
+---
+
+<div class="hero insights-hero">
+
+  <div class="tag">INSIGHTS & INTELLIGENCE</div>
+
+  <h1>Advanced Bytes Insights</h1>
+
+  <p class="subtitle">
+    Research, analysis, and perspectives for informed
+    governance, leadership, and decision-making.
+  </p>
+
+</div>
+
+<section class="about-section">
+
+  <h2>Explore by Topic</h2>
+
+  <div class="insights-category-grid">
+
+    {% for category in site.data.insight_categories %}
+
+      {% assign category_url = '/insights/' | append: category.slug | append: '/' %}
+
+      <div class="about-card">
+
+        <h3>
+          <a href="{{ category_url | relative_url }}">
+            {{ category.title | escape }}
+          </a>
+        </h3>
+
+        <p>{{ category.description | escape }}</p>
+
+        <a href="{{ category_url | relative_url }}" class="insight-read-more">
+          Explore Publications
+        </a>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+<section class="about-section">
+
+  <h2>Latest Publications</h2>
+
+  {% assign latest_articles = site.posts | slice: 0, 12 %}
+
+  {% include article-list.html articles=latest_articles %}
+
+</section>

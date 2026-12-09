@@ -1,0 +1,31 @@
+﻿---
+layout: default
+---
+
+{% assign category = site.data.insight_categories | where: "slug", page.category_slug | first %}
+
+<div class="hero insights-hero">
+
+  <div class="tag">ADVANCED BYTES INSIGHTS</div>
+
+  <h1>{{ category.title | escape }}</h1>
+
+  <p class="subtitle">
+    {{ category.description | escape }}
+  </p>
+
+</div>
+
+<section class="about-section">
+
+  <a href="{{ '/insights/' | relative_url }}">
+    Return to All Insights
+  </a>
+
+  <h2>Publications</h2>
+
+  {% assign category_articles = site.categories[page.category_slug] %}
+
+  {% include article-list.html articles=category_articles %}
+
+</section>
