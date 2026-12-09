@@ -30,7 +30,28 @@ jobs:
           destination: ./_site
 
       - name: Verify generated homepage
-        run: test -f _site/index.html
+        run: |
+          FILE="_site/index.html"
+
+          test -f "$FILE"
+
+          for CHECK in \
+            "Empowering your business with innovative technology" \
+            "Projects Completed" \
+            "Increase in Efficiency" \
+            "System Reliability" \
+            "newsletter-form" \
+            "assets/css/style.css" \
+            "assets/icons/AB_logo.png" \
+            "assets/scripts/newsletter.js"
+          do
+            if grep -Fq "$CHECK" "$FILE"; then
+              echo "PASS: $CHECK"
+            else
+              echo "FAIL: $CHECK"
+              exit 1
+            fi
+          done
 
       - name: Verify reusable layout
         run: |
