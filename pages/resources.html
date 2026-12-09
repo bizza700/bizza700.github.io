@@ -1,36 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Resources offered by Advanced Bytes to streamline and innovate your technology operations." />
-  <meta name="author" content="Advanced Bytes LLC">
-  <title>Resources | Advanced Bytes</title>
-  <link rel="icon" href="../favicon.ico" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />  <!-- Adds scroll animations -->
-  <link href="../assets/css/style.css" rel="stylesheet">
-</head>
+---
+layout: default
+title: Resources
+description: "Resources offered by Advanced Bytes to streamline and innovate your technology operations."
+author: Advanced Bytes LLC
+permalink: /pages/resources.html
+---
 
-<body>
-
-<!-- Header Section-->
-  <header class="navbar">
-    <div class="logo">
-      <img src="../assets/icons/AB_logo.png" alt="Advanced Bytes Logo" />
-      Advanced Bytes
-    </div>
-    <div class="nav-group">
-      <nav>
-        <a href="../index.html">Home</a>
-        <a href="../pages/about.html">About</a>
-        <a href="../pages/blog.html">Blog</a>
-        <a href="../pages/services.html">Services</a>
-        <a href="#" class="active">Resources</a>
-      </nav>
-      <a href="../pages/contact.html" class="button">Contact Us</a>
-    </div>
-  </header>
 <!-- Content Section -->
 <div class="hero">
   <div class="tag">RESOURCES</div>
@@ -62,13 +37,13 @@
         <div class="about-card">
       <h3>SharePoint Board Portal</h3>
       <p>A centralized document tool for managing board meeting materials.(Access Required)</p>
-      <a href="https://advancedbytesllc.sharepoint.com/sites/RGVHCC" target="_blank">View Portal</a>
+      <a href="https://advancedbytesllc.sharepoint.com/sites/RGVHCC" target="_blank" rel="noopener noreferrer">View Portal</a>
     </div>
   
     <div class="about-card">
       <h3>AskMeTEA 2026</h3>
       <p>A GPT assistant trained on the TEA 2026 Accountability Manual.</p>
-      <a href="https://chatgpt.com/g/g-687e7c8f00348191ac6efcaad1d5dd49-askmetea-2026" target="_blank">Launch GPT</a>
+      <a href="https://chatgpt.com/g/g-687e7c8f00348191ac6efcaad1d5dd49-askmetea-2026" target="_blank" rel="noopener noreferrer">Launch GPT</a>
     </div>
   <!--
     <div class="about-card">
@@ -87,17 +62,17 @@
     <div class="about-card">
       <h3>Education Bills of the 89th TX Legislature</h3>
       <p>A plain-language guide to major policy changes.</p>
-      <a href="https://a.co/d/c7sKsE3" target="_blank">Buy on Amazon</a>
+      <a href="https://a.co/d/c7sKsE3" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
     </div>
     <div class="about-card">
       <h3>Purpose Journal</h3>
       <p>For Visionaries Who Build, Reflect, and Serve (Engineering Concepts)</p>
-      <a href="https://a.co/d/4cjemj8"target="_blank">Buy on Amazon</a>
+      <a href="https://a.co/d/4cjemj8" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
     </div>
     <div class="about-card">
       <h3>Impact Planner</h3>
       <p>For Visionaries Who Build, Reflect, and Serve</p>
-      <a href="https://a.co/d/03OO9tT"target="_blank">Buy on Amazon</a>
+      <a href="https://a.co/d/03OO9tT" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
     </div>
   </div>
 </section>
@@ -109,73 +84,17 @@
     <div class="about-card">
       <h3>How Systems Thinking From Engineering Transforms the Way We Understand Learning</h3>
       <p>The Quiet Thread That Connected Engineering and Education All Along</p>
-      <a href="../pages/b1125a.html">Read Article</a>
+      <a href="{{ '/pages/b1125a.html' | relative_url }}">Read Article</a>
     </div>
     <div class="about-card">
       <h3>A Path Forward for Education Leadership</h3>
-      <p>Education Is a System, and Systems Thinking Is the Lens We’ve Been Missin</p>
-      <a href="../pages/b1125b.html">Read Article</a>
+      <p>Education Is a System, and Systems Thinking Is the Lens We’ve Been Missing</p>
+      <a href="{{ '/pages/b1125b.html' | relative_url }}">Read Article</a>
     </div>
     <div class="about-card">
       <h3>Purposeful System Design</h3>
       <p>Assessment Is Not the Problem, It Is the Feedback Loop That Keeps the System Honest</p>
-      <a href="../pages/b1125c.html">Read Articlen</a>
+      <a href="{{ '/pages/b1125c.html' | relative_url }}">Read Article</a>
     </div>
   </div>
 </section>
-
-<!-- Footer Section-->
-  <footer>
-    <div class="footer-column">
-      <div class="footer-logo">
-        <img src="../assets/icons/AB_logo.png" alt="AdvBytes Logo">
-        Advanced Bytes
-      </div>
-    </div>
-    <div class="footer-column">
-      <h4>Explore</h4>
-      <a href="../index.html">Home</a>
-      <a href="../pages/about.html">About</a>
-      <a href="../pages/blog.html">Blog</a>
-      <a href="../pages/services.html">Services</a>
-      <a href="#"class="active">Resources</a>
-      <a href="../pages/contact.html">Contact</a>
-    </div>
-    <div class="footer-column">
-      <h4>Connect</h4>
-      <a href="https://www.facebook.com/advancedbytes">Facebook</a>
-      <a href="https://x.com/AdvancedBytes">-X-</a>
-    </div>
-    <div class="footer-column newsletter">
-      <h4>Newsletter</h4>
-      <label for="newsletter-email">Stay updated</label>
-    <!-- Newsletter Form -->
-    <form id="newsletter-form">
-      <input type="email" id="newsletter-email" placeholder="Enter your email" required />
-    <button type="submit" class="button">Subscribe</button>
-    </form>
-
-    <!-- Pop-up message -->
-    <div id="subscribe-popup" style="display: none; position: fixed; bottom: 30px; right: 30px; background: #285333; color: white; padding: 12px 18px; border-radius: 8px; font-weight: 500; box-shadow: 0 4px 6px rgba(0,0,0,0.2); z-index: 1000;">
-      🎉 Thank you for subscribing!
-    </div>
-
-
-    </div>
-    <div class="footer-bottom">
-      © 2025 Advanced Bytes. All rights reserved.
-    </div>
-  </footer>
-  
-<!-- Scroll Animations script reference-->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  AOS.init();
-</script>
-
-<script src="../assets/scripts/newsletter.js"></script>
-
-  
-</body>
-</html>
-

@@ -85,7 +85,63 @@ jobs:
           done
 
           exit "$FAILED"
-          
+
+      - name: Verify migrated business pages
+        run: |
+          set -e
+
+          verify_page() {
+            FILE="$1"
+            shift
+
+            test -f "$FILE"
+
+            for CHECK in \
+              "newsletter-form" \
+              "assets/css/style.css" \
+              "assets/icons/AB_logo.png" \
+              "assets/scripts/newsletter.js" \
+              "$@"
+            do
+              if grep -Fq "$CHECK" "$FILE"; then
+                echo "PASS: $FILE | $CHECK"
+              else
+                echo "FAIL: $FILE | $CHECK"
+                exit 1
+              fi
+            done
+          }
+
+          verify_page "_site/pages/about.html" \
+            "Turning Strategy into Systems" \
+            "Who We Are" \
+            "Data-Driven Systems"
+
+          verify_page "_site/pages/services.html" \
+            "Strategic Technology, Simplified" \
+            "Platform Enablement" \
+            "assets/icons/strategy-icon.png" \
+            "assets/icons/datadriven-icon.png" \
+            "assets/icons/platform-icon.png"
+
+          verify_page "_site/pages/resources.html" \
+            "SharePoint Board Portal" \
+            "AskMeTEA 2026" \
+            "Published Books" \
+            "Articles" \
+            "advancedbytesllc.sharepoint.com" \
+            "chatgpt.com/g/" \
+            "a.co/d/" \
+            "pages/b1125a.html" \
+            "pages/b1125b.html" \
+            "pages/b1125c.html"
+
+          verify_page "_site/pages/contact.html" \
+            "Advanced Bytes Contact Form" \
+            "forms.office.com"
+
+          echo "PASS: All business pages validated."
+
       - name: Upload website build
         uses: actions/upload-artifact@v5
         with:
