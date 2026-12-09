@@ -1,0 +1,40 @@
+name: Validate Advanced Bytes Website
+
+on:
+  push:
+    branches:
+      - development
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Jekyll Build Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build website with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Verify generated homepage
+        run: test -f _site/index.html
+
+      - name: Upload website build
+        uses: actions/upload-artifact@v4
+        with:
+          name: advanced-bytes-preview
+          path: _site/
+          retention-days: 7

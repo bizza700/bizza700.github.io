@@ -1,0 +1,61 @@
+<footer>
+
+  <div class="footer-column">
+    <div class="footer-logo">
+      <img src="{{ '/assets/icons/AB_logo.png' | relative_url }}" alt="Advanced Bytes Logo">
+      Advanced Bytes
+    </div>
+  </div>
+
+  <div class="footer-column">
+    <h4>Explore</h4>
+
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="{{ '/pages/about.html' | relative_url }}">About</a>
+    <a href="{{ '/pages/services.html' | relative_url }}">Services</a>
+    <a href="{{ '/pages/blog.html' | relative_url }}">Insights</a>
+    <a href="{{ '/pages/resources.html' | relative_url }}">Resources</a>
+    <a href="{{ '/pages/contact.html' | relative_url }}">Contact</a>
+
+  </div>
+
+  <div class="footer-column">
+    <h4>Connect</h4>
+
+    <a href="https://www.facebook.com/advancedbytes">Facebook</a>
+    <a href="https://x.com/AdvancedBytes">X</a>
+
+  </div>
+
+  <div class="footer-column newsletter">
+
+    <h4>Newsletter</h4>
+
+    <label for="newsletter-email">Stay updated</label>
+
+    <form id="newsletter-form">
+
+      <input
+        type="email"
+        id="newsletter-email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required>
+
+      <button type="submit">Subscribe</button>
+
+    </form>
+
+    <div id="subscribe-popup"
+         role="status"
+         style="display:none; position:fixed; bottom:30px; right:30px; background:#285333; color:white; padding:12px 18px; border-radius:8px; z-index:1000;">
+      Thank you for subscribing!
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    &copy; {{ site.time | date: '%Y' }} Advanced Bytes. All rights reserved.
+  </div>
+
+</footer>

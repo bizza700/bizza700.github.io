@@ -1,0 +1,45 @@
+<header class="navbar">
+
+  <a class="logo" href="{{ '/' | relative_url }}" style="text-decoration: none;">
+    <img src="{{ '/assets/icons/AB_logo.png' | relative_url }}" alt="Advanced Bytes Logo">
+    Advanced Bytes
+  </a>
+
+  <div class="nav-group">
+
+    <nav aria-label="Main navigation">
+
+      <a href="{{ '/' | relative_url }}"
+         {% if page.url == '/' %}class="active"{% endif %}>
+        Home
+      </a>
+
+      <a href="{{ '/pages/about.html' | relative_url }}"
+         {% if page.url == '/pages/about.html' %}class="active"{% endif %}>
+        About
+      </a>
+
+      <a href="{{ '/pages/services.html' | relative_url }}"
+         {% if page.url == '/pages/services.html' %}class="active"{% endif %}>
+        Services
+      </a>
+
+      <a href="{{ '/pages/blog.html' | relative_url }}"
+         {% if page.url contains '/insights/' or page.url == '/pages/blog.html' %}class="active"{% endif %}>
+        Insights
+      </a>
+
+      <a href="{{ '/pages/resources.html' | relative_url }}"
+         {% if page.url == '/pages/resources.html' %}class="active"{% endif %}>
+        Resources
+      </a>
+
+    </nav>
+
+    <a href="{{ '/pages/contact.html' | relative_url }}" class="button">
+      Contact Us
+    </a>
+
+  </div>
+
+</header>

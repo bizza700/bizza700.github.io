@@ -1,0 +1,53 @@
+---
+layout: default
+---
+
+<article class="insight-article">
+
+  <div class="hero">
+
+    <div class="tag">
+      {{ page.category | default: page.categories.first | default: 'Insights' | replace: '-', ' ' | upcase }}
+    </div>
+
+    <h1>{{ page.title | escape }}</h1>
+
+    {% if page.subtitle %}
+      <p class="subtitle">
+        {{ page.subtitle | escape }}
+      </p>
+    {% endif %}
+
+    <div class="article-meta">
+
+      {% if page.author %}
+        <span>{{ page.author | escape }}</span>
+      {% endif %}
+
+      {% if page.date %}
+        <span>
+          <time datetime="{{ page.date | date_to_xmlschema }}">
+            {{ page.date | date: "%B %d, %Y" }}
+          </time>
+        </span>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+  <section class="about-section article-content">
+
+    {{ content }}
+
+    <div class="article-navigation">
+
+      <a href="{{ '/pages/blog.html' | relative_url }}" class="button">
+        Return to Insights
+      </a>
+
+    </div>
+
+  </section>
+
+</article>
