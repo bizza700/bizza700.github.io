@@ -34,13 +34,37 @@ jobs:
 
       - name: Verify reusable layout
         run: |
-          test -f _site/pages/layout-test.html
-          grep -q 'Shared Component Validation' _site/pages/layout-test.html
-          grep -q 'newsletter-form' _site/pages/layout-test.html
-          grep -q 'assets/css/style.css' _site/pages/layout-test.html
-          grep -q 'assets/icons/AB_logo.png' _site/pages/layout-test.html
-          grep -q 'assets/scripts/newsletter.js' _site/pages/layout-test.html
+          set -x
 
+          echo "Locating generated test page..."
+          find _site -iname "*layout-test*"
+
+          FILE="_site/pages/layout-test.html"
+
+          if [ ! -f "$FILE" ]; then
+            echo "ERROR: Test page not found."
+            exit 1
+          fi
+
+          FAILED=0
+
+          for CHECK in \
+            "Shared Component Validation" \
+            "newsletter-form" \
+            "assets/css/style.css" \
+            "assets/icons/AB_logo.png" \
+            "assets/scripts/newsletter.js"
+          do
+            if grep -Fq "$CHECK" "$FILE"; then
+              echo "PASS: $CHECK"
+            else
+              echo "FAIL: $CHECK"
+              FAILED=1
+            fi
+          done
+
+          exit "$FAILED"
+          
       - name: Upload website build
         uses: actions/upload-artifact@v5
         with:
