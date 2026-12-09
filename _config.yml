@@ -1,0 +1,30 @@
+# Advanced Bytes Website Configuration
+
+title: Advanced Bytes
+description: Governance, technology, and performance solutions.
+url: "https://www.advbytes.com"
+baseurl: ""
+
+# Site Settings
+lang: en-US
+timezone: America/Chicago
+encoding: utf-8
+
+# Publishing Settings
+markdown: kramdown
+permalink: /insights/:categories/:year/:month/:day/:title/
+
+# Build Settings
+exclude:
+  - README.md
+  - templates
+  - archive
+
+# Default Article Settings
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
+      author: "Dr. Brenda Amitrani"
