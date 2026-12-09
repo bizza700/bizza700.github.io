@@ -144,13 +144,9 @@ jobs:
 
       - name: Verify Insights publishing system
         run: |
-          set -ex
-
-          echo "Generated Insights files:"
-          find _site/insights -type f | sort
+          set -e
 
           HUB="_site/insights/index.html"
-          ARTICLE="_site/insights/legislative-updates/2026/12/08/publishing-system-validation/index.html"
 
           test -f "$HUB"
 
@@ -171,44 +167,67 @@ jobs:
             echo "PASS: Category $CATEGORY"
           done
 
-          test -f "$ARTICLE"
+          verify_article() {
+            CATEGORY="$1"
+            SLUG="$2"
+            LEGACY="$3"
+            HEADING="$4"
 
-          grep -Fq "Publishing System Validation" "$ARTICLE"
-          grep -Fq "Publishing Validation" "$ARTICLE"
-          grep -Fq "Dr. Brenda Amitrani" "$ARTICLE"
-          grep -Fq "article-content" "$ARTICLE"
+            URL="/insights/$CATEGORY/2025/11/30/$SLUG/"
+            FILE="_site${URL}index.html"
 
-          echo "PASS: Article generation"
+            test -f "$FILE"
 
-          grep -Fq "Publishing System Validation" "$HUB"
+            grep -Fq "article-content" "$FILE"
+            grep -Fq "Dr. Brenda Amitrani" "$FILE"
+            grep -Fq "$HEADING" "$FILE"
+            grep -Fq "$URL" "$HUB"
+            grep -Fq "$URL" "_site/insights/$CATEGORY/index.html"
+            grep -Fq "$URL" "_site/pages/$LEGACY"
 
-          echo "PASS: Dynamic Insights listing"
+            for OTHER in \
+              legislative-updates \
+              school-board-governance \
+              superintendent-leadership \
+              accountability \
+              education-policy
+            do
+              if [ "$OTHER" != "$CATEGORY" ]; then
+                if grep -Fq "$URL" "_site/insights/$OTHER/index.html"; then
+                  echo "FAIL: Incorrect category assignment"
+                  exit 1
+                fi
+              fi
+            done
 
-          grep -Fq "Publishing System Validation" \
-            "_site/insights/legislative-updates/index.html"
+            echo "PASS: Publication $SLUG"
+          }
 
-          echo "PASS: Automatic category assignment"
+          verify_article \
+            "education-policy" \
+            "engineering-and-education-systems-thinking" \
+            "b1125a.html" \
+            "A New Way of Seeing the Work"
 
-          for CATEGORY in \
-            school-board-governance \
-            superintendent-leadership \
-            accountability \
-            education-policy
-          do
-            if grep -Fq "Publishing System Validation" \
-              "_site/insights/$CATEGORY/index.html"
-            then
-              echo "FAIL: Incorrect category assignment"
-              exit 1
-            fi
-          done
+          verify_article \
+            "superintendent-leadership" \
+            "systems-thinking-in-education-leadership" \
+            "b1125b.html" \
+            "Engineering as a Foundation for Understanding Complexity"
 
-          echo "PASS: Category isolation"
+          verify_article \
+            "accountability" \
+            "assessment-as-a-system-feedback-loop" \
+            "b1125c.html" \
+            "Why the Debate Around Assessments Misses the Larger System"
 
           test -f "_site/pages/blog.html"
-          grep -Fq "/insights/" "_site/pages/blog.html"
 
-          echo "PASS: Legacy blog compatibility"
+          if grep -Fq "Publishing System Validation" "$HUB"; then
+            echo "FAIL: Temporary publication still exists"
+            exit 1
+          fi
+
           echo "PASS: Insights publishing system"
 
       - name: Upload website build

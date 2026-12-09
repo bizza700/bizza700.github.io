@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Publications Archive
-description: Explore the Advanced Bytes Insights publishing hub and previous publications.
+description: Explore Advanced Bytes Insights.
 permalink: /pages/blog.html
 ---
 
@@ -23,25 +23,8 @@ permalink: /pages/blog.html
 
 <section class="about-section">
 
-  <h2>Previous Publications</h2>
+  <h2>Publications</h2>
 
-  <div class="insights-list">
-
-    <div class="about-card">
-      <h3>How Systems Thinking From Engineering Transforms the Way We Understand Learning</h3>
-      <a href="{{ '/pages/b1125a.html' | relative_url }}">Read Article</a>
-    </div>
-
-    <div class="about-card">
-      <h3>A Path Forward for Education Leadership</h3>
-      <a href="{{ '/pages/b1125b.html' | relative_url }}">Read Article</a>
-    </div>
-
-    <div class="about-card">
-      <h3>Purposeful System Design</h3>
-      <a href="{{ '/pages/b1125c.html' | relative_url }}">Read Article</a>
-    </div>
-
-  </div>
+  {% include article-list.html articles=site.posts %}
 
 </section>
