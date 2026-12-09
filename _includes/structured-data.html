@@ -1,0 +1,51 @@
+{% if page.layout == 'article' %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ seo_description | jsonify }},
+  "url": {{ seo_url | jsonify }},
+  "image": {{ seo_image | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "inLanguage": {{ site.lang | jsonify }},
+  "articleSection": {{ page.categories.first | replace: '-', ' ' | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ seo_author | jsonify }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.organization | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "logo": {
+      "@type": "ImageObject",
+      "url": {{ site.logo | absolute_url | jsonify }}
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ seo_url | jsonify }}
+  }
+}
+</script>
+
+{% elsif page.url == '/' %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": {{ site.organization | jsonify }},
+  "url": {{ site.url | jsonify }},
+  "logo": {{ site.logo | absolute_url | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "sameAs": [
+    "https://www.facebook.com/advancedbytes",
+    "https://x.com/AdvancedBytes"
+  ]
+}
+</script>
+
+{% endif %}

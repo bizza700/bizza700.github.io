@@ -52,40 +52,7 @@ jobs:
               exit 1
             fi
           done
-
-      - name: Verify reusable layout
-        run: |
-          set -x
-
-          echo "Locating generated test page..."
-          find _site -iname "*layout-test*"
-
-          FILE="_site/pages/layout-test.html"
-
-          if [ ! -f "$FILE" ]; then
-            echo "ERROR: Test page not found."
-            exit 1
-          fi
-
-          FAILED=0
-
-          for CHECK in \
-            "Shared Component Validation" \
-            "newsletter-form" \
-            "assets/css/style.css" \
-            "assets/icons/AB_logo.png" \
-            "assets/scripts/newsletter.js"
-          do
-            if grep -Fq "$CHECK" "$FILE"; then
-              echo "PASS: $CHECK"
-            else
-              echo "FAIL: $CHECK"
-              FAILED=1
-            fi
-          done
-
-          exit "$FAILED"
-
+ 
       - name: Verify migrated business pages
         run: |
           set -e
@@ -230,6 +197,106 @@ jobs:
           fi
 
           echo "PASS: Insights publishing system"
+
+      - name: Verify SEO and publishing infrastructure
+        run: |
+          set -e
+
+          test -f "_site/sitemap.xml"
+          test -f "_site/feed.xml"
+          test -f "_site/robots.txt"
+
+          echo "PASS: Sitemap generated"
+          echo "PASS: Publication feed generated"
+          echo "PASS: Robots instructions available"
+
+          python3 - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          root = Path("_site")
+
+          sitemap = ET.parse(root / "sitemap.xml")
+          feed = ET.parse(root / "feed.xml")
+
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = {
+              element.text
+              for element in sitemap.findall(".//s:loc", ns)
+          }
+
+          assert "https://www.advbytes.com/insights/" in urls
+
+          for legacy in [
+              "b1125a.html",
+              "b1125b.html",
+              "b1125c.html",
+              "blog.html",
+              "layout-test.html"
+          ]:
+              assert f"https://www.advbytes.com/pages/{legacy}" not in urls
+
+          class MetadataParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.metadata = {}
+                  self.canonical = None
+                  self.capture = False
+                  self.structured = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "meta":
+                      key = attrs.get("property") or attrs.get("name")
+                      if key:
+                          self.metadata[key] = attrs.get("content")
+                  if tag == "link" and attrs.get("rel") == "canonical":
+                      self.canonical = attrs.get("href")
+                  if tag == "script" and attrs.get("type") == "application/ld+json":
+                      self.capture = True
+
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.capture = False
+
+              def handle_data(self, data):
+                  if self.capture:
+                      self.structured.append(json.loads(data))
+
+          articles = [
+              p for p in (root / "insights").rglob("index.html")
+              if "article-content" in p.read_text(encoding="utf-8")
+          ]
+
+          assert len(articles) >= 3
+
+          for article in articles:
+              parser = MetadataParser()
+              parser.feed(article.read_text(encoding="utf-8"))
+
+              for key in [
+                  "description",
+                  "og:title",
+                  "og:description",
+                  "og:image",
+                  "twitter:card",
+                  "article:published_time"
+              ]:
+                  assert parser.metadata.get(key), f"{article}: Missing {key}"
+
+              assert parser.metadata.get("og:type") == "article"
+              assert parser.canonical in urls
+              assert any(
+                  item.get("@type") == "Article"
+                  for item in parser.structured
+              )
+
+              print(f"PASS: Article metadata | {article}")
+
+          print("PASS: SEO and publishing infrastructure")
+          PY
 
       - name: Upload website build
         uses: actions/upload-artifact@v5

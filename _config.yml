@@ -1,9 +1,13 @@
 # Advanced Bytes Website Configuration
 
 title: Advanced Bytes
-description: Governance, technology, and performance solutions.
+description: "Governance, technology, educational leadership, accountability, and performance solutions."
 url: "https://www.advbytes.com"
 baseurl: ""
+
+# Organization Settings
+organization: Advanced Bytes LLC
+logo: /assets/icons/AB_logo.png
 
 # Site Settings
 lang: en-US
@@ -13,6 +17,15 @@ encoding: utf-8
 # Publishing Settings
 markdown: kramdown
 permalink: /insights/:categories/:year/:month/:day/:title/
+
+# Publishing Plugins
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+# RSS Feed Settings
+feed:
+  path: feed.xml
 
 # Build Settings
 exclude:

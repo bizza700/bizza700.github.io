@@ -1,45 +1,80 @@
-<header class="navbar">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <a class="logo" href="{{ '/' | relative_url }}" style="text-decoration: none;">
-    <img src="{{ '/assets/icons/AB_logo.png' | relative_url }}" alt="Advanced Bytes Logo">
-    Advanced Bytes
-  </a>
+{% assign seo_title = page.title | default: site.title %}
+{% assign seo_description = page.description | default: site.description %}
+{% assign seo_url = page.canonical_url | default: page.url | absolute_url %}
+{% assign seo_image = page.image | default: site.logo | absolute_url %}
+{% assign seo_author = page.author | default: site.organization %}
 
-  <div class="nav-group">
+<!-- Primary Metadata -->
 
-    <nav aria-label="Main navigation">
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
 
-      <a href="{{ '/' | relative_url }}"
-         {% if page.url == '/' %}class="active"{% endif %}>
-        Home
-      </a>
+<meta name="description" content="{{ seo_description | escape }}">
+<meta name="author" content="{{ seo_author | escape }}">
 
-      <a href="{{ '/pages/about.html' | relative_url }}"
-         {% if page.url == '/pages/about.html' %}class="active"{% endif %}>
-        About
-      </a>
+{% if page.noindex %}
+<meta name="robots" content="noindex, follow">
+{% else %}
+<meta name="robots" content="index, follow">
+{% endif %}
 
-      <a href="{{ '/pages/services.html' | relative_url }}"
-         {% if page.url == '/pages/services.html' %}class="active"{% endif %}>
-        Services
-      </a>
+<link rel="canonical" href="{{ seo_url }}">
 
-      <a href="{{ '/insights/' | relative_url }}"
-         {% if page.url contains '/insights/' or page.url == '/pages/blog.html' %}class="active"{% endif %}>
-        Insights
-      </a>
+<!-- Open Graph Metadata -->
 
-      <a href="{{ '/pages/resources.html' | relative_url }}"
-         {% if page.url == '/pages/resources.html' %}class="active"{% endif %}>
-        Resources
-      </a>
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ seo_description | escape }}">
+<meta property="og:url" content="{{ seo_url }}">
+<meta property="og:image" content="{{ seo_image }}">
+<meta property="og:locale" content="en_US">
 
-    </nav>
+{% if page.layout == 'article' %}
 
-    <a href="{{ '/pages/contact.html' | relative_url }}" class="button">
-      Contact Us
-    </a>
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:section" content="{{ page.categories.first | replace: '-', ' ' | escape }}">
 
-  </div>
+{% for tag in page.tags %}
+<meta property="article:tag" content="{{ tag | escape }}">
+{% endfor %}
 
-</header>
+{% else %}
+
+<meta property="og:type" content="website">
+
+{% endif %}
+
+<!-- Social Sharing Metadata -->
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@AdvancedBytes">
+<meta name="twitter:title" content="{{ seo_title | escape }}">
+<meta name="twitter:description" content="{{ seo_description | escape }}">
+<meta name="twitter:image" content="{{ seo_image }}">
+
+<!-- RSS Feed -->
+
+<link rel="alternate"
+      type="application/atom+xml"
+      title="{{ site.title | escape }}"
+      href="{{ '/feed.xml' | absolute_url }}">
+
+<!-- Structured Data -->
+
+{% include structured-data.html %}
+
+<!-- Branding and Stylesheets -->
+
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<link href="{{ '/assets/css/style.css' | relative_url }}" rel="stylesheet">
