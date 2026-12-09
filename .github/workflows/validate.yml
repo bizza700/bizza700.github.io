@@ -132,9 +132,10 @@ jobs:
             "advancedbytesllc.sharepoint.com" \
             "chatgpt.com/g/" \
             "a.co/d/" \
-            "pages/b1125a.html" \
-            "pages/b1125b.html" \
-            "pages/b1125c.html"
+            "Explore All Publications" \
+            "insight-card" \
+            "/insights/"
+            
 
           verify_page "_site/pages/contact.html" \
             "Advanced Bytes Contact Form" \

@@ -78,23 +78,27 @@ permalink: /pages/resources.html
 </section>
 
 <!-- Section 3: Articles & Insights -->
+
 <section id="articles-insights" class="about-section">
+
   <h2>Articles & Thought Leadership</h2>
-  <div class="about-columns">
-    <div class="about-card">
-      <h3>How Systems Thinking From Engineering Transforms the Way We Understand Learning</h3>
-      <p>The Quiet Thread That Connected Engineering and Education All Along</p>
-      <a href="{{ '/pages/b1125a.html' | relative_url }}">Read Article</a>
-    </div>
-    <div class="about-card">
-      <h3>A Path Forward for Education Leadership</h3>
-      <p>Education Is a System, and Systems Thinking Is the Lens We’ve Been Missing</p>
-      <a href="{{ '/pages/b1125b.html' | relative_url }}">Read Article</a>
-    </div>
-    <div class="about-card">
-      <h3>Purposeful System Design</h3>
-      <p>Assessment Is Not the Problem, It Is the Feedback Loop That Keeps the System Honest</p>
-      <a href="{{ '/pages/b1125c.html' | relative_url }}">Read Article</a>
-    </div>
+
+  <p>
+    Explore our latest publications on governance,
+    leadership, accountability, education policy,
+    and legislative developments.
+  </p>
+
+  {% assign latest_articles = site.posts | slice: 0, 3 %}
+
+  {% include article-list.html articles=latest_articles %}
+
+  <div class="article-navigation">
+
+    <a href="{{ '/insights/' | relative_url }}" class="button">
+      Explore All Publications
+    </a>
+
   </div>
+
 </section>
