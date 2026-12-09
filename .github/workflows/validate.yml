@@ -21,7 +21,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Build website with Jekyll
         uses: actions/jekyll-build-pages@v1
@@ -32,8 +32,17 @@ jobs:
       - name: Verify generated homepage
         run: test -f _site/index.html
 
+      - name: Verify reusable layout
+        run: |
+          test -f _site/pages/layout-test.html
+          grep -q 'Shared Component Validation' _site/pages/layout-test.html
+          grep -q 'newsletter-form' _site/pages/layout-test.html
+          grep -q 'assets/css/style.css' _site/pages/layout-test.html
+          grep -q 'assets/icons/AB_logo.png' _site/pages/layout-test.html
+          grep -q 'assets/scripts/newsletter.js' _site/pages/layout-test.html
+
       - name: Upload website build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: advanced-bytes-preview
           path: _site/
