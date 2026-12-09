@@ -27,9 +27,9 @@ jobs:
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
-          destination: ./_site
+                    destination: ./_site
 
-          - name: Verify generated homepage
+      - name: Verify generated homepage
         run: |
           set -e
 
