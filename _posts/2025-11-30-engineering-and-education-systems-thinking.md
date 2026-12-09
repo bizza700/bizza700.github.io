@@ -32,11 +32,11 @@ School systems are constantly responding to conditions, resource shifts, policy 
 
 In engineering, we talk about system behavior: not just whether a circuit works, but how it responds under stress, how it compensates, and how it returns to equilibrium. Education has similar dynamics.
 
-A change in curriculum adoption affects instructional planning.  
+A change in curriculum adoption affects instructional planning.\
 
-A teacher vacancy impacts classroom climate and student engagement.  
+A teacher vacancy impacts classroom climate and student engagement.\
 
-A policy shift alters campus priorities.  
+A policy shift alters campus priorities.\
 
 A data trend signals a need for intervention long before the final outcome becomes visible.
 
@@ -46,7 +46,7 @@ Systems thinking doesn’t reduce education to machinery. It simply helps us und
 
 One of the most powerful parallels between engineering and education lies in the role of measurement. No engineer would disconnect sensors from a system and still expect reliable performance. Measurement is how you know whether the system is functioning as intended.
 
-Assessments serve the same purpose in education, though we often talk about them as if they are burdens rather than signals. When designed well and used responsibly, assessments are not interruptions to learning. They are the feedback loop that tells us:  
+Assessments serve the same purpose in education, though we often talk about them as if they are burdens rather than signals. When designed well and used responsibly, assessments are not interruptions to learning. They are the feedback loop that tells us:\
 
 - what students understand
 - where instructional adjustments are needed
@@ -54,7 +54,7 @@ Assessments serve the same purpose in education, though we often talk about them
 - where resources must be allocated
 - how effectively the system is supporting learning
 
-The problem has never been assessment itself. The problem is misalignment, assessments that do not match instruction, timelines that are too late to support intervention, or data conversations that are framed around compliance rather than clarity.  
+The problem has never been assessment itself. The problem is misalignment, assessments that do not match instruction, timelines that are too late to support intervention, or data conversations that are framed around compliance rather than clarity.\
 
 A system without feedback is a system operating blind.
 
@@ -64,9 +64,9 @@ Many educators have valid reasons for questioning assessments. They’ve experie
 
 In engineering, when feedback mechanisms are misaligned, the system becomes unstable. The solution is not to remove measurement, but to redesign the system so that feedback becomes timely, accurate, and meaningful. The same is true in education.
 
-When assessment and instruction are aligned, the feedback loop strengthens.  
+When assessment and instruction are aligned, the feedback loop strengthens.\
 
-When feedback strengthens, decisions improve.  
+When feedback strengthens, decisions improve.\
 
 When decisions improve, students benefit.
 
@@ -76,9 +76,9 @@ This is not about test preparation. It is about system clarity.
 
 As my own work in the field has evolved, particularly in data analytics and accountability, the engineering foundation has become essential. My role has never been about generating dashboards; it has been about building a structure through which leaders can make sense of the system they steward.
 
-Data becomes a language.  
+Data becomes a language.\
 
-Patterns become signals.  
+Patterns become signals.\
 
 Trends become stories of access and opportunity.
 
@@ -88,11 +88,11 @@ In this context, analytics is not technical work. It is leadership work. It is s
 
 For a long time, I kept the engineering side of my identity quiet because I wasn’t sure how it fit into education. But the more I connect the dots, the more I believe our field needs cross-disciplinary thinkers now more than ever.
 
-We need leaders who can interpret complexity rather than eliminate it.  
+We need leaders who can interpret complexity rather than eliminate it.\
 
-We need strategic thinkers who can anticipate downstream effects before launching initiatives.  
+We need strategic thinkers who can anticipate downstream effects before launching initiatives.\
 
-We need system designers who understand that coherence is not accidental, it is built intentionally.  
+We need system designers who understand that coherence is not accidental, it is built intentionally.\
 
 We need people who can bridge human insight with analytical rigor.
 
@@ -100,9 +100,9 @@ If you have walked a dual path, engineering and education, policy and practice, 
 
 As education continues to evolve, our most urgent need is not another program or initiative. It is a deeper understanding of how the system behaves, how feedback informs action, and how intentional design creates the conditions for students to thrive.
 
-Engineering gave me the tools to see systems clearly.  
+Engineering gave me the tools to see systems clearly.\
 
-Education gave me the purpose to use those tools well.  
+Education gave me the purpose to use those tools well.\
 
 Together, they shaped a lens through which the work finally makes sense.
 

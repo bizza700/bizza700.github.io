@@ -44,7 +44,7 @@ One of the most transformative shifts occurs when leaders begin to see assessmen
 
 ## What Purposeful System Design Makes Possible
 
-When assessments are integrated into a coherent system, they stop feeling like isolated events and begin to serve as part of a continuous, supportive cycle. Purposeful system design allows assessments to:  
+When assessments are integrated into a coherent system, they stop feeling like isolated events and begin to serve as part of a continuous, supportive cycle. Purposeful system design allows assessments to:\
 
 - inform instruction in real time
 - guide targeted interventions
