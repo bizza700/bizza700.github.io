@@ -31,29 +31,34 @@ Information may be used to:
 - Respond to inquiries and requests.
 - Maintain website security.
 
-## 3. Google Analytics and Cookies
+## 3. Analytics and Cookies
 
-Advanced Bytes uses Google Analytics 4 to understand website traffic and visitor engagement.
+Advanced Bytes uses two analytics services to understand website
+traffic and improve the visitor experience.
 
-Google Analytics may use cookies and similar technologies to collect information about website interactions, devices, referral sources, and general geographic locations.
+### Cloudflare Web Analytics
 
-Visitors can manage cookies through their browser settings or use the Google Analytics Opt-out Browser Add-on.
+Cloudflare Web Analytics measures aggregate website traffic,
+including page views, visits, referral sources, and website
+performance. It does not use cookies or browser fingerprinting
+to identify individual visitors.
 
-Additional information is available at:
+This service operates independently of optional analytics
+cookie preferences.
 
-- [Google Privacy Policy](https://policies.google.com/privacy)
-- [How Google uses information from websites](https://policies.google.com/technologies/partner-sites)
-- [Google Analytics Opt-out](https://tools.google.com/dlpage/gaoptout)
+### Google Analytics
 
-<p>
-  Analytics cookies are optional. You may accept, decline,
-  or change your analytics preferences at any time.
-  Your preference is stored locally in your browser.
-</p>
+Google Analytics collects additional information about website
+usage, visitor engagement, and traffic sources.
 
-<button type="button" id="cookie-preferences">
-  Manage Cookie Preferences
-</button>
+Google Analytics is activated only when you accept optional
+analytics cookies. Declining these cookies does not affect
+your ability to access or use the website.
+
+### Managing Your Preferences
+
+You may change your optional analytics cookie preferences
+at any time using the cookie preferences control below.
 
 ## 4. Third-Party Services
 
@@ -68,6 +73,7 @@ These providers may process information according to their respective privacy po
 - [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Google Privacy Policy](https://policies.google.com/privacy)
 - [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement)
+- [Cloudflare Web Analytics: Privacy-focused website traffic and performance measurement.](https://www.cloudflare.com/privacypolicy/)
 
 Newsletter subscriptions are currently suspended. Visitors who previously submitted subscription information may contact Advanced Bytes regarding their information or request its removal.
 
