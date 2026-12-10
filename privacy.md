@@ -60,6 +60,10 @@ your ability to access or use the website.
 You may change your optional analytics cookie preferences
 at any time using the cookie preferences control below.
 
+<button type="button" id="cookie-preferences">
+  Manage Cookie Preferences
+</button>
+
 ## 4. Third-Party Services
 
 Advanced Bytes uses third-party technology services to support website operations, including:
@@ -67,13 +71,14 @@ Advanced Bytes uses third-party technology services to support website operation
 - GitHub Pages for website hosting.
 - Google Analytics for website traffic and engagement measurement.
 - Microsoft Forms for contact inquiries.
+- Cloudflare Web Analytics for cookieless website traffic and performance measurement.
 
 These providers may process information according to their respective privacy policies:
 
 - [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Google Privacy Policy](https://policies.google.com/privacy)
 - [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement)
-- [Cloudflare Web Analytics: Privacy-focused website traffic and performance measurement.](https://www.cloudflare.com/privacypolicy/)
+- [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/)
 
 Newsletter subscriptions are currently suspended. Visitors who previously submitted subscription information may contact Advanced Bytes regarding their information or request its removal.
 
