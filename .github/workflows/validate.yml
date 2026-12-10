@@ -48,10 +48,11 @@ jobs:
             "navbar" \
             "nav-group" \
             "og:title" \
-            "newsletter-form" \
+            "Privacy Policy" \
+            "Advanced Bytes Insights" \
+            "Strategy | Technology | Innovation" \
             "assets/css/style.css" \
-            "assets/icons/AB_logo.png" \
-            "assets/scripts/newsletter.js"
+            "assets/icons/AB_logo.png"
           do
             if grep -Fq "$CHECK" "$FILE"; then
               echo "PASS: $CHECK"
@@ -72,10 +73,10 @@ jobs:
             test -f "$FILE"
 
             for CHECK in \
-              "newsletter-form" \
+              "Privacy Policy" \
+              "Advanced Bytes Insights" \
               "assets/css/style.css" \
               "assets/icons/AB_logo.png" \
-              "assets/scripts/newsletter.js" \
               "$@"
             do
               if grep -Fq "$CHECK" "$FILE"; then
@@ -143,7 +144,8 @@ jobs:
 
             test -f "$FILE"
             grep -Fq "Publications" "$FILE"
-            grep -Fq "newsletter-form" "$FILE"
+            grep -Fq "Privacy Policy" "$FILE"
+            grep -Fq "Advanced Bytes Insights" "$FILE"
             grep -Fq "/insights/$CATEGORY/" "$HUB"
 
             echo "PASS: Category $CATEGORY"

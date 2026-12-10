@@ -5,6 +5,8 @@
       <img src="{{ '/assets/icons/AB_logo.png' | relative_url }}" alt="Advanced Bytes Logo">
       Advanced Bytes
     </div>
+    <p>Turning Strategy into Systems</p>
+    <p>Strategy | Technology | Innovation</p>
   </div>
 
   <div class="footer-column">
@@ -16,6 +18,7 @@
     <a href="{{ '/insights/' | relative_url }}">Insights</a>
     <a href="{{ '/pages/resources.html' | relative_url }}">Resources</a>
     <a href="{{ '/pages/contact.html' | relative_url }}">Contact</a>
+    <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>
 
   </div>
 
@@ -27,30 +30,13 @@
 
   </div>
 
-  <div class="footer-column newsletter">
+  <div class="footer-column">
 
-    <h4>Newsletter</h4>
+  <h4>Advanced Bytes Insights</h4>
 
-    <label for="newsletter-email">Stay updated</label>
+  <p>Original perspectives, research, and professional insights.</p>
 
-    <form id="newsletter-form">
-
-      <input
-        type="email"
-        id="newsletter-email"
-        placeholder="Enter your email"
-        autocomplete="email"
-        required>
-
-      <button type="submit">Subscribe</button>
-
-    </form>
-
-    <div id="subscribe-popup"
-         role="status"
-         style="display:none; position:fixed; bottom:30px; right:30px; background:#285333; color:white; padding:12px 18px; border-radius:8px; z-index:1000;">
-      Thank you for subscribing!
-    </div>
+  <a href="{{ '/insights/' | relative_url }}">Explore Insights</a>
 
   </div>
 
@@ -59,3 +45,5 @@
   </div>
 
 </footer>
+
+{% include cookie-consent.html %}

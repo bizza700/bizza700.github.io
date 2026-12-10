@@ -1,6 +1,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- Google Analytics Consent Management -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
+  function enableAnalytics() {
+    if (window.analyticsLoaded) return;
+
+    window.analyticsLoaded = true;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HB7M6V980L';
+
+    document.head.appendChild(script);
+
+    gtag('js', new Date());
+    gtag('config', 'G-HB7M6V980L');
+  }
+
+  try {
+    if (localStorage.getItem('ab-analytics-consent') === 'accepted') {
+      enableAnalytics();
+    }
+  } catch (error) {
+    console.warn('Analytics preferences unavailable.');
+  }
+</script>
+
 {% assign seo_title = page.title | default: site.title %}
 {% assign seo_description = page.description | default: site.description %}
 {% assign seo_url = page.canonical_url | default: page.url | absolute_url %}

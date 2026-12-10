@@ -6,4 +6,79 @@
   }
 </script>
 
+{% comment %}
+Newsletter functionality temporarily disabled.
 <script src="{{ '/assets/scripts/newsletter.js' | relative_url }}"></script>
+{% endcomment %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    const banner = document.getElementById('cookie-consent');
+    const accept = document.getElementById('cookie-accept');
+    const decline = document.getElementById('cookie-decline');
+    const preferences = document.getElementById('cookie-preferences');
+    const consentKey = 'ab-analytics-consent';
+    const measurementId = 'G-HB7M6V980L';
+
+    if (!banner || !accept || !decline) return;
+
+    function getConsent() {
+      try {
+        return localStorage.getItem(consentKey);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function saveConsent(value) {
+      try {
+        localStorage.setItem(consentKey, value);
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    window['ga-disable-' + measurementId] =
+      getConsent() !== 'accepted';
+
+    if (!getConsent()) {
+      banner.hidden = false;
+    }
+
+    accept.addEventListener('click', function () {
+      saveConsent('accepted');
+      window['ga-disable-' + measurementId] = false;
+      enableAnalytics();
+      banner.hidden = true;
+    });
+
+    decline.addEventListener('click', function () {
+      window['ga-disable-' + measurementId] = true;
+      saveConsent('declined');
+
+      document.cookie.split(';').forEach(function (cookie) {
+        const name = cookie.split('=')[0].trim();
+
+        if (name === '_ga' || name.startsWith('_ga_')) {
+          ['', location.hostname, 'advbytes.com'].forEach(function (domain) {
+            document.cookie = name +
+              '=; Max-Age=0; path=/' +
+              (domain ? '; domain=' + domain : '');
+          });
+        }
+      });
+
+      banner.hidden = true;
+    });
+
+    if (preferences) {
+      preferences.addEventListener('click', function () {
+        banner.hidden = false;
+        accept.focus();
+      });
+    }
+
+  });
+</script>
