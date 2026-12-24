@@ -114,4 +114,4 @@ Our objective is to make complex information more accessible, useful and actiona
 - [BLS Employment Projections](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm)
 - [O*NET Database](https://www.onetcenter.org/database.html)
 
-*Advanced Bytes LLC | Turning Strategy into Systems*
+*Advanced Bytes LLC &#124; Turning Strategy into Systems*
