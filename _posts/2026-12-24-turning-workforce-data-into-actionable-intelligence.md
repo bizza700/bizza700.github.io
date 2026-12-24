@@ -16,6 +16,20 @@ tags:
 permalink: /insights/data-analytics-technology-innovation/2026/12/24/turning-workforce-data-into-actionable-intelligence/
 ---
 
+<style>
+  /* Compact article lists without altering other Insights publications. */
+  .article-content ul,
+  .article-content ol {
+    margin-top: 0.4rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .article-content li { margin: 0.2rem 0; }
+  .article-content li > p { margin: 0; line-height: inherit; }
+  .article-content > p:has(+ ul),
+  .article-content > p:has(+ ol) { margin-bottom: 0.4rem; }
+</style>
+
 Organizations have access to vast amounts of publicly available workforce data. The challenge is often not finding the information, but connecting it in ways that support meaningful decisions.
 
 Advanced Bytes developed Workforce Intelligence to address this challenge. The application brings together multiple public datasets into a single, interactive environment designed to support workforce planning, strategic decision-making, career exploration and economic development.
