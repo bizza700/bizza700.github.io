@@ -1,16 +1,8 @@
----
-layout: default
-title: Workforce Intelligence
-description: Explore official labor market data, occupational wages, projections and skills across the United States.
-author: Advanced Bytes LLC
-permalink: /workforce/
----
-<link rel="stylesheet" href="{{ '/workforce/style.css' | relative_url }}">
-<script defer src="{{ '/workforce/app.js' | relative_url }}"></script>
-<div class="workforce-app">
-<div class="app-toolbar"><a class="back-link" href="{{ '/pages/solutions.html' | relative_url }}">All solutions</a><nav aria-label="Workforce Intelligence navigation"><a href="#explorer">Explorer</a><a href="#profile">Occupation profile</a><a href="#comparison">Compare markets</a><a href="#sources">Data sources</a></nav><button id="print" class="secondary">Print report</button></div>
-
-<section class="hero"><div><p class="eyebrow">WORKFORCE INTELLIGENCE</p><h1>Workforce Intelligence</h1><p>Explore employment, wages, occupational outlook and skills across the United States using official public data.</p></div><div class="hero-meta"><span>DATA RELEASES</span><strong>2025–2026</strong><small>BLS &amp; O*NET data</small></div></section>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore official labor market data, occupational wages, projections and skills."><title>Workforce Intelligence | Advanced Bytes</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header class="topbar"><a href="/pages/solutions.html" class="brand" aria-label="Advanced Bytes Solutions"><span class="brandmark">AB</span><span><b>ADVANCED BYTES</b><small>WORKFORCE INTELLIGENCE</small></span></a><nav aria-label="Page navigation"><a href="/pages/solutions.html">Solutions</a><a href="#explorer">Explorer</a><a href="#profile">Occupation profile</a><a href="#comparison">Compare markets</a><a href="#sources">Data sources</a></nav><button id="print" class="secondary">Print report</button></header>
+<main>
+<section class="hero"><div><p class="eyebrow">WORKFORCE INTELLIGENCE / EXPLORER</p><h1>Make informed workforce decisions.</h1><p>Explore official employment, wages, occupational outlook and skills across the United States.</p></div><div class="hero-meta"><span>DATA RELEASES</span><strong>2025–2026</strong><small>BLS &amp; O*NET data</small></div></section>
 <section class="filters card" id="explorer" aria-label="Labor market filters">
 <div class="filter-head"><h2>Explore the labor market</h2><button class="linkbutton" id="reset">Reset filters</button></div>
 <div class="filter-grid"><label>Analysis type<select id="scope"><option value="area">Geographic area</option><option value="industry">National industry</option></select></label>
@@ -41,6 +33,5 @@ permalink: /workforce/
 <div class="profile-grid"><div class="inner"><h3>Skills and competencies</h3><p class="subtle">O*NET occupational profiles · importance ratings out of 5</p><label id="onet-selector-wrap" class="hidden">Related O*NET profile<select id="onet-selector"></select></label><div id="skills"></div></div><div class="inner"><h3>Technology and work activities</h3><p class="subtle">Selected examples from the related O*NET profile</p><div id="tech"></div></div></div>
 </div></section>
 <section class="card sources" id="sources"><h2>Sources &amp; methodology</h2><p><a href="https://www.bls.gov/oes/tables.htm" target="_blank" rel="noopener">BLS Occupational Employment and Wage Statistics, May 2025</a> · 585 geographic area codes. Source flags remain visible; unavailable estimates are not substituted with zero.</p><p><a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Employment Projections, 2025–2035</a> · National projections are not forecasts for selected local areas or industries. Occupation joins are exact-code candidates, not certified crosswalks.</p><p><a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET 31.1 Database</a> by USDOL/ETA · December 2026, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> subject to <a href="https://www.onetcenter.org/license_db.html" target="_blank" rel="noopener">license exceptions</a>. Data were reorganized and selected for this explorer. O*NET® is a trademark of USDOL/ETA. Profiles linked by SOC prefix may describe narrower or different specialties; check titles before applying.</p></section>
-<div class="app-footer">Workforce Intelligence <span>Public beta v1.1</span></div>
-
-</div>
+<footer>Advanced Bytes LLC <span>Workforce Explorer · Prototype v1.1</span></footer>
+</main></body></html>
