@@ -85,15 +85,26 @@ function directory(){
 }
 function selectRows(id,search,list,prefer){options($(id),list.filter(r=>match(r,$(search).value)).map(r=>[r[0],r[1]+' ('+r[0]+')']),prefer)}
 const picked=(id,list)=>list.find(x=>x[0]===$(id).value);
+function scopedInstitutions(k,list,c,edge,byDistrict){
+ return list.filter(r=>directoryMatch(k==='finance'?'districts':'colleges',r,c,edge,byDistrict));
+}
+function localList(k){return scopedInstitutions(k,S.data[k],$('county').value,S.edge,S.districtCounties)}
+function refreshInstitutionOptions(){
+ selectRows('college','college-search',localList('colleges'));
+ selectRows('finance-district','finance-search',localList('finance'));
+}
+function geographyLabel(g){return (g.id.endsWith('000')?'State: ':'County or equivalent: ')+g.name+' (FIPS '+g.id+')'}
+function graduationRows(stateRates,usRates){return years.map((y,i)=>[y,stateRates[i],usRates[i]]).reverse()}
+
 const years=Array.from({length:11},(_,i)=> (2011+i)+'–'+String(12+i).padStart(2,'0'));
 function collegeFacts(r){return r?[['IPEDS level',levels[r[5]]??'N/A'],['Adjusted cohort',fmt(r[6])],['Completers within 150% time',fmt(r[7])],['Completion rate',fmt(ratio(r[7],r[6]),'pct')]]:[]}
 function outcomes(){
- $('acgr').innerHTML='<table>'+table(['School year',S.manifest.states[S.state],'United States'],years.map((y,i)=>[y,fmt(S.data.acgr[i],'pct'),fmt(S.manifest.usAcgr[i],'pct')]))+'</table>';
- const r=picked('college',S.data.colleges);$('college-facts').innerHTML=r?collegeFacts(r).map(x=>fact(...x,'IPEDS GR 2023')).join(''):'No matching institutions.';
+ $('acgr').innerHTML='<table>'+table(['School year',S.manifest.states[S.state],'United States'],graduationRows(S.data.acgr,S.manifest.usAcgr).map(([y,state,us])=>[y,fmt(state,'pct'),fmt(us,'pct')]))+'</table>';
+ const r=picked('college',localList('colleges'));$('college-facts').innerHTML=r?collegeFacts(r).map(x=>fact(...x,'IPEDS GR 2023')).join(''):'No matching institutions in the selected geography.';
 }
 const financeFacts=r=>r?[['Enrollment',fmt(r[2])],['Current spending per pupil',fmt(r[3],'usd')],['Instruction spending per pupil',fmt(r[4],'usd')],['Total revenue',fmt(finite(r[5])?r[5]*1000:null,'usd')],['Current spending',fmt(finite(r[6])?r[6]*1000:null,'usd')]]:[];
 function finance(){
- const r=picked('finance-district',S.data.finance);$('finance-facts').innerHTML=r?financeFacts(r).map(x=>fact(...x,'Census FY 2023')).join(''):'No matching reporting districts.';
+ const r=picked('finance-district',localList('finance'));$('finance-facts').innerHTML=r?financeFacts(r).map(x=>fact(...x,'Census FY 2023')).join(''):'No matching reporting districts in the selected geography.';
  $('finance-bars').innerHTML=r?['Federal revenue','State revenue','Local revenue'].map((n,i)=>bar(n,ratio(r[7+i],r[5]))).join(''):'';
 }
 function alignmentData(){
@@ -101,12 +112,12 @@ function alignmentData(){
  return Object.entries(S.walk.cip).filter(([_,v])=>v[1].includes(code)).map(([cip,v])=>[cip,v[0],S.data.programs[cip]?awardTotal(S.data.programs[cip],level):null,v[1].length]).sort((a,b)=>(b[2]??-1)-(a[2]??-1)||a[0].localeCompare(b[0]));
 }
 function laborFacts(){
- const code=$('soc').value,r=S.labor.get(code),p=S.projections[code];return [['State employment',fmt(r?.[2]),'BLS OEWS May 2025'],['State median annual wage',fmt(r?.[3],'usd'),'BLS OEWS May 2025'],['National annual openings',fmt(finite(p?.[4])?p[4]*1000:null),'BLS EP 2025–2035'],['National employment growth',fmt(p?.[3],'pct'),'BLS EP 2025–2035']];
+ const code=$('soc').value,r=S.labor.get(code),p=S.projections[code],state=S.manifest.states[S.state];return [['State employment',fmt(r?.[2]),state+' · BLS OEWS May 2025'],['State median annual wage',fmt(r?.[3],'usd'),state+' · BLS OEWS May 2025'],['National annual openings',fmt(finite(p?.[4])?p[4]*1000:null),'United States · BLS EP 2025–2035'],['National employment growth',fmt(p?.[3],'pct'),'United States · BLS EP 2025–2035']];
 }
 function alignment(){
  const rows=alignmentData();$('labor').innerHTML=laborFacts().map(x=>card(...x)).join('');
- $('programs').innerHTML=table(['CIP 2020','Related program','State awards, 2023–24','Mapped detailed SOCs'],rows.map(r=>[r[0],r[1],fmt(r[2]),r[3]]));
- $('alignment-note').textContent=S.manifest.states[S.state]+': '+S.data.awards.toLocaleString()+' first-major awards in active-directory institutions across all levels; '+S.data.unmatchedAwards.toLocaleString()+' awards from CIP codes without a crosswalk match. A missing CIP or award-level record is not proof that a program or award is absent. State-wide scope for both awards and employment.';
+ $('programs').innerHTML=table(['CIP 2020','Related program',S.manifest.states[S.state]+' awards, 2023–24 (state)','Mapped detailed SOCs'],rows.map(r=>[r[0],r[1],fmt(r[2]),r[3]]));
+ $('alignment-note').textContent=S.manifest.states[S.state]+': '+S.data.awards.toLocaleString()+' first-major awards in active-directory institutions across all levels; '+S.data.unmatchedAwards.toLocaleString()+' awards from CIP codes without a crosswalk match. A missing CIP or award-level record is not proof that a program or award is absent. Awards and OEWS employment and wages are statewide; projections are national. These figures do not change when you switch counties within the state.';
  $('alignment-export').disabled=!rows.length;
 }
 function comparisonRows(){
@@ -123,7 +134,15 @@ function compare(){
 }
 function render(){
  if(!S.data)return;const r=row(),g=geo();$('results').hidden=!g; if(!g){$('status').textContent='No matching profile geography.';return}
- $('status').textContent='Profile loaded. Institution and alignment sections identify their own geographic scope.';
+ if(S.renderedGeo!==g.id){$('college-search').value='';$('finance-search').value='';S.renderedGeo=g.id;}
+ $('status').textContent='Profile loaded. Resident and institution sections follow the selected geography; state and national benchmarks are labeled.';
+ $('attainment-scope').textContent=geographyLabel(g)+' · ACS 2020–2024 five-year estimates';
+ $('access-scope').textContent=geographyLabel(g)+' · ACS 2020–2024 five-year estimates';
+ $('acgr-scope').textContent='State: '+S.manifest.states[S.state]+' · National: United States · No county-level rate in this series.';
+ $('finance-scope').textContent=geographyLabel(g)+' · '+localList('finance').length+' reporting districts matched. '+(g.id.endsWith('000')?'All state reporting districts.':'District office or listed public school located in the county; district totals are not county totals.');
+ $('college-scope').textContent=geographyLabel(g)+' · '+localList('colleges').length+' institutions. Institution-level outcomes, not county graduation rates.';
+ $('alignment-scope').textContent='State: '+S.manifest.states[S.state]+' (program awards, employment and wages) · National: United States (projected openings and growth). '+(g.id.endsWith('000')?'':'County selection: '+g.name+'. County-level alignment data not included.');
+ refreshInstitutionOptions();
  $('title').textContent=g.name;$('subtitle').textContent='FIPS '+g.id+' · '+(g.id.endsWith('000')?'State profile':'County or equivalent');
  $('metrics').innerHTML=[metrics[1],metrics[4],metrics[7],metrics[8]].map(m=>card(m[0],fmt(m[3](r),m[1]),A)).join('');
  $('attain-bars').innerHTML=metrics.slice(1,5).map(m=>bar(m[0],m[3](r))).join('');
@@ -133,13 +152,13 @@ function render(){
  report();
 }
 function report(){
- $('report-summary').textContent=(geo()?.name??'')+' · State: '+S.manifest.states[S.state]+' · Occupation: '+(S.walk.soc[$('soc').value]??'Not selected')+' · Selected district: '+(picked('finance-district',S.data.finance)?.[1]??'N/A')+' · Selected institution: '+(picked('college',S.data.colleges)?.[1]??'N/A')+'. Interpret each measure at the stated geography and source vintage.';
+ $('report-summary').textContent=(geo()?.name??'')+' · State: '+S.manifest.states[S.state]+' · Occupation: '+(S.walk.soc[$('soc').value]??'Not selected')+' · Selected district: '+(picked('finance-district',localList('finance'))?.[1]??'N/A')+' · Selected institution: '+(picked('college',localList('colleges'))?.[1]??'N/A')+'. Interpret each measure at the stated geography and source vintage.';
 }
 function csvText(rows){return rows.map(r=>r.map(v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s)&&typeof v!=='number')s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}).join(',')).join('\r\n')}
 function download(filename,rows){const url=URL.createObjectURL(new Blob(['\ufeff',csvText(rows)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function profileRows(){const g=geo(),r=row();return [['geography_fips','geography','indicator','numeric_value','unit','vintage','source_field','published_90pct_MOE'],...metrics.map(m=>[g.id,g.name,m[0],m[3](r),m[1],A,m[2],m[4]?.(r)])]}
 function alignRows(){const code=$('soc').value,r=S.labor.get(code),p=S.projections[code];return [['state_fips','SOC_2018','occupation','CIP_2020','program','award_level','state_first_major_awards_2023_24','mapped_SOC_count','state_employment_May_2025','state_median_annual_wage_May_2025','national_annual_openings_2025_35','national_growth_percent_2025_35'],...alignmentData().map(x=>[S.state,code,S.walk.soc[code],x[0],x[1],$('award').value,x[2],x[3],r?.[2],r?.[3],finite(p?.[4])?p[4]*1000:null,p?.[3]])]}
-function reportRows(){return [...profileRows(),[],['STATE K12 ACGR','school_year','state_rate_percent','US_rate_percent','source'],...years.map((y,i)=>[S.state,y,S.data.acgr[i],S.manifest.usAcgr[i],'NCES Digest 2023 Table 219.46']),[],['DISTRICT FINANCE',picked('finance-district',S.data.finance)?.[0],picked('finance-district',S.data.finance)?.[1],'Census FY 2023'],...financeFacts(picked('finance-district',S.data.finance)),[],['COLLEGE OUTCOME',picked('college',S.data.colleges)?.[0],picked('college',S.data.colleges)?.[1],'IPEDS GR 2023'],...collegeFacts(picked('college',S.data.colleges)),[],...alignRows(),[],...Object.values(comparisonRows())].flatMap(x=>Array.isArray(x[0])?x:[x])}
+function reportRows(){return [...profileRows(),[],['STATE K12 ACGR','school_year','state_rate_percent','US_rate_percent','source'],...graduationRows(S.data.acgr,S.manifest.usAcgr).map(([y,state,us])=>[S.state,y,state,us,'NCES Digest 2023 Table 219.46']),[],['DISTRICT FINANCE',picked('finance-district',localList('finance'))?.[0],picked('finance-district',localList('finance'))?.[1],'Census FY 2023'],...financeFacts(picked('finance-district',localList('finance'))),[],['COLLEGE OUTCOME',picked('college',localList('colleges'))?.[0],picked('college',localList('colleges'))?.[1],'IPEDS GR 2023'],...collegeFacts(picked('college',localList('colleges'))),[],...alignRows(),[],...Object.values(comparisonRows())].flatMap(x=>Array.isArray(x[0])?x:[x])}
 async function loadState(prefer){
  const request=++S.request,s=$('state').value;S.ready=false;$('results').hidden=true;$('retry').hidden=true;$('status').setAttribute('role','status');$('status').textContent='Loading '+S.manifest.states[s]+' institution and labor data…';
  try{
@@ -150,7 +169,7 @@ async function loadState(prefer){
   }
   if(request!==S.request)return;
   const [data,labor]=S.cache.get(s);S.state=s;S.data=data;S.districtCounties=schoolCounties(data.schools,S.edge);S.labor=new Map(labor.filter(x=>x[12]==='detailed').map(x=>[x[0],x]));
-  selectGeo(prefer);selectRows('college','college-search',data.colleges);selectRows('finance-district','finance-search',data.finance);
+  selectGeo(prefer);
   options($('soc'),Object.entries(S.walk.soc).filter(([id,n])=>match([id,n],$('soc-search').value)).sort((a,b)=>a[1].localeCompare(b[1])).map(([id,n])=>[id,n+' ('+id+')']),'29-1141');
   S.ready=true;S.page=0;render();
  }catch(e){if(request!==S.request)return;$('status').setAttribute('role','alert');$('status').textContent='Unable to load education data. '+e.message;$('retry').hidden=false}
@@ -169,8 +188,8 @@ function events(){
  on('geosearch','input',()=>{if(S.ready){S.page=0;selectGeo();render()}});on('county','change',()=>{S.page=0;render()});
  on('reset','click',()=>{if(!S.manifest)return;for(const id of ['geosearch','directory-search','college-search','finance-search','soc-search','compare-search'])$(id).value='';$('state').value='48';$('kind').value='schools';$('award').value='all';$('compare-kind').value='geo';loadState('48061')});
  on('kind','change',()=>{S.page=0;directory()});on('directory-search','input',()=>{S.page=0;directory()});on('prev','click',()=>{S.page--;directory()});on('next','click',()=>{S.page++;directory()});
- on('college-search','input',()=>{selectRows('college','college-search',S.data.colleges);outcomes();compare();report()});on('college','change',()=>{outcomes();compare();report()});
- on('finance-search','input',()=>{selectRows('finance-district','finance-search',S.data.finance);finance();compare();report()});on('finance-district','change',()=>{finance();compare();report()});
+ on('college-search','input',()=>{selectRows('college','college-search',localList('colleges'));outcomes();compare();report()});on('college','change',()=>{outcomes();compare();report()});
+ on('finance-search','input',()=>{selectRows('finance-district','finance-search',localList('finance'));finance();compare();report()});on('finance-district','change',()=>{finance();compare();report()});
  on('soc-search','input',()=>{options($('soc'),Object.entries(S.walk.soc).filter(([id,n])=>match([id,n],$('soc-search').value)).map(([id,n])=>[id,n+' ('+id+')']));alignment();report()});
  for(const id of ['soc','award'])on(id,'change',()=>{alignment();report()});
  for(const id of ['compare-kind','compare-target'])on(id,'change',compare);on('compare-search','input',compare);
@@ -178,6 +197,6 @@ function events(){
  on('alignment-export','click',()=>download('education-workforce-alignment.csv',alignRows()));on('compare-export','click',()=>{const c=comparisonRows();download('education-comparison.csv',[c.headers,...c.rows])});
  on('report-export','click',()=>download('education-report.csv',reportRows()));on('print','click',()=>window.print());
 }
-if(typeof module!=='undefined')module.exports={ratio,sum,share,awardTotal,metrics,csvText,fmt,match,schoolCounties,directoryMatch};
+if(typeof module!=='undefined')module.exports={ratio,sum,share,awardTotal,metrics,csvText,fmt,match,schoolCounties,directoryMatch,scopedInstitutions,graduationRows};
 if(typeof document!=='undefined'){events();init()}
 })();

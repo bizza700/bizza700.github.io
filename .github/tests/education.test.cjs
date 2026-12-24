@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),z=require('node:zlib');
-const {ratio,sum,share,metrics,awardTotal,csvText,schoolCounties,directoryMatch}=require('../../education/education-v1.js');
+const {ratio,sum,share,metrics,awardTotal,csvText,schoolCounties,directoryMatch,scopedInstitutions,graduationRows}=require('../../education/education-v1.js');
 const load=p=>JSON.parse(p.endsWith('.gz')?z.gunzipSync(fs.readFileSync(p)):fs.readFileSync(p));
 const manifest=load('education/data/manifest.json'),cross=load('education/data/crosswalk.json.gz'),catalog=load('economic/data/manifest.json.gz').catalog,ids=new Set(catalog.map(x=>x.id));
 assert.equal(Object.keys(manifest.states).length,51);assert.equal(Object.keys(cross.cip).length,1949);assert.equal(Object.keys(cross.soc).length,867);
@@ -30,6 +30,13 @@ assert.ok(tx.schools.some(r=>r[0]==='480002209256'&&directoryMatch('schools',r,'
 assert.ok(!tx.schools.some(r=>r[0]==='480000101146'&&directoryMatch('schools',r,'48061',edge,txBy)));
 assert.ok(tx.schools.some(r=>r[0]==='480000101146'&&directoryMatch('schools',r,'48000',edge,txBy)));
 for(const kind of ['private','colleges'])assert.ok(tx[kind].filter(r=>directoryMatch(kind,r,'48061',edge,txBy)).every(r=>r[3]==='48061'));
+assert.equal(scopedInstitutions('finance',tx.finance,'48061',edge,txBy).length,11);
+assert.equal(scopedInstitutions('colleges',tx.colleges,'48061',edge,txBy).length,8);
+assert.equal(scopedInstitutions('colleges',tx.colleges,'48001',edge,txBy).length,0);
+assert.ok(!scopedInstitutions('finance',tx.finance,'48061',edge,txBy).some(r=>r[0]==='4813200'));
+assert.ok(scopedInstitutions('finance',tx.finance,'48000',edge,txBy).some(r=>r[0]==='4813200'));
+assert.deepEqual(graduationRows(tx.acgr,manifest.usAcgr)[0],['2021–22',90,87]);
+assert.equal(graduationRows(tx.acgr,manifest.usAcgr).at(-1)[0],'2011–12');
 const exampleMap=new Map([['D',new Set(['48061','48029'])]]);
 assert.ok(directoryMatch('districts',['D'],'48061',{districts:{D:'48141'}},exampleMap));assert.ok(!directoryMatch('districts',['D'],'48001',{districts:{D:'48141'}},exampleMap));
 const all={};for(let i=0;i<6;i++){const e=load('economic/data/region-'+i+'.json.gz'),c=load('community/data/region-'+i+'.json.gz');for(const id of Object.keys(e)){assert.ok(c[id]);all[id]={a:{...e[id].a,...c[id].a}}}}
