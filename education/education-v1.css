@@ -9,3 +9,9 @@
 .ei-tool .ei-two select,.ei-tool .ei-two input{width:100%}
 @media(max-width:780px){.ei-tool .ei-two{grid-template-columns:1fr}.ei-tool .ec-heading{flex-wrap:wrap}}
 @media print{.ei-tool .ab-tool-nav,.ei-tool button,.ei-tool input,.ei-tool select,.ei-tool .ei-pagination{display:none!important}.ei-tool .ec-panel{break-inside:avoid}.ei-tool .ec-table-wrap{overflow:visible}}
+
+/* Keep grid children and wide tables within the mobile viewport. */
+.ei-tool .ei-two > *,.ei-tool .ec-panel,.ei-tool .ec-table-wrap,.ei-tool .ec-filter-grid > *{min-width:0;max-width:100%}
+.ei-tool .ec-table-wrap{display:block;width:100%;overflow-x:auto}
+.ei-tool .ec-note,.ei-tool .ec-fact,.ei-tool #ei-sources,.ei-tool #ei-report-summary{overflow-wrap:anywhere}
+@media(max-width:780px){.ei-tool .ei-two,.ei-tool .ec-filter-grid{grid-template-columns:minmax(0,1fr)}.ei-tool .ec-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
