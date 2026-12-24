@@ -1,0 +1,317 @@
+{
+  "version": "1.0",
+  "snapshot": "2026-12-24",
+  "vintages": {
+    "acs": "2020–2024",
+    "places": "2025 release; 2023 BRFSS model-based estimates"
+  },
+  "geographies": 3196,
+  "counties": 3144,
+  "economic_catalog_sha256": "1d13bab29896defe5d28da5e832e6773c59248082f3de9b2c6d3c04cc1292155",
+  "sources": {
+    "b01001.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
+      "sha256": "bee3dffeffb390609d22663f34b2b19b36f5396b2690bb54d24a4ee81ce1fe09",
+      "matched_geographies": 3196,
+      "fields": [
+        "B01001_001",
+        "B01001_003",
+        "B01001_004",
+        "B01001_005",
+        "B01001_006",
+        "B01001_007",
+        "B01001_008",
+        "B01001_009",
+        "B01001_010",
+        "B01001_011",
+        "B01001_012",
+        "B01001_013",
+        "B01001_014",
+        "B01001_015",
+        "B01001_016",
+        "B01001_017",
+        "B01001_018",
+        "B01001_019",
+        "B01001_020",
+        "B01001_021",
+        "B01001_022",
+        "B01001_023",
+        "B01001_024",
+        "B01001_025",
+        "B01001_027",
+        "B01001_028",
+        "B01001_029",
+        "B01001_030",
+        "B01001_031",
+        "B01001_032",
+        "B01001_033",
+        "B01001_034",
+        "B01001_035",
+        "B01001_036",
+        "B01001_037",
+        "B01001_038",
+        "B01001_039",
+        "B01001_040",
+        "B01001_041",
+        "B01001_042",
+        "B01001_043",
+        "B01001_044",
+        "B01001_045",
+        "B01001_046",
+        "B01001_047",
+        "B01001_048",
+        "B01001_049"
+      ]
+    },
+    "b01002.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01002.dat",
+      "sha256": "04784637609550868d9da7321e7a947b34e0a10b654dbf6d344599f97f8de7f8",
+      "matched_geographies": 3196,
+      "fields": [
+        "B01002_001"
+      ]
+    },
+    "b03002.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b03002.dat",
+      "sha256": "ef1a9310905393bf477820de8edb2935c1e9bdb356be65b5ee5fb6fceda911c1",
+      "matched_geographies": 3196,
+      "fields": [
+        "B03002_001",
+        "B03002_003",
+        "B03002_004",
+        "B03002_005",
+        "B03002_006",
+        "B03002_007",
+        "B03002_008",
+        "B03002_009",
+        "B03002_012"
+      ]
+    },
+    "b07003.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b07003.dat",
+      "sha256": "d45340bbb4ec34747cea08f480f1b3bf001b533180a1c9fcf23b4119570b5981",
+      "matched_geographies": 3196,
+      "fields": [
+        "B07003_001",
+        "B07003_004",
+        "B07003_007",
+        "B07003_010",
+        "B07003_013",
+        "B07003_016"
+      ]
+    },
+    "b11001.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b11001.dat",
+      "sha256": "77200c3d9c0d99773bc7f78208bc96f25170e5d4d175a5de320620b478ceaff5",
+      "matched_geographies": 3196,
+      "fields": [
+        "B11001_001",
+        "B11001_002",
+        "B11001_008"
+      ]
+    },
+    "b25002.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25002.dat",
+      "sha256": "eb98debfe8e8533e9a8e647a8c5dca5dbe11401c4de4e4449b4a2ba7dc75620f",
+      "matched_geographies": 3196,
+      "fields": [
+        "B25002_001",
+        "B25002_002",
+        "B25002_003"
+      ]
+    },
+    "b25003.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
+      "sha256": "68e963e1ed60fcf6b0658579cefc6498b7a9eb780b9f3e87fd1b9775c4d4ac6c",
+      "matched_geographies": 3196,
+      "fields": [
+        "B25003_001",
+        "B25003_002",
+        "B25003_003"
+      ]
+    },
+    "b25070.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25070.dat",
+      "sha256": "862ccc17d913305d11e6f802ce4518d76b30585ea0b05b251cd8cf21f8661386",
+      "matched_geographies": 3196,
+      "fields": [
+        "B25070_001",
+        "B25070_007",
+        "B25070_008",
+        "B25070_009",
+        "B25070_010",
+        "B25070_011"
+      ]
+    },
+    "b25091.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25091.dat",
+      "sha256": "152e35f7a5143f3e0a27b58b1ec9c142346d975904964b0cab8990c0ddef5f14",
+      "matched_geographies": 3196,
+      "fields": [
+        "B25091_001",
+        "B25091_008",
+        "B25091_009",
+        "B25091_010",
+        "B25091_011",
+        "B25091_012",
+        "B25091_019",
+        "B25091_020",
+        "B25091_021",
+        "B25091_022",
+        "B25091_023"
+      ]
+    },
+    "b25014.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25014.dat",
+      "sha256": "020e9e669d5a49ce9f59dfff724ef1b13c5b64adc8c0959833cd32b111dcdf49",
+      "matched_geographies": 3196,
+      "fields": [
+        "B25014_001",
+        "B25014_005",
+        "B25014_006",
+        "B25014_007",
+        "B25014_011",
+        "B25014_012",
+        "B25014_013"
+      ]
+    },
+    "b14001.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b14001.dat",
+      "sha256": "e175af4a33616da45fb590da3d67f37eee65a3cb51e6f5864c64ff31fb716b81",
+      "matched_geographies": 3196,
+      "fields": [
+        "B14001_001",
+        "B14001_002",
+        "B14001_003",
+        "B14001_004",
+        "B14001_005",
+        "B14001_006",
+        "B14001_007",
+        "B14001_008",
+        "B14001_009"
+      ]
+    },
+    "b15003.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15003.dat",
+      "sha256": "d0c8609e958022459215c8a31d7452ef7528ee8dd70fbb6f9a99de0f491f42d7",
+      "matched_geographies": 3196,
+      "fields": [
+        "B15003_001",
+        "B15003_002",
+        "B15003_003",
+        "B15003_004",
+        "B15003_005",
+        "B15003_006",
+        "B15003_007",
+        "B15003_008",
+        "B15003_009",
+        "B15003_010",
+        "B15003_011",
+        "B15003_012",
+        "B15003_013",
+        "B15003_014",
+        "B15003_015",
+        "B15003_016",
+        "B15003_017",
+        "B15003_018",
+        "B15003_019",
+        "B15003_020",
+        "B15003_021",
+        "B15003_022",
+        "B15003_023",
+        "B15003_024",
+        "B15003_025"
+      ]
+    },
+    "b08201.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b08201.dat",
+      "sha256": "2f64e698223ba83f97b67dde4a34961a02f230e0359ffc69b9657b89a3df6b4d",
+      "matched_geographies": 3196,
+      "fields": [
+        "B08201_001",
+        "B08201_002"
+      ]
+    },
+    "b28002.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b28002.dat",
+      "sha256": "166527d4a9d0a089b4c46ed8ab13d9c31a5cd1375fba71181567352099339c55",
+      "matched_geographies": 3196,
+      "fields": [
+        "B28002_001",
+        "B28002_004",
+        "B28002_013"
+      ]
+    },
+    "c18108.dat": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-c18108.dat",
+      "sha256": "8116247db31952c99ba053e6b0c767675a9674703b6b32e7705f1e4952f3b426",
+      "matched_geographies": 3196,
+      "fields": [
+        "C18108_001",
+        "C18108_003",
+        "C18108_004",
+        "C18108_007",
+        "C18108_008",
+        "C18108_011",
+        "C18108_012"
+      ]
+    },
+    "places2025.csv": {
+      "url": "https://data.cdc.gov/resource/i46a-9kgh.csv?%24limit=20000&%24select=countyfips%2Caccess2_crudeprev%2Caccess2_crude95ci%2Cbphigh_crudeprev%2Cbphigh_crude95ci%2Cdiabetes_crudeprev%2Cdiabetes_crude95ci%2Cghlth_crudeprev%2Cghlth_crude95ci%2Cmhlth_crudeprev%2Cmhlth_crude95ci%2Ccheckup_crudeprev%2Ccheckup_crude95ci%2Cdisability_crudeprev%2Cdisability_crude95ci%2Cfoodinsecu_crudeprev%2Cfoodinsecu_crude95ci%2Chousinsecu_crudeprev%2Chousinsecu_crude95ci%2Clacktrpt_crudeprev%2Clacktrpt_crude95ci%2Cshututility_crudeprev%2Cshututility_crude95ci%2Cloneliness_crudeprev%2Cloneliness_crude95ci%2Cfoodstamp_crudeprev%2Cfoodstamp_crude95ci&%24order=countyfips",
+      "sha256": "00a226862d99dca10f06d879d6383239ad5484fad8adcedf397242d04a0edbef",
+      "matched_counties": 2956,
+      "unmatched_fips": [],
+      "fields": [
+        "countyfips",
+        "access2_crudeprev",
+        "access2_crude95ci",
+        "bphigh_crudeprev",
+        "bphigh_crude95ci",
+        "diabetes_crudeprev",
+        "diabetes_crude95ci",
+        "ghlth_crudeprev",
+        "ghlth_crude95ci",
+        "mhlth_crudeprev",
+        "mhlth_crude95ci",
+        "checkup_crudeprev",
+        "checkup_crude95ci",
+        "disability_crudeprev",
+        "disability_crude95ci",
+        "foodinsecu_crudeprev",
+        "foodinsecu_crude95ci",
+        "housinsecu_crudeprev",
+        "housinsecu_crude95ci",
+        "lacktrpt_crudeprev",
+        "lacktrpt_crude95ci",
+        "shututility_crudeprev",
+        "shututility_crude95ci",
+        "loneliness_crudeprev",
+        "loneliness_crude95ci",
+        "foodstamp_crudeprev",
+        "foodstamp_crude95ci"
+      ],
+      "release": "2025; 2023 BRFSS inputs for selected measures"
+    }
+  },
+  "places_coverage": {
+    "access2": 2956,
+    "bphigh": 2956,
+    "diabetes": 2956,
+    "ghlth": 2956,
+    "mhlth": 2956,
+    "checkup": 2956,
+    "disability": 2956,
+    "foodinsecu": 2299,
+    "housinsecu": 2299,
+    "lacktrpt": 2299,
+    "shututility": 2299,
+    "loneliness": 2299,
+    "foodstamp": 2299
+  },
+  "limitations": [
+    "Exact FIPS match only; no replacement for absent data.",
+    "ACS negative sentinels are null; no derived margins of error.",
+    "CDC PLACES crude adult estimates and 95% confidence intervals; not direct local survey observations.",
+    "No state or US PLACES estimates are created."
+  ]
+}

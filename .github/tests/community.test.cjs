@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),crypto=require('node:crypto');
+const root=path.join(__dirname,'../..');
+const {metrics,domains,presets,percentile,buildPercentiles,evaluate,merge,csvText,ratio}=require('../../community/community-v1.js');
+const gz=p=>JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(root,p))));
+const em=gz('economic/data/manifest.json.gz'),cm=JSON.parse(fs.readFileSync(path.join(root,'community/data/manifest.json')));
+const e={},c={};for(let i=0;i<6;i++){Object.assign(e,gz('economic/data/region-'+i+'.json.gz'));Object.assign(c,gz('community/data/region-'+i+'.json.gz'))}
+assert.equal(em.catalog.length,3196);assert.equal(cm.geographies,3196);assert.equal(cm.counties,3144);
+assert.equal(Object.keys(c).length,3196);assert.equal(cm.economic_catalog_sha256,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'economic/data/manifest.json.gz'))).digest('hex'));
+const all=merge(e,c,em.catalog),rows=[...all.values()].filter(r=>!r.id.endsWith('000'));
+assert.equal(rows.length,3144);assert.equal(all.size,3196);assert.equal(new Set(rows.map(r=>r.id)).size,3144);assert.ok(rows.every(r=>/^\d{5}$/.test(r.id)));
+const cam=all.get('48061'),us=all.get('00000'),tx=all.get('48000');
+assert.equal(cam.n,'Cameron County, Texas');assert.equal(metrics.population.get(cam),426120);assert.equal(metrics.income.get(cam),52601);
+assert.equal(metrics.medianage.get(cam),32.7);assert.equal(metrics.households.get(cam),138433);assert.equal(metrics.diabetes.get(cam),18.3);
+assert.ok(Math.abs(metrics.poverty.get(cam)-104877/422446*100)<1e-9);
+assert.ok(Math.abs(metrics.rentburden.get(cam)-(4250+2571+4017+10650)/(48155-5016)*100)<1e-9);
+assert.ok(Math.abs(metrics.ownerburden.get(cam)-(2629+1423+2364+4126+1503+922+1752+3072)/(90278-592-1182)*100)<1e-9);
+assert.ok(Math.abs(metrics.broadband.get(cam)-116849/138433*100)<1e-9);
+assert.ok(Math.abs(metrics.newresidents.get(cam)-(6680+2770+2299)/421324*100)<1e-9);
+assert.equal(metrics.foodinsecu.get(cam),null);assert.equal(metrics.diabetes.get(tx),null);assert.equal(metrics.diabetes.get(us),null);assert.ok(Number.isFinite(metrics.population.get(us)));
+assert.equal(metrics.diabetes.uncertainty(cam),'95% CI 16.3% to 20.6%');
+assert.equal(metrics.medianage.uncertainty(cam),'90% MOE ± 0.2');
+for(const k of ['access2','diabetes','foodinsecu','lacktrpt'])assert.equal(rows.filter(r=>Number.isFinite(r.p[k]?.[0])).length,cm.places_coverage[k]);
+for(const r of rows){const age=['child','workingage','senior'].map(k=>metrics[k].get(r));const race=['hispanic','white','black','aian','asian','nhpi','other','multi'].map(k=>metrics[k].get(r));const edu=['nohs','hs','somecollege','bachelor'].map(k=>metrics[k].get(r));for(const v of [age,race,edu])if(v.every(Number.isFinite))assert.ok(Math.abs(v.reduce((a,b)=>a+b,0)-100)<0.01,r.id);for(const m of Object.values(metrics)){const v=m.get(r);assert.ok(v===null||Number.isFinite(v));if(m.kind==='pct'&&m!==metrics.popgrowth&&v!==null)assert.ok(v>=0&&v<=100.000001,m.label+' '+r.id+' '+v)}}
+assert.equal(ratio(1,0),null);assert.equal(ratio(null,10),null);
+assert.deepEqual([...percentile([{id:'a',value:7},{id:'b',value:7},{id:'c',value:9},{id:'d',value:null}])],[['a',25],['b',25],['c',100]]);
+assert.equal(percentile([{id:'x',value:5}]).get('x'),50);
+const p=buildPercentiles(rows),bal=evaluate(cam.id,p,presets.balanced),food=evaluate(cam.id,p,presets.housing);
+assert.ok(Number.isFinite(bal.score));assert.equal(bal.coverage,100);assert.equal(food.score,null);assert.equal(food.coverage,80);
+assert.equal(evaluate(cam.id,p,[0,0,0,0,0,0]).score,null);
+assert.equal(evaluate(cam.id,p,[1,0,0,0,0,0]).score,bal.scores[0]);
+assert.ok(csvText([['fips','value'],['01001','=test'],['48061',null]]).includes('"01001","\'=test"'));
+const complete=rows.filter(r=>Number.isFinite(evaluate(r.id,p,presets.balanced).score)).length;
+assert.ok(complete>2800);
+console.log('PASS: exact geography joins; source counts; domain/indicator formulas; missing values; tie percentile; uncertainty; scores; CSV. Balanced scores:',complete,'of',rows.length);

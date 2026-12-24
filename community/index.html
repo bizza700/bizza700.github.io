@@ -1,0 +1,99 @@
+---
+layout: default
+title: Community Intelligence
+description: Explore U.S. county demographics, well-being, housing, education, health and access, and prioritize community needs using transparent public data.
+author: Advanced Bytes LLC
+permalink: /community/
+---
+<link rel="stylesheet" href="{{ '/economic/economic-v1.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/community/community-v1.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/intelligence-tool-shell.css' | relative_url }}">
+<script defer src="{{ '/assets/js/intelligence-tool-shell.js' | relative_url }}"></script>
+<script defer src="{{ '/community/community-v1.js' | relative_url }}"></script>
+<div class="economic-tool ci-tool ab-tool-shell">
+  <div class="ec-nav ab-tool-nav">
+    <div class="ab-tool-name">Community Intelligence</div>
+    <nav aria-label="Application navigation">
+      <a href="#ci-explorer">Explore</a><a href="#ci-wellbeing">Well-being</a><a href="#ci-housing">Housing</a><a href="#ci-education">Education</a><a href="#ci-health">Health &amp; access</a><a href="#ci-needs">Needs</a><a href="#ci-comparison">Compare</a><a href="#ci-report">Report</a><a href="#ci-sources">Sources</a>
+    </nav>
+  </div>
+  <div class="ec-content">
+    <header class="ec-hero">
+      <div><p class="ec-kicker ab-tool-breadcrumb"><a href="{{ '/intelligence-lab/' | relative_url }}">INTELLIGENCE LAB</a> / COMMUNITY INTELLIGENCE / EXPLORER</p>
+      <h1>Understand the communities you serve.</h1><p>Explore local conditions, compare communities and prioritize needs for planning, investment and service delivery.</p></div>
+      <div class="ec-vintage"><strong>Community conditions</strong><span>County-level public data</span><span>U.S. Census · CDC · BEA</span></div>
+    </header>
+    <section class="ec-panel" id="ci-explorer">
+      <div class="ec-heading"><div><h2>Community explorer</h2><p class="ec-muted">Choose a county or county equivalent from the nationwide catalog.</p></div><button id="ci-reset" type="button">Reset filters</button></div>
+      <div class="ec-filter-grid">
+        <label>State or district<select id="ci-state" disabled></select></label>
+        <label>Find a county<input id="ci-search" type="search" placeholder="County name or FIPS" disabled></label>
+        <label>Selected community<select id="ci-county" disabled></select></label>
+      </div>
+      <p id="ci-status" class="ec-muted" role="status" aria-live="polite">Loading verified nationwide county data…</p>
+      <p id="ci-error" class="ci-error" role="alert" hidden></p><button id="ci-retry" type="button" hidden>Retry data loading</button>
+      <noscript>JavaScript is required to use the community explorer.</noscript>
+    </section>
+    <div id="ci-results" hidden>
+      <div class="ec-heading ec-selected"><div><h2 id="ci-title"></h2><p class="ec-muted" id="ci-subtitle"></p></div><button id="ci-export-profile" type="button">Export community profile CSV</button></div>
+      <div class="ec-metrics" id="ci-metrics"></div>
+      <section class="ec-panel" id="ci-demographics">
+        <div class="ec-heading"><div><h2>Population &amp; households</h2><p class="ec-muted">Understand the residents and households within the selected county.</p></div></div>
+        <div class="ci-two"><div><h3>Age distribution</h3><div class="ec-bars" id="ci-age"></div><div class="ec-facts" id="ci-demographic-facts"></div></div>
+          <div><h3>Race and ethnicity</h3><div class="ec-bars" id="ci-race"></div><p class="ec-note">Mutually exclusive categories: Hispanic or Latino of any race and non-Hispanic races. Census estimates describe population composition, not need scores.</p></div></div>
+      </section>
+      <section class="ec-panel" id="ci-wellbeing">
+        <div class="ec-heading"><div><h2>Community well-being</h2><p class="ec-muted">Household resources, economic security and basic needs.</p></div></div>
+        <div class="ci-two"><div><h3>Economic security</h3><div id="ci-economic" class="ec-facts"></div></div><div><h3>Basic needs</h3><div id="ci-basic" class="ec-facts"></div></div></div>
+      </section>
+      <section class="ec-panel" id="ci-housing">
+        <div class="ec-heading"><div><h2>Housing intelligence</h2><p class="ec-muted">Housing supply, tenure, affordability and crowding.</p></div></div>
+        <div class="ci-two"><div><h3>Housing stock &amp; tenure</h3><div id="ci-stock" class="ec-facts"></div></div><div><h3>Housing affordability</h3><div id="ci-affordability" class="ec-facts"></div></div></div>
+        <p class="ec-note">Cost-burden shares use households with computable housing-cost-to-income ratios. A housing vacancy is not necessarily an available or affordable unit.</p>
+      </section>
+      <section class="ec-panel" id="ci-education">
+        <div class="ec-heading"><div><h2>Education &amp; human capital</h2><p class="ec-muted">Educational attainment and enrollment among residents.</p></div></div>
+        <div class="ci-two"><div><h3>Attainment, ages 25+</h3><div id="ci-attainment" class="ec-bars"></div></div><div><h3>Enrollment, ages 3+</h3><div id="ci-enrollment" class="ec-facts"></div></div></div>
+        <p class="ec-note">Resident-based ACS estimates are not school district enrollment, performance or accountability measures.</p>
+      </section>
+      <section class="ec-panel" id="ci-health">
+        <div class="ec-heading"><div><h2>Health &amp; accessibility</h2><p class="ec-muted">Health conditions, preventive care, mobility and household internet access.</p></div></div>
+        <div class="ci-two"><div><h3>Health and access to care</h3><div class="ec-facts" id="ci-health-facts"></div></div><div><h3>Transportation &amp; connectivity</h3><div id="ci-access" class="ec-facts"></div></div></div>
+        <p class="ec-note">CDC PLACES figures are crude model-based estimates, not direct local survey counts; differences can reflect age composition. Household broadband subscription is not infrastructure availability. Food insecurity is not proximity to a grocery store.</p>
+      </section>
+      <section class="ec-panel" id="ci-needs">
+        <div class="ec-heading"><div><h2>Community needs assessment</h2><p class="ec-muted">Screen relative conditions with customizable priorities and visible evidence.</p></div><button id="ci-export-rank" type="button">Export filtered needs CSV</button></div>
+        <div class="ci-needs-layout">
+          <div class="ci-weight-panel"><label>Priority preset<select id="ci-preset"><option value="balanced">Balanced community planning</option><option value="housing">Housing and basic needs</option><option value="health">Health and accessibility</option><option value="education">Education and opportunity</option><option value="custom">Custom weights</option></select></label>
+          <div id="ci-weights"></div><p class="ec-note" id="ci-weight-status" role="status"></p><button id="ci-weight-reset" type="button">Restore balanced weights</button></div>
+          <div><h3>Selected community needs profile</h3><div id="ci-breakdown"></div><p class="ec-note">Higher scores indicate greater relative need on these indicators. This screening index is not an official eligibility determination, a diagnosis or a validated allocation formula.</p></div>
+        </div>
+        <div class="ec-heading ci-ranking-heading"><div><h3>Matching communities</h3><p class="ec-muted">National county percentiles are independent of the geographic filter.</p></div><label>Sort by<select id="ci-sort"><option value="score">Need score (highest first)</option><option value="poverty">Poverty rate</option><option value="population">Population</option><option value="rentburden">Rent cost burden</option><option value="name">County name</option></select></label></div>
+        <div class="ec-table-wrap" tabindex="0" aria-label="Scrollable needs ranking"><table><thead><tr><th scope="col">Community / FIPS</th><th scope="col">Need score</th><th scope="col">Active weight coverage</th><th scope="col">Population</th><th scope="col">Poverty</th><th scope="col">Rent cost burden</th><th scope="col">Compare</th></tr></thead><tbody id="ci-rankings"></tbody></table></div>
+        <div class="ci-pagination"><span id="ci-page-info" role="status"></span><div><button id="ci-prev" type="button">Previous</button> <button id="ci-next" type="button">Next</button></div></div>
+      </section>
+      <section class="ec-panel" id="ci-comparison">
+        <div class="ec-heading"><div><h2>Community comparison</h2><p class="ec-muted">Compare the selected community with up to four other counties plus direct state and U.S. source benchmarks.</p></div><button id="ci-export-compare" type="button">Export comparison CSV</button></div>
+        <div class="ec-filter-grid"><label>Find a comparison county<input id="ci-compare-search" type="search" placeholder="County name or FIPS"></label><label>Comparison county<select id="ci-compare-county"></select></label><div class="ci-add-field"><button id="ci-compare-add" type="button">Add county</button></div></div>
+        <div class="ci-shortlist" id="ci-shortlist"></div><p class="ec-muted" id="ci-compare-status" role="status"></p>
+        <div class="ci-comparison-controls"><label>Indicators<select id="ci-compare-group"><option value="all">All categories</option><option value="demographics">Population &amp; households</option><option value="wellbeing">Well-being</option><option value="housing">Housing</option><option value="education">Education</option><option value="health">Health &amp; access</option></select></label><label class="ci-check"><input id="ci-benchmarks" type="checkbox" checked> Include state and U.S. benchmarks</label></div>
+        <div class="ec-table-wrap" tabindex="0" aria-label="Scrollable community comparison"><table id="ci-compare-table"></table></div>
+        <p class="ec-note">Only source-published direct state and U.S. estimates are shown. PLACES county estimates are not aggregated; state and U.S. PLACES values and county need scores are not applicable. Rates are not averaged across counties.</p>
+      </section>
+      <section class="ec-panel" id="ci-report">
+        <div class="ec-heading"><div><h2>Community intelligence report</h2><p class="ec-muted">Document the community profile, planning priorities and comparison evidence.</p></div><div class="ci-actions"><button id="ci-report-export" type="button">Download report CSV</button><button id="ci-print" type="button">Print / save PDF</button></div></div>
+        <div id="ci-report-summary"></div><p class="ec-note">Use this report as a starting point for further investigation and community engagement, not as proof of demand, eligibility or causation.</p>
+      </section>
+    </div>
+    <section class="ec-panel" id="ci-sources">
+      <h2>Sources &amp; methodology</h2>
+      <p><a href="https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html">U.S. Census Bureau, ACS 2020–2024 five-year estimates</a>, released January 29, 2026. Detailed table-based summary files and the existing Economic Intelligence snapshot provide population, households, geographic mobility, poverty, income, unemployment, housing, education, vehicle availability, disability and internet subscription. Direct estimates include available published 90% margins of error; calculated ratios do not have derived MOEs. ACS results are multi-year estimates, not point-in-time counts.</p>
+      <p><a href="https://data.cdc.gov/500-Cities-Places/PLACES-County-Data-GIS-Friendly-Format-2025-releas/i46a-9kgh">CDC PLACES, 2025 county GIS-friendly release</a> provides model-based adult crude prevalence estimates for selected health and health-related social needs (2023 BRFSS inputs), with available 95% confidence intervals. CDC data are public domain; estimates are not individual medical records or direct local survey observations. Seven selected health measures have numerical coverage in 2,956 counties; six social-needs measures in 2,299 counties. No derived national or state PLACES rates are reported.</p>
+      <p><a href="https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025">BEA 2025 county personal income release</a>, December 2, 2026, provides historical population and per capita personal income shared with <a href="{{ '/economic/' | relative_url }}">Economic Intelligence</a>. <a href="https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html">Census 2023 County Business Patterns</a>, shared with Economic and <a href="{{ '/business-location/' | relative_url }}">Business Location Intelligence</a>, provides broad employer establishment counts for educational services and healthcare and social assistance. Counts exclude most government establishments and nonemployers, so they are not comprehensive provider counts.</p>
+      <p>Geography: 50 states and D.C., ACS county and county-equivalent catalog, including Connecticut planning regions; exact five-character FIPS only. Territories are not included. Missing, suppressed, or unmatched data remain unavailable; no zero substitution. <a href="data/manifest.json">Download Community Intelligence source manifest</a> and <a href="../economic/data/manifest.json.gz">shared Economic Intelligence manifest</a> with vintages, fields, URLs and source hashes.</p>
+      <p><strong>Needs assessment:</strong> Each need indicator is converted to a midrank percentile across counties with numeric observations; higher values indicate higher need, except median household income (reversed). Ties share a percentile; a lone observation scores 50. Each domain is the mean of its complete indicator percentiles. Overall score is the weighted mean of complete active domains, on a 0–100 scale; if any active domain lacks data, overall score is unavailable. Coverage is available active weight divided by total active weight; zero-weight domains are not required. All-zero weights produce no score. Indicators and raw units appear in the score breakdown and exports. Demographic composition is never part of the score.</p>
+      <p>Presets are illustrative planning priorities, not validated policy or clinical weights. Food insecurity is measured, not geographic food access. FCC infrastructure availability, USDA store proximity, HUD CHAS eligibility data and CDC/ATSDR SVI are not included in this version; no proxies are labeled as those datasets. Census and BEA sources are available for reuse with attribution; see <a href="https://www.census.gov/about/policies/citation.html">Census citation guidance</a> and <a href="https://www.bea.gov/about/policies-and-information/linking">BEA reuse guidance</a>. Independent analysis; no agency endorsement.</p>
+    </section>
+    <p class="ec-footer">Community Intelligence · Public beta v1.0 · Advanced Bytes Intelligence Lab</p>
+  </div>
+</div>

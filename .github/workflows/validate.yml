@@ -325,7 +325,21 @@ jobs:
           grep -Fq "intelligence-tool-shell.css" _site/business-location/index.html
           grep -Fq "/business-location/" _site/intelligence-lab/index.html
 
-      - name: Browser smoke test for Business Location Intelligence
+      - name: Verify Community Intelligence
+        run: |
+          set -e
+          node .github/tests/community.test.cjs
+          node .github/tests/community.dom.test.cjs
+          node --check community/community-v1.js
+          test -f _site/community/index.html
+          test -f _site/community/community-v1.js
+          test -f _site/community/data/manifest.json
+          grep -Fq "assets/icons/AB_logo.png" _site/community/index.html
+          grep -Fq "Privacy Policy" _site/community/index.html
+          grep -Fq "intelligence-tool-shell.css" _site/community/index.html
+          grep -Fq "/community/" _site/intelligence-lab/index.html
+
+      - name: Browser smoke test for Business Location and Community Intelligence
         run: |
           set -e
           npm install --prefix /tmp/ab-playwright playwright@1.55.0
@@ -335,6 +349,7 @@ jobs:
           trap 'kill "$SERVER_PID" || true' EXIT
           for attempt in $(seq 1 20); do curl -fsS http://localhost:8765/business-location/ >/dev/null && break; sleep 1; done
           NODE_PATH=/tmp/ab-playwright/node_modules node .github/tests/business-location.browser.cjs
+          NODE_PATH=/tmp/ab-playwright/node_modules node .github/tests/community.browser.cjs
 
       - name: Upload website build
         uses: actions/upload-artifact@v5
@@ -342,3 +357,4 @@ jobs:
           name: advanced-bytes-preview
           path: _site/
           retention-days: 7
+
