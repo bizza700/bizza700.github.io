@@ -1,0 +1,225 @@
+.workforce-app{color-scheme:dark;--ink:#f5f5f5;--muted:#b8b8b8;--line:#37332c;--gold:#DDAF64;--dark:#111111;--paper:#000000;--green:#DDAF64}
+.workforce-app, .workforce-app *{box-sizing:border-box}
+.workforce-app{scroll-behavior:smooth}
+.workforce-app{margin:0;background:var(--paper);font-family:var(--font-primary,Montserrat,sans-serif);font-size:16px;color:var(--ink);line-height:1.5}
+.workforce-app a{color:var(--green);text-underline-offset:3px}
+.workforce-app button, .workforce-app select, .workforce-app input{font:inherit}
+.workforce-app button, .workforce-app a, .workforce-app select, .workforce-app input{outline-offset:4px}
+.workforce-app button{cursor:pointer}
+.workforce-app button:disabled{opacity:.45;cursor:default}
+.workforce-app h1, .workforce-app h2, .workforce-app h3, .workforce-app p{margin:0}
+.workforce-app h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.06;font-weight:650;letter-spacing:-.045em;max-width:740px}
+.workforce-app h2{font-size:1.18rem;line-height:1.25;letter-spacing:-.025em}
+.workforce-app h3{font-size:1.02rem}
+.workforce-app small, .workforce-app .fine{font-size:.81rem;color:var(--muted)}
+.workforce-app .app-toolbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 4%;background:#0c0c0c;color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #37332c}
+.workforce-app .brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;line-height:1.15;white-space:nowrap}
+.workforce-app .brand b{font-size:.8rem;letter-spacing:.13em}
+.workforce-app .brand small{display:block;color:#cccccc;font-size:.65rem;letter-spacing:.08em;margin-top:5px}
+.workforce-app .brandmark{border:2px solid var(--gold);color:var(--gold);width:45px;height:45px;border-radius:13px;display:grid;place-items:center;letter-spacing:-.14em;font-weight:800;font-size:1.12rem;padding-right:2px}
+.workforce-app nav{display:flex;gap:24px;font-size:.9rem}
+.workforce-app nav a{color:#e0e0e0;text-decoration:none}
+.workforce-app nav a:hover{text-decoration:underline}
+.workforce-app .app-toolbar button{background:transparent;color:#fff;border-color:#6e6048}
+.workforce-app .secondary, .workforce-app .linkbutton{border:1px solid var(--line);background:#111111;color:var(--ink);border-radius:7px;padding:9px 13px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.workforce-app .secondary:hover:not(:disabled){border-color:var(--green)}
+.workforce-app .linkbutton{border:0;color:var(--green);background:transparent;padding:4px}
+.workforce-app{max-width:1460px;margin:auto;padding:28px 4% 0}
+.workforce-app .hero{display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--dark);padding:34px 35px;color:#fff;border-radius:15px;min-height:218px}
+.workforce-app .hero p:not(.eyebrow){color:#cccccc;margin-top:15px;max-width:680px;font-size:1rem}
+.workforce-app .eyebrow{color:#DDAF64;font-size:.72rem;font-weight:700;letter-spacing:.12em;margin-bottom:13px}
+.workforce-app .hero-meta{min-width:150px;border-left:1px solid #473c2d;padding-left:26px;display:flex;flex-direction:column}
+.workforce-app .hero-meta span{font-size:.72rem;color:#cccccc;letter-spacing:.1em}
+.workforce-app .hero-meta strong{font-size:1.9rem;color:#DDAF64;letter-spacing:-.04em}
+.workforce-app .hero-meta small{color:#cccccc}
+.workforce-app .card{background:#111111;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #00000000}
+.workforce-app .filters{margin-top:20px;padding:19px 22px}
+.workforce-app .filter-head, .workforce-app .section-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}
+.workforce-app .filter-grid{display:grid;grid-template-columns:1fr 1fr 2fr;gap:15px}
+.workforce-app .filter-grid label.wide{min-width:0}
+.workforce-app label{display:block;font-size:.88rem;font-weight:650;color:#dedede}
+.workforce-app select, .workforce-app input{width:100%;padding:10px 12px;min-height:45px;border:1px solid #51483c;border-radius:7px;background:#111111;color:var(--ink);margin-top:5px}
+.workforce-app select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#DDAF64 50%),linear-gradient(135deg,#DDAF64 50%,transparent 50%);background-position:calc(100% - 17px) 20px,calc(100% - 12px) 20px;background-size:5px 5px;background-repeat:no-repeat;padding-right:31px}
+.workforce-app .subtle{color:var(--muted);font-size:.87rem;font-weight:400}
+.workforce-app .filters .subtle{margin-top:12px}
+.workforce-app .status{height:30px;font-size:.81rem;color:var(--green);padding:5px 0}
+.workforce-app .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.workforce-app .metric{padding:18px}
+.workforce-app .metric span{font-size:.87rem;font-weight:600;color:#cccccc}
+.workforce-app .metric strong{display:block;font-size:clamp(1.4rem,3vw,2.25rem);font-weight:650;line-height:1.25;letter-spacing:-.035em;white-space:nowrap;margin:9px 0 4px}
+.workforce-app .metric small{display:block}
+.workforce-app .layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:20px;align-items:start}
+.workforce-app .results, .workforce-app .snapshot, .workforce-app .profile, .workforce-app .sources{padding:20px}
+.workforce-app .table-controls{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:13px}
+.workforce-app .table-scroll{overflow:auto}
+.workforce-app table{width:100%;border-collapse:collapse;font-size:.87rem}
+.workforce-app th{background:#22201b;font-weight:650;color:#e0d5c4;text-align:left;padding:11px 9px}
+.workforce-app td{padding:10px 9px;border-bottom:1px solid #2f2d29;vertical-align:top}
+.workforce-app td.number, .workforce-app th.number{text-align:right;white-space:nowrap}
+.workforce-app .occupation{border:0;background:transparent;text-align:left;color:var(--green);font:inherit;font-weight:650;cursor:pointer;padding:0}
+.workforce-app .occupation:hover{text-decoration:underline}
+.workforce-app .code{display:block;color:#b5b5b5;font-size:.77rem;margin-top:2px}
+.workforce-app .selected{background:#2b2418}
+.workforce-app .pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;color:var(--muted);font-size:.85rem}
+.workforce-app .pagination div{display:flex;gap:7px}
+.workforce-app .bars{display:grid;gap:16px}
+.workforce-app .barline{display:flex;gap:12px;align-items:baseline;justify-content:space-between;font-size:.87rem}
+.workforce-app .barline b{white-space:nowrap;font-size:.88rem}
+.workforce-app .bar-label{background:none;border:0;text-align:left;color:var(--green);font:inherit;font-weight:600;padding:0}
+.workforce-app .bar-label:hover{text-decoration:underline}
+.workforce-app .track{height:9px;background:#2c2923;border-radius:3px;overflow:hidden;margin-top:6px}
+.workforce-app .fill{height:100%;background:#DDAF64;border-radius:3px}
+.workforce-app .snapshot .fine{margin-top:20px;line-height:1.5}
+.workforce-app .profile{margin-top:20px;scroll-margin-top:90px}
+.workforce-app .dark{color:#DDAF64;margin:0 0 6px}
+.workforce-app .profile h2{font-size:1.65rem}
+.workforce-app .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.workforce-app .inner{border:1px solid var(--line);border-radius:9px;padding:18px;min-width:0}
+.workforce-app .inner>.subtle{margin:4px 0 15px}
+.workforce-app .inner h3{margin-bottom:2px}
+.workforce-app .inner .fine{margin-top:9px}
+.workforce-app .outlook-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.workforce-app .outlook-grid div{border-radius:6px;background:#1d1a15;padding:12px}
+.workforce-app .outlook-grid strong{display:block;font-size:1.4rem;letter-spacing:-.03em;color:#DDAF64}
+.workforce-app .outlook-grid span{font-size:.78rem;color:#cccccc}
+.workforce-app .facts{display:grid;gap:7px;margin-top:14px;font-size:.86rem}
+.workforce-app .facts div{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid #2c2923;padding-bottom:6px}
+.workforce-app .facts b{text-align:right}
+.workforce-app .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.workforce-app .chip{background:#201d17;border:1px solid #493d2b;padding:5px 9px;border-radius:6px;font-size:.83rem}
+.workforce-app .tasks{padding-left:18px;font-size:.87rem}
+.workforce-app .tasks li{margin-bottom:5px}
+.workforce-app .hidden{display:none!important}
+.workforce-app .sources{margin-top:20px;scroll-margin-top:90px}
+.workforce-app .sources p{font-size:.87rem;margin-top:10px;color:var(--muted)}
+.workforce-app .app-footer{display:flex;justify-content:space-between;color:var(--muted);padding:24px 0;font-size:.83rem}
+.workforce-app #explorer{scroll-margin-top:90px}
+@media(max-width:1000px){
+.workforce-app nav{gap:13px}
+.workforce-app .layout{grid-template-columns:1fr}
+.workforce-app .metrics{grid-template-columns:repeat(2,1fr)}
+.workforce-app .snapshot .bars{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+.workforce-app .app-toolbar{padding:12px 4%;position:static}
+.workforce-app .app-toolbar nav{display:none}
+.workforce-app .brandmark{width:36px;height:36px}
+.workforce-app .brand small{font-size:.58rem}
+.workforce-app .app-toolbar .secondary{font-size:.78rem;padding:7px 9px}
+.workforce-app{padding:14px 3% 0}
+.workforce-app .hero{padding:24px;min-height:0}
+.workforce-app .hero-meta{display:none}
+.workforce-app .filter-grid, .workforce-app .profile-grid{grid-template-columns:1fr}
+.workforce-app .metrics{gap:8px}
+.workforce-app .metric{padding:13px}
+.workforce-app .metric strong{font-size:1.6rem}
+.workforce-app .metric span{font-size:.8rem}
+.workforce-app .metric small{font-size:.75rem}
+.workforce-app .filters, .workforce-app .results, .workforce-app .snapshot, .workforce-app .profile, .workforce-app .sources{padding:15px}
+.workforce-app .section-heading{align-items:flex-start}
+.workforce-app .table-controls{grid-template-columns:1fr}
+.workforce-app .snapshot .bars{grid-template-columns:1fr}
+.workforce-app table{font-size:.8rem}
+.workforce-app td, .workforce-app th{padding:9px 6px}
+.workforce-app .pagination{flex-wrap:wrap;justify-content:center}
+.workforce-app .profile h2{font-size:1.28rem}
+.workforce-app .app-footer{display:block}
+.workforce-app .app-footer span{display:block}
+}
+.workforce-app .table-controls{grid-template-columns:1.25fr 1fr;gap:12px}
+.workforce-app .table-controls select{font-size:.88rem}
+.workforce-app .filters-caption{margin:0 0 10px}
+.workforce-app .growthcol{white-space:nowrap}
+.workforce-app .growthcol .fine{font-weight:400}
+.workforce-app .chart-select{margin-bottom:18px}
+.workforce-app .comparison{margin-top:14px;scroll-margin-top:90px}
+.workforce-app .compare-controls{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:14px}
+.workforce-app .compare-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.workforce-app .compare-summary>div{background:#1d1a15;padding:12px;border-radius:8px}
+.workforce-app .compare-summary strong{display:block;font-size:1.45rem;letter-spacing:-.035em;color:#DDAF64;line-height:1.25}
+.workforce-app .compare-summary span{font-size:.82rem;color:#cccccc}
+.workforce-app .comparison-chart{display:grid;gap:12px;margin:12px 0 18px}
+.workforce-app .comparison-chart .reference{background:#DDAF64}
+.workforce-app .comparison-table{overflow:auto}
+.workforce-app .comparison-table table th:nth-child(n+2), .workforce-app .comparison-table table td:nth-child(n+2){text-align:right}
+.workforce-app .chart-positive{color:#DDAF64}
+.workforce-app .chart-negative{color:#ef9890}
+.workforce-app .negative-fill{background:#ef9890}
+.workforce-app .projection-chart{margin-top:15px}
+.workforce-app .projection-chart .bars{gap:9px}
+.workforce-app .profile-export{align-self:flex-start}
+.workforce-app .comparison .fine{margin-top:12px}
+.workforce-app #compare-status{margin-bottom:10px}
+@media(max-width:1200px){
+.workforce-app nav{gap:12px}
+.workforce-app .growthcol{white-space:normal}
+}
+@media(max-width:680px){
+.workforce-app .table-controls, .workforce-app .compare-controls{grid-template-columns:1fr}
+.workforce-app .compare-summary{grid-template-columns:1fr}
+.workforce-app .profile .section-heading{flex-wrap:wrap}
+.workforce-app .comparison-table{overflow:auto}
+.workforce-app .comparison-table table{min-width:440px}
+.workforce-app .growthcol{min-width:72px}
+}
+.workforce-app .brand-logo{width:45px;height:45px;object-fit:contain}
+@media(max-width:680px){
+.workforce-app .brand-logo{width:36px;height:36px}
+}
+
+/* Advanced Bytes product design tokens and overrides. */
+.workforce-app{max-width:1460px;margin:0 auto;padding:24px 4% 32px;line-height:1.55;min-width:0}
+.workforce-app a:focus-visible,.workforce-app button:focus-visible,.workforce-app input:focus-visible,.workforce-app select:focus-visible{outline:2px solid #DDAF64;outline-offset:3px}
+.workforce-app .app-toolbar{position:static;background:transparent;color:#fff;padding:0 0 18px;border:0;gap:20px;flex-wrap:wrap}
+.workforce-app .app-toolbar nav{display:flex;flex-direction:row;gap:14px;flex-wrap:wrap;width:auto}
+.workforce-app .app-toolbar nav a{margin:0;color:#ddd;font-size:.88rem;padding:4px 0}
+.workforce-app .app-toolbar nav a:hover{color:#DDAF64}
+.workforce-app .back-link{font-size:.9rem;font-weight:600;color:#DDAF64;text-underline-offset:4px}
+.workforce-app .app-toolbar button,.workforce-app #csv,.workforce-app #profile-export{background:#DDAF64;color:#000;border-color:#DDAF64;border-radius:25px;padding:10px 18px}
+.workforce-app .app-toolbar button:hover,.workforce-app #csv:hover,.workforce-app #profile-export:hover{background:#c99c44}
+.workforce-app .secondary{background:#161616;border-color:#51483c;color:#f5f5f5;border-radius:25px}
+.workforce-app .hero{text-align:left;position:relative;min-height:180px;background:radial-gradient(ellipse at 75% 0%,#302417 0,#111 55%,#0c0c0c 100%);border:1px solid #493d2b;border-radius:14px;padding:34px 36px}
+.workforce-app .hero::before{content:none}
+.workforce-app .hero h1{font-weight:700;letter-spacing:-.035em}
+.workforce-app .hero .eyebrow{display:none}
+.workforce-app .hero-meta{min-width:170px}
+.workforce-app .card{max-width:none;display:block;align-items:initial;flex:initial;margin:0;background:#0f0f0f;border:1px solid #37332c;box-shadow:none;text-align:left}
+.workforce-app .filters,.workforce-app .profile,.workforce-app .sources{margin-top:20px}
+.workforce-app .metrics{padding:0;background:transparent;gap:14px}
+.workforce-app .metric{min-width:0;border-top:2px solid #DDAF64}
+.workforce-app .metric strong{color:#DDAF64;font-weight:700;font-size:clamp(1.25rem,2.45vw,2.15rem)}
+.workforce-app .metric small{color:#bbb}
+.workforce-app .status{height:auto;min-height:30px}
+.workforce-app #explorer,.workforce-app #profile,.workforce-app #comparison,.workforce-app #sources{scroll-margin-top:120px}
+.workforce-app th{color:#f0e7d9}
+.workforce-app .occupation,.workforce-app .bar-label{color:#DDAF64}
+.workforce-app .selected{background:#2e2518}
+.workforce-app .fill{background:#DDAF64}
+.workforce-app .comparison-chart .reference{background:#9b9b9b}
+.workforce-app .negative-fill{background:#ef9890}
+.workforce-app .chart-negative{color:#ef9890}
+.workforce-app .app-footer{display:flex;justify-content:space-between;padding:24px 0 0;color:#aaa;border:none;background:none}
+@media(max-width:768px){
+ .workforce-app{padding:14px 4% 28px}
+ .workforce-app .app-toolbar{gap:12px}
+ .workforce-app .app-toolbar nav{order:3;width:100%;gap:8px 16px}
+ .workforce-app .hero{padding:24px}
+ .workforce-app .metric strong{font-size:clamp(1.13rem,4vw,1.65rem)}
+ .workforce-app #explorer,.workforce-app #profile,.workforce-app #comparison,.workforce-app #sources{scroll-margin-top:210px}
+}
+@media(max-width:360px){.workforce-app .metrics{grid-template-columns:1fr}.workforce-app .pagination div{flex-wrap:wrap}}
+@media print{
+ body{background:#fff!important}
+ .navbar, body>footer, #cookie-consent, .workforce-app .app-toolbar,.workforce-app .filters,.workforce-app .status,.workforce-app .table-controls,.workforce-app .pagination,.workforce-app .secondary,.workforce-app .snapshot,.workforce-app .app-footer,.workforce-app .compare-controls,.workforce-app .chart-select{display:none!important}
+ .workforce-app{max-width:none;padding:0;background:#fff!important;color:#111!important;--ink:#111;--muted:#555;--line:#ccc;--green:#795a20}
+ .workforce-app .hero,.workforce-app .card,.workforce-app .inner,.workforce-app .outlook-grid div,.workforce-app .compare-summary>div,.workforce-app th,.workforce-app .chip,.workforce-app .selected{background:#fff!important;color:#111!important;box-shadow:none}
+ .workforce-app .hero{min-height:0;padding:10px 0;border:none}
+ .workforce-app .hero-meta{display:none}
+ .workforce-app p,.workforce-app label,.workforce-app small,.workforce-app span,.workforce-app strong,.workforce-app a,.workforce-app button,.workforce-app .metric strong,.workforce-app .occupation,.workforce-app .bar-label{color:#222!important}
+ .workforce-app .metrics,.workforce-app .profile-grid{grid-template-columns:1fr 1fr}
+ .workforce-app .layout{display:block}
+ .workforce-app .card{break-inside:auto}
+ .workforce-app .inner{break-inside:avoid}
+ .workforce-app .profile{break-before:page}
+ .workforce-app .track,.workforce-app .fill{print-color-adjust:exact}
+}

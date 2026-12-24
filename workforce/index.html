@@ -1,0 +1,46 @@
+---
+layout: default
+title: Workforce Intelligence
+description: Explore official labor market data, occupational wages, projections and skills across the United States.
+author: Advanced Bytes LLC
+permalink: /workforce/
+---
+<link rel="stylesheet" href="{{ '/workforce/style.css' | relative_url }}">
+<script defer src="{{ '/workforce/app.js' | relative_url }}"></script>
+<div class="workforce-app">
+<div class="app-toolbar"><a class="back-link" href="{{ '/pages/solutions.html' | relative_url }}">All solutions</a><nav aria-label="Workforce Intelligence navigation"><a href="#explorer">Explorer</a><a href="#profile">Occupation profile</a><a href="#comparison">Compare markets</a><a href="#sources">Data sources</a></nav><button id="print" class="secondary">Print report</button></div>
+
+<section class="hero"><div><p class="eyebrow">WORKFORCE INTELLIGENCE</p><h1>Workforce Intelligence</h1><p>Explore employment, wages, occupational outlook and skills across the United States using official public data.</p></div><div class="hero-meta"><span>DATA RELEASES</span><strong>2025–2026</strong><small>BLS &amp; O*NET data</small></div></section>
+<section class="filters card" id="explorer" aria-label="Labor market filters">
+<div class="filter-head"><h2>Explore the labor market</h2><button class="linkbutton" id="reset">Reset filters</button></div>
+<div class="filter-grid"><label>Analysis type<select id="scope"><option value="area">Geographic area</option><option value="industry">National industry</option></select></label>
+<label id="geotype-wrap">Geography level<select id="geotype"><option value="4">Metropolitan area</option><option value="2">State</option><option value="1">United States</option><option value="6">Nonmetropolitan area</option><option value="3">U.S. territory</option></select></label>
+<label class="wide" id="area-wrap">Geographic area<select id="area"></select></label>
+<label class="wide hidden" id="industry-wrap">Industry / ownership<select id="industry"></select></label>
+</div><p id="scope-note" class="subtle">Geographic estimates cover all published industries and ownership. National projections are shown separately.</p>
+</section>
+<div class="status" id="status" role="status" aria-live="polite">Loading official datasets…</div>
+<section class="metrics" aria-label="Labor market overview">
+<div class="metric card"><span>Estimated employment</span><strong id="m-emp">N/A</strong><small id="m-area">Selected market</small></div>
+<div class="metric card"><span>Median annual wage</span><strong id="m-med">N/A</strong><small>May 2025 · all occupations</small></div>
+<div class="metric card"><span>Median hourly wage</span><strong id="m-hour">N/A</strong><small>May 2025 · all occupations</small></div>
+<div class="metric card"><span>Published occupations</span><strong id="m-count">N/A</strong><small>Detailed occupational records</small></div>
+</section>
+<div class="layout">
+<section class="card results"><div class="section-heading"><div><h2>Occupations</h2><p id="result-scope" class="subtle"></p></div><button id="csv" class="secondary">Download CSV</button></div>
+<div class="table-controls"><label class="search">Search occupations<input id="search" type="search" placeholder="Search title or SOC code"></label><label>Sort by<select id="sort"><option value="employment">Employment</option><option value="wage">Median annual wage</option><option value="growth">National projected growth</option><option value="name">Occupation name</option></select></label><label>Occupation group<select id="group"><option value="">All occupation groups</option></select></label><label>Minimum median annual wage<select id="minwage"><option value="0">Any wage</option><option value="30000">$30,000+</option><option value="50000">$50,000+</option><option value="75000">$75,000+</option><option value="100000">$100,000+</option><option value="150000">$150,000+</option></select></label></div><p class="fine filters-caption" id="filter-caption"></p>
+<div class="table-scroll"><table><thead><tr><th>Occupation</th><th class="number">Employment</th><th class="number">Median annual wage</th><th class="number growthcol">National growth<br><span class="fine">2025–35</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pagination"><span id="range">0 results</span><div><button class="secondary" id="prev" disabled>Previous</button><button class="secondary" id="next" disabled>Next</button></div></div></section>
+<section class="card snapshot"><div class="section-heading"><div><h2 id="leaders-title">Employment leaders</h2><p class="subtle" id="leaders-subtitle">Top 6 matching detailed occupations</p></div></div><label class="chart-select">Visualize<select id="leader-metric"><option value="employment">Employment</option><option value="wage">Median annual wage</option><option value="growth">National projected growth</option></select></label><div id="leaders" class="bars"></div><p class="fine">Employment estimates are rounded by BLS and exclude self-employed workers. Select an occupation to see more.</p></section>
+</div>
+<section id="profile" class="profile card"><div class="section-heading"><div><p class="eyebrow dark">OCCUPATION PROFILE</p><h2 id="profile-title">Select an occupation</h2><p id="profile-code" class="subtle"></p></div><button class="secondary" id="profile-export" disabled>Download profile CSV</button></div>
+<div id="profile-empty" class="subtle">Choose an occupation from the table to see its wage distribution, projections and competencies.</div>
+<div id="profile-body" class="hidden">
+<div class="profile-grid"><div class="inner"><h3>Wage distribution</h3><p class="subtle" id="wage-scope"></p><div id="wage-bars" class="bars"></div><div id="wage-note" class="fine"></div></div><div class="inner"><h3>National outlook</h3><p class="subtle">BLS 2025–2035 projections · United States</p><div id="projection"></div></div></div>
+<section class="inner comparison" id="comparison"><div class="section-heading"><div><h3>Compare markets</h3><p class="subtle">Compare the selected occupation against another published geographic market.</p></div></div><div class="compare-controls"><label>Benchmark level<select id="compare-type"><option value="1">United States</option><option value="2">State</option><option value="4">Metropolitan area</option><option value="6">Nonmetropolitan area</option><option value="3">U.S. territory</option></select></label><label>Benchmark geography<select id="compare-area"></select></label></div><p class="subtle" id="compare-status" role="status" aria-live="polite"></p><div id="compare-content"></div><p class="fine">Benchmark estimates are cross-industry, all ownership. National industry estimates, if selected, are compared with this broader market and are not equivalent geographic industry estimates. Suppressed and unmatched values remain unavailable. Location quotient compares the occupation’s employment share with the U.S. share; 1.00 indicates equal concentration.</p></section>
+<div class="profile-grid"><div class="inner"><h3>Skills and competencies</h3><p class="subtle">O*NET occupational profiles · importance ratings out of 5</p><label id="onet-selector-wrap" class="hidden">Related O*NET profile<select id="onet-selector"></select></label><div id="skills"></div></div><div class="inner"><h3>Technology and work activities</h3><p class="subtle">Selected examples from the related O*NET profile</p><div id="tech"></div></div></div>
+</div></section>
+<section class="card sources" id="sources"><h2>Sources &amp; methodology</h2><p><a href="https://www.bls.gov/oes/tables.htm" target="_blank" rel="noopener">BLS Occupational Employment and Wage Statistics, May 2025</a> · 585 geographic area codes. Source flags remain visible; unavailable estimates are not substituted with zero.</p><p><a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" target="_blank" rel="noopener">BLS Employment Projections, 2025–2035</a> · National projections are not forecasts for selected local areas or industries. Occupation joins are exact-code candidates, not certified crosswalks.</p><p><a href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET 31.1 Database</a> by USDOL/ETA · December 2026, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> subject to <a href="https://www.onetcenter.org/license_db.html" target="_blank" rel="noopener">license exceptions</a>. Data were reorganized and selected for this explorer. O*NET® is a trademark of USDOL/ETA. Profiles linked by SOC prefix may describe narrower or different specialties; check titles before applying.</p></section>
+<div class="app-footer">Workforce Intelligence <span>Public beta v1.1</span></div>
+
+</div>
