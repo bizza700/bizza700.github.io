@@ -22,7 +22,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),fs=r
  for(const [id,need] of [['profile-export','48061'],['directory-export','480000101146'],['alignment-export','51.3801'],['compare-export','Bexar'],['report-export','DISTRICT FINANCE']]){
   const event=p.waitForEvent('download');await p.locator('#ei-'+id).click();const d=await event;assert.match(fs.readFileSync(await d.path(),'utf8'),new RegExp(need.replace('.','\\.')));
  }
- await p.locator('.ab-tool-nav a[href="#ei-alignment"]').click();await p.waitForTimeout(500);
+ await p.locator('.ab-tool-nav a[href="#ei-alignment"]').click();await p.waitForFunction(()=>{const nav=document.querySelector('.ab-tool-nav').getBoundingClientRect(),section=document.querySelector('#ei-alignment').getBoundingClientRect();return section.top>=nav.bottom-4&&section.top<nav.bottom+50},{},{timeout:5000});
  const pos=await p.evaluate(()=>({nav:document.querySelector('.ab-tool-nav').getBoundingClientRect().top,head:document.querySelector('.navbar').getBoundingClientRect().bottom,section:document.querySelector('#ei-alignment').getBoundingClientRect().top,bottom:document.querySelector('.ab-tool-nav').getBoundingClientRect().bottom}));
  assert.ok(Math.abs(pos.nav-pos.head)<4,JSON.stringify(pos));assert.ok(pos.section>=pos.bottom-4,JSON.stringify(pos));
  await p.locator('#ei-state').selectOption('06');await p.locator('#ei-title').filter({hasText:'California'}).waitFor();assert.match(await p.locator('#ei-alignment-note').innerText(),/California/);
