@@ -8,6 +8,7 @@ const fs=require('node:fs/promises');
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto('http://localhost:8765/business-location/');
  await page.locator('#bl-results').waitFor({state:'visible',timeout:30000});
+ if(await page.locator('#cookie-decline').isVisible())await page.click('#cookie-decline');
  const text=sel=>page.locator(sel).innerText();
  assert.match(await text('#bl-title'),/Cameron County/);
  assert.match(await text('#bl-status'),/3,144/);
@@ -48,8 +49,8 @@ const fs=require('node:fs/promises');
  await page.click('#bl-next');assert.match(await text('#bl-page-info'),/21–40/);
  await page.click('#bl-prev');
  async function sticky(){
-  await page.locator('#bl-comparison').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(250);
+  await page.locator('#bl-comparison').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+  await page.waitForTimeout(500);
   const nav=await page.locator('.ab-tool-nav').boundingBox(),header=await page.locator('.navbar').boundingBox();
   assert.ok(Math.abs(nav.y-(header.y+header.height))<3,JSON.stringify({nav,header}));
  }

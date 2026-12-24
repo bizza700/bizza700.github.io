@@ -17,7 +17,7 @@ permissions:
 jobs:
   validate:
     name: Jekyll Build Validation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -333,6 +333,7 @@ jobs:
           python3 -m http.server 8765 --directory _site &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true' EXIT
+          for attempt in $(seq 1 20); do curl -fsS http://localhost:8765/business-location/ >/dev/null && break; sleep 1; done
           NODE_PATH=/tmp/ab-playwright/node_modules node .github/tests/business-location.browser.cjs
 
       - name: Upload website build
