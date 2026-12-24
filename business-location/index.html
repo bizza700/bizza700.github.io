@@ -1,0 +1,63 @@
+---
+layout: default
+title: Business Location Intelligence
+description: Screen U.S. county markets for business expansion using transparent, customizable industry-specific criteria and public data.
+author: Advanced Bytes LLC
+permalink: /business-location/
+---
+<link rel="stylesheet" href="{{ '/economic/economic-v1.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/intelligence-tool-shell.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/business-location/business-location-v1.css' | relative_url }}">
+<script defer src="{{ '/assets/js/intelligence-tool-shell.js' | relative_url }}"></script>
+<script defer src="{{ '/business-location/business-location-v1.js' | relative_url }}"></script>
+<div class="economic-tool bl-tool ab-tool-shell">
+  <div class="ec-nav ab-tool-nav"><div class="ab-tool-name">Business Location Intelligence</div><nav aria-label="Application navigation"><a href="#bl-explorer">Explore</a><a href="#bl-suitability">Suitability</a><a href="#bl-competition">Competition</a><a href="#bl-consumer">Consumers</a><a href="#bl-growth">Growth</a><a href="#bl-comparison">Compare</a><a href="#bl-report">Report</a><a href="#bl-sources">Sources</a></nav></div>
+  <div class="ec-content">
+    <header class="ec-hero"><div><p class="ec-kicker ab-tool-breadcrumb"><a href="{{ '/intelligence-lab/' | relative_url }}">INTELLIGENCE LAB</a> / BUSINESS LOCATION INTELLIGENCE / EXPLORER</p><h1>Find the right market for your next move.</h1><p>Screen county markets, explore industry presence and compare locations based on your business priorities.</p></div><div class="ec-vintage"><strong>County market screening</strong><span>U.S. Census · BEA regional accounts</span></div></header>
+    <section class="ec-panel" id="bl-explorer"><div class="ec-heading"><div><h2>Market explorer</h2><p class="ec-muted">Choose an industry and screen potential locations.</p></div><button id="bl-reset" type="button">Reset filters</button></div>
+      <div class="ec-filter-grid">
+        <label>State or district<select id="bl-state" disabled></select></label>
+        <label>Find a county<input id="bl-search" type="search" placeholder="County name or FIPS"></label>
+        <label>Selected county<select id="bl-county" disabled></select></label>
+        <label>Find an industry<input id="bl-sector-search" type="search" placeholder="Industry name or NAICS"></label>
+        <label>Industry (NAICS sector)<select id="bl-sector" disabled></select></label>
+        <label>Competition preference<select id="bl-competition-mode"><option value="low">Lower establishment density</option><option value="high">Stronger industry presence</option></select></label>
+      </div>
+      <p id="bl-status" class="ec-muted" role="status" aria-live="polite">Loading nationwide county data…</p><noscript>JavaScript is required to use this explorer.</noscript>
+    </section>
+    <div id="bl-results" hidden>
+      <div class="ec-heading ec-selected"><div><h2 id="bl-title"></h2><p class="ec-muted" id="bl-subtitle"></p></div><button id="bl-add" type="button">Add to comparison</button></div>
+      <div class="ec-metrics" id="bl-metrics"></div>
+      <section class="ec-panel" id="bl-suitability">
+        <div class="ec-heading"><div><h2>Location suitability</h2><p class="ec-muted">National percentile-based scores, adjusted to your priorities.</p></div><button id="bl-export-rank" type="button">Export filtered markets CSV</button></div>
+        <div class="bl-suitability-grid">
+          <div><h3>Business priorities</h3><p class="ec-muted">Industry presets are starting points. Adjust any weight; active weights are normalized to 100%.</p><div id="bl-weights"></div><button id="bl-restore" type="button">Restore industry preset</button><p id="bl-weight-status" role="status" class="ec-note"></p></div>
+          <div><h3>Selected market breakdown</h3><div id="bl-breakdown"></div><p class="ec-note">Ranked only when all active factors have published inputs. Scores are relative, not probabilities of success.</p></div>
+        </div>
+        <div class="ec-heading bl-ranking-head"><h3>Matching markets</h3><label>Sort by<select id="bl-sort"><option value="score">Suitability score</option><option value="population">Population</option><option value="density">Establishments per 10,000</option><option value="growth">Real GDP growth (5 years)</option><option value="name">County name</option></select></label></div>
+        <div class="ec-table-wrap"><table><thead><tr><th scope="col">County / FIPS</th><th scope="col">Score</th><th scope="col">Coverage</th><th scope="col">Population</th><th scope="col">Sector establishments / 10k</th><th scope="col">GDP growth</th><th scope="col">Compare</th></tr></thead><tbody id="bl-rankings"></tbody></table></div>
+        <div class="bl-pagination"><span id="bl-page-info" role="status"></span><div><button id="bl-prev" type="button">Previous</button> <button id="bl-next" type="button">Next</button></div></div>
+      </section>
+      <div class="ec-grid">
+        <section class="ec-panel" id="bl-competition"><h2>Competitive landscape</h2><p id="bl-sector-title" class="ec-muted"></p><div class="ec-facts" id="bl-competitive"></div><p class="ec-note">Employer establishments are not individual competitors, and low density does not prove unmet demand. CBP excludes nonemployers and most government employment. Employment and payroll are noise-infused; G = low, H = moderate, J = high.</p></section>
+        <section class="ec-panel" id="bl-consumer"><h2>Consumer market profile</h2><p class="ec-muted">ACS 2020–2024 estimates</p><div class="ec-facts" id="bl-consumers"></div><p class="ec-note">Household income is a purchasing-power proxy, not consumer spending. Rent and home values describe housing, not commercial real estate. Direct ACS margins of error shown where available.</p></section>
+      </div>
+      <section class="ec-panel" id="bl-growth"><h2>Growth opportunity</h2><p class="ec-muted">BEA 2020–2025 historical estimates</p><div class="ec-grid"><div><h3>Real GDP by year (chained 2017 dollars)</h3><div id="bl-trend" class="ec-bars"></div></div><div id="bl-growth-facts" class="ec-facts"></div></div><p class="ec-note">Historical growth is not a forecast. Changes use exact same-code observations; boundary changes can affect comparisons. Personal income growth is nominal.</p></section>
+      <section class="ec-panel" id="bl-comparison"><div class="ec-heading"><div><h2>Location comparison</h2><p class="ec-muted">Shortlist up to five markets, independent of the current filters.</p></div><button id="bl-export-compare" type="button">Export comparison CSV</button></div>
+        <div class="ec-filter-grid"><label>Find a comparison county<input id="bl-compare-search" type="search" placeholder="County name or FIPS"></label><label>Comparison county<select id="bl-compare-county"></select></label><div class="bl-add-field"><button id="bl-compare-add" type="button">Add county</button></div></div>
+        <div id="bl-shortlist" class="bl-shortlist"></div><p id="bl-compare-status" class="ec-muted" role="status"></p><div class="ec-table-wrap"><table id="bl-compare-table"></table></div>
+      </section>
+      <section class="ec-panel" id="bl-report"><div class="ec-heading"><div><h2>Business location report</h2><p class="ec-muted">Document your selected market, industry, priorities, scores and shortlist.</p></div><div class="bl-actions"><button id="bl-export-report" type="button">Download report CSV</button><button id="bl-print" type="button">Print / save PDF</button></div></div><div id="bl-report-summary"></div><p class="ec-note">Use this report for preliminary screening; verify commercial space, infrastructure, regulations, local competitors, costs and market demand before making an investment.</p></section>
+    </div>
+    <section class="ec-panel" id="bl-sources"><h2>Sources &amp; methodology</h2>
+      <p><a href="https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html">U.S. Census Bureau, ACS 2020–2024 five-year estimates</a>: B01003 population, B19013 income, B25064 rent, B25077 home value, B17001 poverty, B23025 civilian labor force and unemployment, B15003 educational attainment. Direct estimates include available 90% margins of error. Derived rates do not include calculated MOEs.</p>
+      <p><a href="https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html">U.S. Census Bureau, 2023 County Business Patterns</a> (2017 NAICS): employer establishments, March employment, annual payroll (thousands of dollars converted to dollars), employment and payroll noise flags. Sector groups 31–33, 44–45 and 48–49 are represented by 31, 44 and 48; unclassified 99 not selectable. Exact sector keys only; missing records are not zero. No nonemployer statistics are included.</p>
+      <p><a href="https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025">U.S. Bureau of Economic Analysis, December 2, 2026 release</a>: CAGDP1 nominal and real GDP (thousands), CAINC1 personal income (thousands), population and per capita personal income (dollars), 2020–2025. No forecasts or cross-boundary imputations.</p>
+      <p>Shared snapshot: <a href="../economic/data/manifest.json.gz">download manifest with source URLs, vintages and hashes</a>. Exact five-character FIPS joins, ACS catalog (50 states and DC); county equivalents included. Territories, unmatched historical boundaries and missing/suppressed source values are not substituted. No direct county occupation join is made to <a href="{{ '/workforce/' | relative_url }}">Workforce Intelligence</a>; explore its published labor-market geographies separately. See <a href="{{ '/economic/' | relative_url }}">Economic Intelligence</a> for broader profiles.</p>
+      <p><strong>Scoring:</strong> Each indicator is a midrank percentile among all counties with a numeric value (ties share a percentile; a sole observation scores 50). Within-factor indicator percentiles are averaged equally, with lower values reversed where specified. National percentiles are independent of search filters. A factor is missing if any required indicator is absent. A county receives an overall score only with every positive-weight factor available; zero-weight factors are ignored. All-zero weights produce no score. Coverage is available active weight divided by total active weight. No score predicts business success. Inputs and directions are shown beneath each weight.</p>
+      <p>Industry-specific presets and sector metrics represent broad industry preferences, not empirically estimated business success factors. Labor pool and sector employment proxy workforce scale, not available workers or occupations. Annual payroll per employee is not a wage rate. Commercial rents, infrastructure, broadband, business licenses, nonemployer activity and site-level costs are not scored because verified county inputs are not in the shared snapshot.</p>
+      <p>Federal source data are attributed according to <a href="https://www.census.gov/about/policies/citation.html">Census citation policy</a> and <a href="https://www.bea.gov/about/policies-and-information/linking">BEA reuse policy</a>. Independent analysis; no agency endorsement.</p>
+    </section>
+    <p class="ec-footer">Business Location Intelligence · Public beta v1.0 · Advanced Bytes Intelligence Lab</p>
+  </div>
+</div>

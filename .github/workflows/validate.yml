@@ -313,6 +313,28 @@ jobs:
           print("PASS: SEO and publishing infrastructure")
           PY
 
+      - name: Verify Business Location Intelligence
+        run: |
+          set -e
+          node .github/tests/business-location.test.cjs
+          node --check business-location/business-location-v1.js
+          test -f _site/business-location/index.html
+          test -f _site/business-location/business-location-v1.js
+          grep -Fq "assets/icons/AB_logo.png" _site/business-location/index.html
+          grep -Fq "Privacy Policy" _site/business-location/index.html
+          grep -Fq "intelligence-tool-shell.css" _site/business-location/index.html
+          grep -Fq "/business-location/" _site/intelligence-lab/index.html
+
+      - name: Browser smoke test for Business Location Intelligence
+        run: |
+          set -e
+          npm install --prefix /tmp/ab-playwright playwright@1.55.0
+          /tmp/ab-playwright/node_modules/.bin/playwright install --with-deps chromium
+          python3 -m http.server 8765 --directory _site &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          NODE_PATH=/tmp/ab-playwright/node_modules node .github/tests/business-location.browser.cjs
+
       - name: Upload website build
         uses: actions/upload-artifact@v5
         with:
