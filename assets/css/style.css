@@ -844,3 +844,18 @@ footer {
   padding: 0.75rem 1.5rem;
 }
  */
+
+/* Keep the expanded main navigation readable on smaller screens. */
+.navbar .logo { flex-shrink: 0; }
+.navbar .nav-group > .button { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 1180px) {
+  .navbar { padding: 16px 24px; gap: 20px; }
+  .navbar .nav-group { gap: 16px; }
+  .navbar nav { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: flex-end; }
+  .navbar nav a { margin: 0; }
+}
+@media (max-width: 768px) {
+  .navbar nav { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; }
+  .navbar nav a { margin: 0; padding: 4px 0; font-size: 0.9rem; }
+  .navbar .nav-group { gap: 12px; margin-top: 12px; }
+}

@@ -24,6 +24,11 @@
         Services
       </a>
 
+      <a href="{{ '/pages/solutions.html' | relative_url }}"
+         {% if page.url == '/pages/solutions.html' %}class="active" aria-current="page"{% endif %}>
+        Solutions
+      </a>
+
       <a href="{{ '/insights/' | relative_url }}"
          {% if page.url contains '/insights/' or page.url == '/pages/blog.html' %}class="active"{% endif %}>
         Insights
