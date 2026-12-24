@@ -1,4 +1,4 @@
-"""Join 2024-25 NCES EDGE school/agency location county codes to the CCD snapshot.
+"""Join 2025-26 NCES EDGE school/agency location county codes to the CCD snapshot.
 Run from site root: python templates/build-education-geography.py --cache /path/to/raw
 """
 import argparse, collections, csv, gzip, hashlib, io, json, pathlib, urllib.request, zipfile
@@ -12,7 +12,7 @@ with gzip.open('economic/data/manifest.json.gz','rt') as f:catalog={x['id'] for 
 
 def read(kind,filename,idx,length,idlength):
     target=a.cache/filename
-    url=base+('EDGE_GEOCODE_PUBLICSCH_2425.zip' if kind=='schools' else 'EDGE_GEOCODE_PUBLICLEA_2425.zip')
+    url=base+('EDGE_GEOCODE_PUBLICSCH_2526.zip' if kind=='schools' else 'EDGE_GEOCODE_PUBLICLEA_2526.zip')
     if not target.exists():urllib.request.urlretrieve(url,target)
     result={};seen={}
     with zipfile.ZipFile(target) as z:
@@ -39,8 +39,8 @@ for state in manifest['states']:
             if code and code.startswith(state):dest[row[0]]=code
         n[kind]={'matched':sum(row[0] in dest for row in data[kind]),'total':len(data[kind])}
     counts[state]=n
-payload={'version':'2024-25','schools':schools,'districts':districts,'counts':counts,'sources':{'schools':sm,'districts':lm}}
-with open(out/'edge-counties-2425.json.gz','wb') as f:
+payload={'version':'2025-26','schools':schools,'districts':districts,'counts':counts,'sources':{'schools':sm,'districts':lm}}
+with open(out/'edge-counties-2526.json.gz','wb') as f:
     with gzip.GzipFile(fileobj=f,mode='wb',mtime=0,filename='') as g:g.write(json.dumps(payload,separators=(',',':'),sort_keys=True).encode())
 print('Source records',sm['source_records'],lm['source_records'])
 print('Matched records',len(schools),len(districts))
