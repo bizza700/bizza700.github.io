@@ -1,95 +1,25 @@
 ---
-layout: default
+layout: null
 title: Solutions
-description: Explore Advanced Bytes data-driven digital tools for workforce planning, labor market analysis and organizational decision-making.
-author: Advanced Bytes LLC
 permalink: /pages/solutions.html
+sitemap: false
 ---
-<style>
-  .ab-solutions { max-width: 1200px; margin: 0 auto; padding: 72px 32px 80px; box-sizing: border-box; }
-  .ab-solutions * { box-sizing: border-box; }
-  .ab-solutions-intro { max-width: 800px; margin: 0 auto 52px; text-align: center; }
-  .ab-solutions-intro h1 { font-size: clamp(2.3rem, 5.5vw, 4rem); line-height: 1.08; margin: 0 0 20px; letter-spacing: -0.035em; }
-  .ab-solutions-intro p { font-size: 1.12rem; line-height: 1.75; color: var(--color-text-secondary); margin: 0; }
-  .ab-product { display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden; border: 1px solid rgba(221,175,100,.35); border-radius: 16px; background: #0c0c0c; box-shadow: 0 20px 64px rgba(221,175,100,.08); }
-  .ab-product-copy { padding: clamp(26px, 4vw, 48px); }
-  .ab-product-status { display: inline-block; margin: 0 0 20px; color: var(--color-gold); border: 1px solid rgba(221,175,100,.35); border-radius: 24px; padding: 6px 11px; font-size: .85rem; font-weight: 600; }
-  .ab-product h2 { margin: 0 0 16px; font-size: clamp(1.75rem, 3vw, 2.65rem); color: #f5f5f5; line-height: 1.15; letter-spacing: -.025em; }
-  .ab-product p { color: #c8c8c8; line-height: 1.7; font-size: 1rem; }
-  .ab-product ul { list-style: none; padding: 0; margin: 22px 0 28px; }
-  .ab-product li { margin: 12px 0; padding-left: 19px; position: relative; color: #e6e6e6; line-height: 1.55; }
-  .ab-product li:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #DDAF64; position: absolute; left: 0; top: .6em; }
-  .ab-product-copy .button { display: inline-block; padding: 13px 22px; border-radius: 25px; }
-  .ab-product-copy .ab-access { margin: 13px 0 0; font-size: .87rem; color: #aaa; }
-  .ab-product-visual { padding: clamp(26px, 4vw, 48px); background: radial-gradient(ellipse at 70% 0%, #2a2217 0, #111 50%, #0a0a0a 100%); border-left: 1px solid #30281a; display: flex; flex-direction: column; justify-content: center; }
-  .ab-visual-kicker { color: #DDAF64; font-size: .83rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
-  .ab-product-visual h3 { font-size: 1.25rem; margin: 0 0 8px; color: #fff; }
-  .ab-visual-caption { font-size: .88rem !important; margin: 0 0 24px; color: #aaa !important; }
-  .ab-bar-row { margin: 0 0 20px; }
-  .ab-bar-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .9rem; margin-bottom: 8px; color: #ddd; }
-  .ab-bar-label strong { color: #fff; }
-  .ab-bar-track { height: 10px; border-radius: 4px; background: #302c25; overflow: hidden; }
-  .ab-bar { height: 100%; border-radius: 4px; background: #DDAF64; }
-  .ab-bar-secondary { background: #aa9270; }
-  .ab-source { margin: 8px 0 24px !important; font-size: .82rem !important; color: #aaa !important; }
-  .ab-market-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-top: 1px solid #3b3326; padding-top: 22px; }
-  .ab-market-stats strong { color: #DDAF64; font-size: 1.6rem; display: block; margin-bottom: 4px; }
-  .ab-market-stats span { color: #c4c4c4; font-size: .86rem; line-height: 1.5; }
-  .ab-solutions-contact { display: flex; align-items: center; justify-content: space-between; gap: 28px; border-top: 1px solid #30291e; margin-top: 64px; padding-top: 32px; }
-  .ab-solutions-contact h2 { margin: 0 0 10px; font-size: 1.4rem; color: #DDAF64; }
-  .ab-solutions-contact p { margin: 0; line-height: 1.6; color: #c8c8c8; }
-  .ab-solutions-contact a { white-space: nowrap; color: #DDAF64; text-underline-offset: 4px; font-weight: 600; }
-  @media (max-width: 820px) {
-    .ab-solutions { padding: 48px 20px 56px; }
-    .ab-solutions-intro { margin-bottom: 30px; }
-    .ab-product { grid-template-columns: 1fr; }
-    .ab-product-visual { border-left: 0; border-top: 1px solid #30281a; }
-    .ab-solutions-contact { align-items: flex-start; flex-direction: column; margin-top: 40px; gap: 16px; }
-  }
-</style>
-<main class="ab-solutions">
-  <section class="ab-solutions-intro">
-    <h1>Solutions</h1>
-    <p>Explore practical digital tools that turn data into informed decisions for businesses, nonprofits, workforce organizations and community leaders.</p>
-  </section>
-  <article class="ab-product" aria-labelledby="ab-workforce-title">
-    <div class="ab-product-copy">
-      <span class="ab-product-status">Public beta</span>
-      <h2 id="ab-workforce-title">Workforce Intelligence</h2>
-      <p>Explore the U.S. labor market to better understand talent availability, compensation, occupational outlook and the skills employers need.</p>
-      <ul>
-        <li>Explore employment and wages by occupation, geography and industry.</li>
-        <li>Compare labor markets and benchmark compensation.</li>
-        <li>Review occupational skills, work activities and national projections.</li>
-        <li>Download selected data for further analysis.</li>
-      </ul>
-      <a class="button" href="{{ '/workforce/' | relative_url }}">Launch Workforce Intelligence</a>
-      <p class="ab-access">Powered by public BLS and O*NET data.</p>
-    </div>
-    <div class="ab-product-visual" aria-label="Example wage comparison from the workforce data">
-      <div class="ab-visual-kicker">Inside the explorer</div>
-      <h3>General and operations managers</h3>
-      <p class="ab-visual-caption">Median annual wages · May 2025</p>
-      <div class="ab-bar-row">
-        <div class="ab-bar-label"><span>United States</span><strong>$105,770</strong></div>
-        <div class="ab-bar-track" aria-hidden="true"><div class="ab-bar" style="width:100%"></div></div>
-      </div>
-      <div class="ab-bar-row">
-        <div class="ab-bar-label"><span>Brownsville-Harlingen, TX</span><strong>$75,350</strong></div>
-        <div class="ab-bar-track" aria-hidden="true"><div class="ab-bar ab-bar-secondary" style="width:71.24%"></div></div>
-      </div>
-      <p class="ab-source">Source: U.S. Bureau of Labor Statistics, OEWS.</p>
-      <div class="ab-market-stats">
-        <div><strong>585</strong><span>Geographic areas</span></div>
-        <div><strong>449</strong><span>National industry and ownership combinations</span></div>
-      </div>
-    </div>
-  </article>
-  <section class="ab-solutions-contact">
-    <div>
-      <h2>Need a solution for your organization?</h2>
-      <p>Let's discuss your data, operations and strategic needs.</p>
-    </div>
-    <a href="{{ '/pages/contact.html' | relative_url }}">Contact Advanced Bytes</a>
-  </section>
-</main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Intelligence Lab | Advanced Bytes</title>
+  <link rel="canonical" href="{{ '/intelligence-lab/' | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/intelligence-lab/' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <main style="padding:48px 24px;text-align:center">
+    <h1>Advanced Bytes Intelligence Lab</h1>
+    <p>Our public solutions now live in the Intelligence Lab.</p>
+    <a class="button" href="{{ '/intelligence-lab/' | relative_url }}">Explore Intelligence Lab</a>
+  </main>
+</body>
+</html>
