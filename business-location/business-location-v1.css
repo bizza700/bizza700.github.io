@@ -1,0 +1,23 @@
+.bl-tool .ab-tool-nav nav{gap:8px 14px}
+.bl-tool section[id]{scroll-margin-top:calc(var(--site-header-height) + var(--tool-nav-height) + 20px)}
+.bl-tool h3{font-size:1rem;margin:0 0 8px;color:var(--ec-ink)}
+.bl-tool .bl-suitability-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.bl-tool .bl-weight{border-bottom:1px solid var(--ec-line);padding:12px 0}
+.bl-tool .bl-weight-line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bl-tool .bl-weight input{min-height:26px;padding:0;accent-color:#286354;margin:4px 0;cursor:pointer}
+.bl-tool .bl-weight small{display:block;font-weight:400;color:var(--ec-muted);font-size:.78rem}
+.bl-tool .bl-rank-button{border:0;text-align:left;padding:0;text-decoration:underline;text-underline-offset:3px;background:transparent}
+.bl-tool .bl-ranking-head{margin-top:24px}
+.bl-tool .bl-pagination,.bl-tool .bl-actions,.bl-tool .bl-shortlist{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bl-tool .bl-pagination{justify-content:space-between;margin-top:15px;font-size:.85rem;color:var(--ec-muted)}
+.bl-tool .bl-shortlist{margin:12px 0}
+.bl-tool .bl-shortlist button{border-radius:20px}
+.bl-tool .bl-add-field{display:flex;align-items:end}
+.bl-tool .bl-score{font-size:1.6rem;font-weight:750;color:#286354;margin:10px 0}
+.bl-tool .bl-selected-row{background:#f2f6f2}
+.bl-tool #bl-sources p{font-size:.86rem;margin-top:12px;color:var(--ec-muted)}
+.bl-tool #bl-report-summary p{margin:8px 0}
+.bl-tool #bl-weights{margin-bottom:12px}
+@media(max-width:800px){.bl-tool .bl-suitability-grid{grid-template-columns:1fr;gap:20px}}
+@media(max-width:680px){.bl-tool .ab-tool-nav{position:sticky;top:var(--site-header-height);padding:8px 3%}.bl-tool .ab-tool-nav nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;gap:12px;padding-bottom:3px}.bl-tool .ab-tool-nav nav a{flex-shrink:0}}
+@media print{.bl-tool #bl-explorer,.bl-tool #bl-weights,.bl-tool .bl-pagination,.bl-tool .bl-ranking-head,.bl-tool #bl-rankings,.bl-tool #bl-suitability .ec-table-wrap,.bl-tool .bl-shortlist,.bl-tool #bl-restore{display:none!important}.bl-tool .ec-grid,.bl-tool .bl-suitability-grid{display:block}.bl-tool .ec-panel{break-inside:auto}.bl-tool .ec-table-wrap{overflow:visible}.bl-tool .ec-table-wrap td,.bl-tool .ec-table-wrap th{font-size:10px;padding:4px}.bl-tool .bl-rank-button{display:none}.bl-tool .ec-hero .ab-tool-breadcrumb{color:#444}}
