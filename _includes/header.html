@@ -25,7 +25,7 @@
       </a>
 
       <a href="{{ '/intelligence-lab/' | relative_url }}"
-         {% if page.url == '/intelligence-lab/' %}class="active" aria-current="page"{% elsif page.url contains '/workforce/' %}class="active" aria-current="location"{% endif %}>
+         {% if page.url == '/intelligence-lab/' %}class="active" aria-current="page"{% elsif page.url contains '/workforce/' or page.url contains '/economic/' %}class="active" aria-current="location"{% endif %}>
         Intelligence Lab
       </a>
 

@@ -1,0 +1,44 @@
+---
+layout: default
+title: Economic Intelligence
+description: Compare county economies, business activity, industry concentration and market characteristics using public U.S. Census and BEA data.
+author: Advanced Bytes LLC
+permalink: /economic/
+---
+<link rel="stylesheet" href="{{ '/economic/economic-v1.css' | relative_url }}">
+<script defer src="{{ '/economic/economic-v1.js' | relative_url }}"></script>
+<div class="economic-tool">
+  <div class="ec-nav"><a href="{{ '/intelligence-lab/' | relative_url }}">Intelligence Lab</a><strong>Economic Intelligence</strong><nav aria-label="Application navigation"><a href="#ec-explore">Explore</a><a href="#ec-industry">Industries</a><a href="#ec-trends">Growth</a><a href="#ec-compare">Compare</a><a href="#ec-sources">Sources</a></nav><button id="ec-print" type="button">Print report</button></div>
+  <div class="ec-content">
+    <header class="ec-hero"><div><p class="ec-kicker">PUBLIC DATA. PRACTICAL INTELLIGENCE.</p><h1>Understand the economy behind the opportunity.</h1><p>Explore local economic conditions, employer activity and household characteristics across the United States.</p></div><div class="ec-vintage"><strong>3 data programs</strong><span>BEA 2025 · ACS 2020–2024 · CBP 2023</span></div></header>
+    <section class="ec-panel ec-controls" id="ec-explore"><div class="ec-heading"><h2>Explore a market</h2><button id="ec-reset" type="button">Reset</button></div>
+      <div class="ec-filter-grid"><label>State or district<select id="ec-state"></select></label><label>Find a county<input id="ec-search" type="search" placeholder="Name or five-digit FIPS" autocomplete="off"></label><label>County or equivalent<select id="ec-county" size="1"></select></label></div>
+      <p class="ec-muted" id="ec-status" role="status" aria-live="polite">Loading nationwide catalog…</p><noscript>JavaScript is needed to explore the data.</noscript>
+    </section>
+    <div id="ec-results" hidden>
+      <div class="ec-heading ec-selected"><div><h2 id="ec-title"></h2><p id="ec-coverage" class="ec-muted"></p></div><button id="ec-export" type="button">Export profile CSV</button></div>
+      <div class="ec-metrics" id="ec-metrics"></div>
+      <div class="ec-grid">
+      <section class="ec-panel"><h2>Market characteristics</h2><p class="ec-muted">ACS 2020–2024 five-year estimates</p><div id="ec-market" class="ec-facts"></div><p class="ec-note">Rates are derived from published estimates; margins of error for derived rates are not calculated. Income, rent and home value are estimates, not current market prices.</p></section>
+      <section class="ec-panel"><h2>Business activity</h2><p class="ec-muted">2023 County Business Patterns · covered employer establishments</p><div id="ec-business" class="ec-facts"></div><p class="ec-note">Employment is measured in the week of March 12. Annual payroll per employee is an approximate ratio, not a salary or wage rate.</p></section>
+      </div>
+      <section class="ec-panel" id="ec-industry"><div class="ec-heading"><div><h2>Industry landscape</h2><p class="ec-muted">2023 CBP · published NAICS sectors</p></div><button id="ec-industry-export" type="button">Export industries CSV</button></div>
+       <div class="ec-filter-grid"><label>Search sector<input id="ec-sector-search" type="search" placeholder="Industry or NAICS"></label><label>Rank sectors by<select id="ec-sort"><option value="emp">Employment</option><option value="est">Establishments</option><option value="pay">Annual payroll</option><option value="lq">Location quotient</option></select></label></div>
+       <div id="ec-bars" class="ec-bars"></div><div class="ec-table-wrap"><table><thead><tr><th>Sector</th><th>Establishments</th><th>Employees / flag</th><th>Annual payroll / flag</th><th>U.S. location quotient</th></tr></thead><tbody id="ec-industries"></tbody></table></div>
+       <p class="ec-note">G = low noise, H = moderate noise, J = high noise. Missing sector values are not treated as zero. LQ is the sector's share of covered county employment divided by the same national share; above 1 indicates specialization, not a recommendation.</p>
+      </section>
+      <div class="ec-grid">
+      <section class="ec-panel" id="ec-trends"><h2>Economic growth</h2><p class="ec-muted">BEA 2020–2025 · inflation-adjusted GDP</p><div id="ec-trend" class="ec-bars"></div><div id="ec-growth" class="ec-facts"></div><p class="ec-note">Real GDP uses chained 2017 dollars; growth is calculated from unrounded published levels. Chained-dollar levels are not additive across industries.</p></section>
+      <section class="ec-panel"><h2>Opportunity explorer</h2><p class="ec-muted">Evidence to investigate, not investment advice</p><div id="ec-opportunities" class="ec-facts"></div><p class="ec-note">Specialization and growth describe economic conditions, not future demand or business viability. Evaluate local regulation, competition and costs separately.</p></section>
+      </div>
+      <section class="ec-panel" id="ec-compare"><div class="ec-heading"><div><h2>Compare markets</h2><p class="ec-muted">County, state and U.S. benchmarks by source vintage</p></div><button id="ec-compare-export" type="button">Export comparison CSV</button></div><div class="ec-filter-grid"><label>Benchmark type<select id="ec-benchmark-type"><option value="state">Selected county's state</option><option value="us">United States</option><option value="county">Another county</option></select></label><label>Search benchmark county<input id="ec-benchmark-search" type="search" placeholder="Name or FIPS" disabled></label><label>Benchmark county<select id="ec-benchmark" disabled></select></label></div><p id="ec-compare-status" role="status" class="ec-muted"></p><div class="ec-table-wrap"><table><thead><tr><th>Indicator / vintage</th><th id="ec-col-a">Selected market</th><th id="ec-col-b">Benchmark</th><th>Difference</th></tr></thead><tbody id="ec-comparison"></tbody></table></div><p class="ec-note">Rate differences are percentage points. Dollar and count differences are absolute, not adjusted for cost of living or population.</p></section>
+    </div>
+    <section class="ec-panel" id="ec-sources"><h2>Sources &amp; methodology</h2>
+      <p><a href="https://www.census.gov/programs-surveys/acs/data/summary-file.html">U.S. Census Bureau, ACS 2020–2024 five-year summary files</a> · B01003, B19013, B25064, B25077, B17001, B23025 and B15003. Population, median household income, gross rent, home value, poverty, unemployment and educational attainment. Published margins of error (90% confidence) retained for direct estimates; negative special codes are unavailable.</p>
+      <p><a href="https://www.census.gov/data/datasets/2023/econ/cbp/2023-cbp.html">U.S. Census Bureau, County Business Patterns 2023</a> · U.S., state and county files, all legal forms, total and sector rows. Employer businesses only; no imputation of missing or suppressed observations. Payroll is published in thousands of dollars and displayed as dollars.</p>
+      <p><a href="https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025">Bureau of Economic Analysis, regional accounts, December 2, 2026 release</a> · CAGDP1 lines 1 and 3; CAINC1 lines 1, 2 and 3. Historical data 2020–2025, in current or chained 2017 dollars as labeled. GDP and personal income are distinct concepts.</p>
+      <p>Join uses exact five-character county FIPS or state/national identifiers; the ACS geography file defines the catalog for the 50 states and DC. Boundary changes and publication gaps can prevent matching across years. No crosswalk or aggregate substitution is applied. Individual sources have different reference periods and populations.</p><p>Federal public data are attributed to their agencies; see the <a href="https://www.census.gov/about/policies/citation.html">Census citation policy</a> and <a href="https://www.bea.gov/about/policies-and-information/linking">BEA reuse policy</a>.  This independent application does not imply agency endorsement. <a href="data/manifest.json.gz">Download source manifest (gzip JSON)</a> · <a href="{{ '/pages/contact.html' | relative_url }}">Contact Advanced Bytes for tailored solutions</a>.</p>
+    </section>
+    <p class="ec-footer">Economic Intelligence · Public beta v1.0 · Advanced Bytes Intelligence Lab</p>
+  </div>
+</div>
