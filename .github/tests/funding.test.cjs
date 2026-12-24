@@ -1,0 +1,34 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),zlib=require('node:zlib'),F=require('../../funding/funding-v1.js');
+const read=p=>JSON.parse(zlib.gunzipSync(fs.readFileSync(p)));
+const g=read('funding/data/opportunities.json.gz'),h=read('funding/data/history.json.gz'),econ=read('economic/data/manifest.json.gz');
+assert.equal(g.count,g.records.length);assert.equal(new Set(g.records.map(r=>r.id)).size,g.count);assert.ok(g.detailCount/g.count>.9);
+assert.ok(g.records.every(r=>r.title&&r.number&&['forecasted','posted'].includes(r.status)));
+assert.ok(g.records.some(r=>r.status==='posted')&&g.records.some(r=>r.status==='forecasted'));
+assert.equal(h.years.length,5);assert.deepEqual(h.awardTypeCodes,['02','03','04','05','F001','F002']);
+for(const scope of ['place_of_performance','recipient_location']){
+ assert.ok(Object.keys(h.records[scope]).length>3100);assert.ok(h.years.every(y=>Number.isFinite(h.records[scope]['00000'][y])));
+ assert.ok(h.years.every(y=>Number.isFinite(h.records[scope]['48215'][y])));
+ assert.ok(Object.keys(h.records[scope]).every(k=>econ.catalog.some(r=>r.id===k)));
+}
+const programs=read('funding/data/programs.json.gz');assert.equal(Object.keys(programs.programs).length,programs.count);assert.ok(programs.count>2000);assert.ok(programs.programs['84.010']);
+assert.notDeepEqual(h.records.place_of_performance['48215'],h.records.recipient_location['48215']);
+assert.deepEqual(F.location('48215'),{country:'USA',state:'TX',county:'215'});
+assert.deepEqual(F.location('48000'),{country:'USA',state:'TX'});assert.deepEqual(F.location('00000'),{country:'USA'});
+assert.deepEqual(F.liveFilters('48215','recipient_location',2026,'Department of Education','84.010','small_business'),{time_period:[{start_date:'2025-10-01',end_date:'2026-09-30'}],award_type_codes:['02','03','04','05','F001','F002'],recipient_locations:[{country:'USA',state:'TX',county:'215'}],agencies:[{type:'awarding',tier:'toptier',name:'Department of Education'}],program_numbers:['84.010'],recipient_type_names:['small_business']});
+const day='2026-12-24',o={id:'1',title:'School grant',number:'NOFO-1',agency:'Dept of Education',agencyCode:'ED',status:'posted',posted:'2026-12-01',close:'2027-01-01',categories:['ED'],applicants:['05'],floor:1000,ceiling:10000,instruments:['G'],alns:['84.010']};
+const b={...o,id:'2',title:'Forecast',status:'forecasted',estimatedClose:'2027-02-01',close:null,applicants:['99'],ceiling:null};const c={...o,id:'3',title:'Closed date',close:'2026-12-01',ceiling:0};const d={...o,id:'4',title:'Undated',close:null,ceiling:null};
+assert.deepEqual(F.queryRows([o,b,c,d],{status:'upcoming',sort:'deadline'},day).map(r=>r.id),['1','4']);
+assert.deepEqual(F.queryRows([o,b,c,d],{applicant:'12',sort:'deadline'},day).map(r=>r.id),['2']);
+assert.deepEqual(F.queryRows([o,b,c,d],{search:'84.010 school',min:'5000'},day).map(r=>r.id),['1']);
+assert.deepEqual(F.calendar([o,b,c,d],'30',day).rows.map(x=>x.id),['1','4']);
+let answers={org:'05',priority:'ED',request:'4000',geo:'1',need:'1',ready:'1',other:'1'};
+assert.equal(F.assess(o,answers,F.defaults,day).score,100);
+assert.equal(F.assess(o,{...answers,org:'23'},F.defaults,day).blocked,true);
+assert.equal(F.assess(o,{...answers,geo:'0'},F.defaults,day).score,null);
+assert.equal(F.assess(o,{...answers,other:'0'},F.defaults,day).score,null);
+assert.equal(F.assess(c,answers,F.defaults,day).blocked,true);
+assert.equal(F.assess(o,{org:'05'},F.defaults,day).coverage,30);
+assert.equal(F.assess(o,answers,[20,20,20,20,5,5],day).score,null);
+assert.match(F.csv([['=2+2','"quote"',-8]]),/"'=2\+2","""quote""","-8"/);
+console.log('Funding data and model tests passed: '+g.count+' opportunities; '+h.years.join(', ')+'; '+econ.catalog.length+' catalog geographies');

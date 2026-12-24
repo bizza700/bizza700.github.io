@@ -1,0 +1,23 @@
+.funding-tool .fi-load{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px}
+.funding-tool h3{font-size:1.05rem;margin:20px 0 8px;color:var(--ec-ink)}
+.funding-tool .fi-actions,.funding-tool .fi-pagination{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.funding-tool .fi-pagination{justify-content:center;margin:14px 0;font-size:.87rem;color:var(--ec-muted)}
+.funding-tool .fi-detail{border:1px solid var(--ec-line);border-left:4px solid var(--ec-gold);padding:16px;margin-top:16px;background:#f9fbfa;border-radius:7px;overflow-wrap:anywhere}
+.funding-tool .fi-detail h3{margin-top:0}.funding-tool .fi-detail p{margin:8px 0}.funding-tool .fi-detail details{margin-top:10px}.funding-tool .fi-detail summary{cursor:pointer;font-weight:600}
+.funding-tool .fi-detail .fi-actions{margin-top:10px}
+.funding-tool .fi-scroll{max-height:650px;overflow:auto}
+.funding-tool table{text-align:left;min-width:660px}.funding-tool table th,.funding-tool table td{text-align:left;overflow-wrap:anywhere}.funding-tool table th{position:sticky;top:0;z-index:1}.funding-tool td.fi-number,.funding-tool th.fi-number{text-align:right;white-space:nowrap}
+.funding-tool .fi-title-cell{min-width:240px;max-width:420px}.funding-tool .fi-sub{font-size:.76rem;display:block;color:var(--ec-muted);margin-top:4px}
+.funding-tool .fi-pill{border-radius:5px;padding:3px 6px;background:#e6eee8;font-size:.78rem;font-weight:650;display:inline-block}.funding-tool .fi-forecast{background:#f3e9cc;color:#654900}
+.funding-tool .fi-score{background:#eff5f0;border-radius:8px;padding:16px;margin-top:14px}.funding-tool .fi-score strong{font-size:1.3rem}
+.funding-tool .fi-score.fi-block{background:#fff0e8;color:#853800}
+.funding-tool .fi-bar-line{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(90px,150px);align-items:center;gap:8px;font-size:.85rem}.funding-tool .fi-bar-line .ec-track{position:relative}.funding-tool .fi-bar-line .negative{background:#b35f31}.funding-tool .fi-bar-line strong{text-align:right}
+.funding-tool .fi-review-link{white-space:nowrap}.funding-tool #fi-report-summary ul{padding-left:20px}.funding-tool #fi-report-summary li{margin:4px 0}
+.funding-tool .fi-empty{color:var(--ec-muted);padding:12px 0}
+.funding-tool .fi-live-block{margin-top:18px}
+.funding-tool .ec-metric strong{font-size:clamp(1.1rem,2.2vw,1.85rem)}
+@media(max-width:680px){.funding-tool .fi-bar-line{grid-template-columns:45px minmax(0,1fr) 92px}.funding-tool .ec-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.funding-tool .fi-scroll{max-height:540px}}
+@media print{.funding-tool .fi-pagination,.funding-tool .fi-load,.funding-tool #fi-opportunities,.funding-tool #fi-programs,.funding-tool #fi-calendar,.funding-tool #fi-geography,.funding-tool #fi-history,.funding-tool #fi-alignment{display:none!important}.funding-tool #fi-report{display:block!important}.funding-tool #fi-report-summary table{min-width:0}.funding-tool #fi-report-summary .ec-table-wrap{overflow:visible}.funding-tool #fi-sources{break-inside:auto}}
+.funding-tool #fi-report-summary{min-width:0;overflow-wrap:anywhere}
+.funding-tool #fi-report-summary .ec-table-wrap{max-width:100%}
+.funding-tool #fi-detail{scroll-margin-top:calc(var(--site-header-height) + var(--tool-nav-height) + 20px)}
