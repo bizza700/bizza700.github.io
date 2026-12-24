@@ -1,0 +1,63 @@
+.ab-lab { max-width: 1200px; margin: 0 auto; padding: 72px 32px 80px; box-sizing: border-box; }
+  .ab-lab * { box-sizing: border-box; }
+  .ab-lab-intro { max-width: 800px; margin: 0 auto 52px; text-align: center; }
+  .ab-lab-intro h1 { font-size: clamp(2.3rem, 5.5vw, 4rem); line-height: 1.08; margin: 0 0 20px; letter-spacing: -0.035em; }
+  .ab-lab-intro p { font-size: 1.12rem; line-height: 1.75; color: var(--color-text-secondary); margin: 0; }
+  .ab-lab-product { display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden; border: 1px solid rgba(221,175,100,.35); border-radius: 16px; background: #0c0c0c; box-shadow: 0 20px 64px rgba(221,175,100,.08); }
+  .ab-lab-product-copy { padding: clamp(26px, 4vw, 48px); }
+  .ab-lab-product-status { display: inline-block; margin: 0 0 20px; color: var(--color-gold); border: 1px solid rgba(221,175,100,.35); border-radius: 24px; padding: 6px 11px; font-size: .85rem; font-weight: 600; }
+  .ab-lab-product h2 { margin: 0 0 16px; font-size: clamp(1.75rem, 3vw, 2.65rem); color: #f5f5f5; line-height: 1.15; letter-spacing: -.025em; }
+  .ab-lab-product p { color: #c8c8c8; line-height: 1.7; font-size: 1rem; }
+  .ab-lab-product ul { list-style: none; padding: 0; margin: 22px 0 28px; }
+  .ab-lab-product li { margin: 12px 0; padding-left: 19px; position: relative; color: #e6e6e6; line-height: 1.55; }
+  .ab-lab-product li:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #DDAF64; position: absolute; left: 0; top: .6em; }
+  .ab-lab-product-copy .button { display: inline-block; padding: 13px 22px; border-radius: 25px; }
+  .ab-lab-product-copy .ab-access { margin: 13px 0 0; font-size: .87rem; color: #aaa; }
+  .ab-lab-product-visual { padding: clamp(26px, 4vw, 48px); background: radial-gradient(ellipse at 70% 0%, #2a2217 0, #111 50%, #0a0a0a 100%); border-left: 1px solid #30281a; display: flex; flex-direction: column; justify-content: center; }
+  .ab-visual-kicker { color: #DDAF64; font-size: .83rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+  .ab-lab-product-visual h3 { font-size: 1.25rem; margin: 0 0 8px; color: #fff; }
+  .ab-visual-caption { font-size: .88rem !important; margin: 0 0 24px; color: #aaa !important; }
+  .ab-bar-row { margin: 0 0 20px; }
+  .ab-bar-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .9rem; margin-bottom: 8px; color: #ddd; }
+  .ab-bar-label strong { color: #fff; }
+  .ab-bar-track { height: 10px; border-radius: 4px; background: #302c25; overflow: hidden; }
+  .ab-bar { height: 100%; border-radius: 4px; background: #DDAF64; }
+  .ab-bar-secondary { background: #aa9270; }
+  .ab-source { margin: 8px 0 24px !important; font-size: .82rem !important; color: #aaa !important; }
+  .ab-market-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-top: 1px solid #3b3326; padding-top: 22px; }
+  .ab-market-stats strong { color: #DDAF64; font-size: 1.6rem; display: block; margin-bottom: 4px; }
+  .ab-market-stats span { color: #c4c4c4; font-size: .86rem; line-height: 1.5; }
+  .ab-lab-contact { display: flex; align-items: center; justify-content: space-between; gap: 28px; border-top: 1px solid #30291e; margin-top: 64px; padding-top: 32px; }
+  .ab-lab-contact h2 { margin: 0 0 10px; font-size: 1.4rem; color: #DDAF64; }
+  .ab-lab-contact p { margin: 0; line-height: 1.6; color: #c8c8c8; }
+  .ab-lab-contact a { white-space: nowrap; color: #DDAF64; text-underline-offset: 4px; font-weight: 600; }
+  @media (max-width: 820px) {
+    .ab-lab { padding: 48px 20px 56px; }
+    .ab-lab-intro { margin-bottom: 30px; }
+    .ab-lab-product { grid-template-columns: 1fr; }
+    .ab-lab-product-visual { border-left: 0; border-top: 1px solid #30281a; }
+    .ab-lab-contact { align-items: flex-start; flex-direction: column; margin-top: 40px; gap: 16px; }
+  }
+
+/* Shared Intelligence Lab branding and catalog patterns. */
+.ab-lab .ab-lab-tagline { color: var(--color-gold); font-size: clamp(1.1rem, 2.4vw, 1.45rem); font-weight: 600; margin: 0 0 14px; }
+.ab-lab .ab-lab-intro { padding: 44px 20px; border-radius: 16px; background: radial-gradient(ellipse at 50% 0%, #272015 0, #0c0c0c 65%, #000 100%); border: 1px solid #30291e; max-width: none; }
+.ab-lab .ab-lab-intro > p { max-width: 740px; margin-left: auto; margin-right: auto; }
+.ab-lab .ab-lab-section-title { margin: 0 0 20px; font-size: clamp(1.4rem, 3vw, 1.85rem); color: var(--color-text-primary); }
+.ab-lab .ab-lab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.ab-lab .ab-lab-text-link { color: var(--color-gold); font-weight: 600; text-underline-offset: 4px; }
+.ab-lab .ab-lab-planned { margin-top: 24px; padding: clamp(22px, 4vw, 34px); background: var(--color-surface); border: 1px solid #30291e; border-radius: 12px; }
+.ab-lab .ab-lab-planned h2 { color: var(--color-text-primary); margin: 4px 0 10px; font-size: 1.5rem; }
+.ab-lab .ab-lab-planned p { color: var(--color-text-secondary); line-height: 1.65; margin: 0; }
+.ab-lab .ab-lab-planned .ab-lab-product-status { margin-bottom: 10px; }
+.ab-lab .ab-lab-principles { margin-top: 48px; }
+.ab-lab .ab-lab-principles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ab-lab .ab-lab-principles-grid > div { border-top: 1px solid #55432d; padding-top: 18px; }
+.ab-lab .ab-lab-principles-grid h3 { color: var(--color-gold); font-size: 1rem; margin: 0 0 8px; }
+.ab-lab .ab-lab-principles-grid p { color: var(--color-text-secondary); line-height: 1.6; margin: 0; }
+.ab-lab a:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+@media(max-width: 680px) {
+  .ab-lab .ab-lab-intro { padding: 32px 18px; }
+  .ab-lab .ab-lab-principles-grid { grid-template-columns: 1fr; gap: 16px; }
+  .ab-lab .ab-lab-product-copy .button { text-align: center; }
+}
