@@ -1,0 +1,11 @@
+.ei-tool .ei-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ei-tool .ei-two label{display:block;margin:8px 0}
+.ei-tool .ei-pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 0}
+.ei-tool .ei-flagship{border-top:4px solid #bd903b}
+.ei-tool .ec-table-wrap{overflow-x:auto}
+.ei-tool .ec-table-wrap table{min-width:520px}
+.ei-tool #ei-status[role=alert]{color:#a12828}
+.ei-tool [hidden]{display:none!important}
+.ei-tool .ei-two select,.ei-tool .ei-two input{width:100%}
+@media(max-width:780px){.ei-tool .ei-two{grid-template-columns:1fr}.ei-tool .ec-heading{flex-wrap:wrap}}
+@media print{.ei-tool .ab-tool-nav,.ei-tool button,.ei-tool input,.ei-tool select,.ei-tool .ei-pagination{display:none!important}.ei-tool .ec-panel{break-inside:avoid}.ei-tool .ec-table-wrap{overflow:visible}}

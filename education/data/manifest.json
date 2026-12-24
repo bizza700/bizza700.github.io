@@ -1,0 +1,640 @@
+{
+  "version": "1.0",
+  "snapshot": "2026-12-24",
+  "states": {
+    "01": "Alabama",
+    "02": "Alaska",
+    "04": "Arizona",
+    "05": "Arkansas",
+    "06": "California",
+    "08": "Colorado",
+    "09": "Connecticut",
+    "10": "Delaware",
+    "11": "District of Columbia",
+    "12": "Florida",
+    "13": "Georgia",
+    "15": "Hawaii",
+    "16": "Idaho",
+    "17": "Illinois",
+    "18": "Indiana",
+    "19": "Iowa",
+    "20": "Kansas",
+    "21": "Kentucky",
+    "22": "Louisiana",
+    "23": "Maine",
+    "24": "Maryland",
+    "25": "Massachusetts",
+    "26": "Michigan",
+    "27": "Minnesota",
+    "28": "Mississippi",
+    "29": "Missouri",
+    "30": "Montana",
+    "31": "Nebraska",
+    "32": "Nevada",
+    "33": "New Hampshire",
+    "34": "New Jersey",
+    "35": "New Mexico",
+    "36": "New York",
+    "37": "North Carolina",
+    "38": "North Dakota",
+    "39": "Ohio",
+    "40": "Oklahoma",
+    "41": "Oregon",
+    "42": "Pennsylvania",
+    "44": "Rhode Island",
+    "45": "South Carolina",
+    "46": "South Dakota",
+    "47": "Tennessee",
+    "48": "Texas",
+    "49": "Utah",
+    "50": "Vermont",
+    "51": "Virginia",
+    "53": "Washington",
+    "54": "West Virginia",
+    "55": "Wisconsin",
+    "56": "Wyoming"
+  },
+  "counts": {
+    "01": {
+      "schools": 1532,
+      "districts": 159,
+      "private": 266,
+      "colleges": 76,
+      "finance": 138,
+      "programs": 536,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "02": {
+      "schools": 0,
+      "districts": 0,
+      "private": 25,
+      "colleges": 11,
+      "finance": 54,
+      "programs": 211,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "04": {
+      "schools": 2432,
+      "districts": 686,
+      "private": 307,
+      "colleges": 107,
+      "finance": 235,
+      "programs": 775,
+      "collegeCountyUnmatched": 1,
+      "privateCountyUnmatched": 0
+    },
+    "05": {
+      "schools": 1106,
+      "districts": 307,
+      "private": 120,
+      "colleges": 80,
+      "finance": 249,
+      "programs": 505,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "06": {
+      "schools": 10303,
+      "districts": 2099,
+      "private": 2335,
+      "colleges": 659,
+      "finance": 1040,
+      "programs": 1007,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "08": {
+      "schools": 1900,
+      "districts": 273,
+      "private": 272,
+      "colleges": 85,
+      "finance": 197,
+      "programs": 630,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "09": {
+      "schools": 1007,
+      "districts": 207,
+      "private": 232,
+      "colleges": 52,
+      "finance": 174,
+      "programs": 568,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "10": {
+      "schools": 235,
+      "districts": 46,
+      "private": 74,
+      "colleges": 16,
+      "finance": 19,
+      "programs": 318,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "11": {
+      "schools": 245,
+      "districts": 71,
+      "private": 50,
+      "colleges": 23,
+      "finance": 1,
+      "programs": 413,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "12": {
+      "schools": 4186,
+      "districts": 83,
+      "private": 2004,
+      "colleges": 326,
+      "finance": 67,
+      "programs": 797,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "13": {
+      "schools": 2329,
+      "districts": 253,
+      "private": 620,
+      "colleges": 140,
+      "finance": 196,
+      "programs": 752,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "15": {
+      "schools": 297,
+      "districts": 1,
+      "private": 100,
+      "colleges": 23,
+      "finance": 1,
+      "programs": 255,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "16": {
+      "schools": 796,
+      "districts": 191,
+      "private": 119,
+      "colleges": 34,
+      "finance": 116,
+      "programs": 468,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "17": {
+      "schools": 4398,
+      "districts": 1029,
+      "private": 971,
+      "colleges": 231,
+      "finance": 972,
+      "programs": 883,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "18": {
+      "schools": 1919,
+      "districts": 454,
+      "private": 590,
+      "colleges": 106,
+      "finance": 315,
+      "programs": 792,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "19": {
+      "schools": 1318,
+      "districts": 338,
+      "private": 186,
+      "colleges": 75,
+      "finance": 336,
+      "programs": 625,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "20": {
+      "schools": 1341,
+      "districts": 337,
+      "private": 165,
+      "colleges": 77,
+      "finance": 309,
+      "programs": 605,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "21": {
+      "schools": 1550,
+      "districts": 177,
+      "private": 270,
+      "colleges": 88,
+      "finance": 171,
+      "programs": 549,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "22": {
+      "schools": 1308,
+      "districts": 189,
+      "private": 282,
+      "colleges": 113,
+      "finance": 70,
+      "programs": 532,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "23": {
+      "schools": 589,
+      "districts": 275,
+      "private": 104,
+      "colleges": 34,
+      "finance": 269,
+      "programs": 411,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "24": {
+      "schools": 1408,
+      "districts": 25,
+      "private": 543,
+      "colleges": 78,
+      "finance": 24,
+      "programs": 619,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "25": {
+      "schools": 1824,
+      "districts": 421,
+      "private": 504,
+      "colleges": 143,
+      "finance": 319,
+      "programs": 867,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "26": {
+      "schools": 3468,
+      "districts": 882,
+      "private": 564,
+      "colleges": 160,
+      "finance": 591,
+      "programs": 932,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "27": {
+      "schools": 2741,
+      "districts": 567,
+      "private": 406,
+      "colleges": 94,
+      "finance": 388,
+      "programs": 763,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "28": {
+      "schools": 1019,
+      "districts": 152,
+      "private": 174,
+      "colleges": 53,
+      "finance": 138,
+      "programs": 461,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "29": {
+      "schools": 2464,
+      "districts": 566,
+      "private": 501,
+      "colleges": 140,
+      "finance": 518,
+      "programs": 760,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "30": {
+      "schools": 842,
+      "districts": 476,
+      "private": 109,
+      "colleges": 29,
+      "finance": 420,
+      "programs": 356,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "31": {
+      "schools": 1097,
+      "districts": 280,
+      "private": 174,
+      "colleges": 41,
+      "finance": 261,
+      "programs": 508,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "32": {
+      "schools": 735,
+      "districts": 20,
+      "private": 95,
+      "colleges": 38,
+      "finance": 17,
+      "programs": 347,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "33": {
+      "schools": 501,
+      "districts": 212,
+      "private": 134,
+      "colleges": 32,
+      "finance": 176,
+      "programs": 376,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "34": {
+      "schools": 2555,
+      "districts": 696,
+      "private": 784,
+      "colleges": 148,
+      "finance": 584,
+      "programs": 674,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "35": {
+      "schools": 879,
+      "districts": 154,
+      "private": 124,
+      "colleges": 45,
+      "finance": 89,
+      "programs": 424,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "36": {
+      "schools": 4810,
+      "districts": 1110,
+      "private": 1231,
+      "colleges": 405,
+      "finance": 680,
+      "programs": 1003,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "37": {
+      "schools": 2705,
+      "districts": 356,
+      "private": 594,
+      "colleges": 161,
+      "finance": 116,
+      "programs": 744,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "38": {
+      "schools": 514,
+      "districts": 221,
+      "private": 48,
+      "colleges": 25,
+      "finance": 195,
+      "programs": 400,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "39": {
+      "schools": 3543,
+      "districts": 1061,
+      "private": 1006,
+      "colleges": 271,
+      "finance": 711,
+      "programs": 956,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "40": {
+      "schools": 1781,
+      "districts": 579,
+      "private": 140,
+      "colleges": 98,
+      "finance": 513,
+      "programs": 605,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "41": {
+      "schools": 1291,
+      "districts": 223,
+      "private": 290,
+      "colleges": 71,
+      "finance": 216,
+      "programs": 605,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "42": {
+      "schools": 2932,
+      "districts": 787,
+      "private": 1567,
+      "colleges": 307,
+      "finance": 595,
+      "programs": 1001,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "44": {
+      "schools": 0,
+      "districts": 0,
+      "private": 87,
+      "colleges": 21,
+      "finance": 39,
+      "programs": 426,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "45": {
+      "schools": 1277,
+      "districts": 94,
+      "private": 293,
+      "colleges": 90,
+      "finance": 77,
+      "programs": 542,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "46": {
+      "schools": 706,
+      "districts": 165,
+      "private": 69,
+      "colleges": 27,
+      "finance": 149,
+      "programs": 367,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "47": {
+      "schools": 1913,
+      "districts": 149,
+      "private": 391,
+      "colleges": 143,
+      "finance": 142,
+      "programs": 661,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "48": {
+      "schools": 9192,
+      "districts": 1233,
+      "private": 1330,
+      "colleges": 401,
+      "finance": 1048,
+      "programs": 915,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "49": {
+      "schools": 1097,
+      "districts": 155,
+      "private": 140,
+      "colleges": 61,
+      "finance": 41,
+      "programs": 608,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "50": {
+      "schools": 304,
+      "districts": 188,
+      "private": 93,
+      "colleges": 16,
+      "finance": 142,
+      "programs": 308,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "51": {
+      "schools": 2126,
+      "districts": 209,
+      "private": 651,
+      "colleges": 144,
+      "finance": 132,
+      "programs": 674,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "53": {
+      "schools": 2544,
+      "districts": 341,
+      "private": 517,
+      "colleges": 94,
+      "finance": 304,
+      "programs": 744,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "54": {
+      "schools": 677,
+      "districts": 67,
+      "private": 100,
+      "colleges": 68,
+      "finance": 58,
+      "programs": 448,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "55": {
+      "schools": 2190,
+      "districts": 465,
+      "private": 730,
+      "colleges": 87,
+      "finance": 425,
+      "programs": 769,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    },
+    "56": {
+      "schools": 360,
+      "districts": 62,
+      "private": 29,
+      "colleges": 10,
+      "finance": 48,
+      "programs": 275,
+      "collegeCountyUnmatched": 0,
+      "privateCountyUnmatched": 0
+    }
+  },
+  "usAcgr": [
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    85,
+    86,
+    87,
+    86,
+    87
+  ],
+  "sources": {
+    "HD2024.zip": {
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip",
+      "sha256": "d98425c123d7c0e872aec6e83960dfb501884818bf17385c340790f3d1f28345"
+    },
+    "C2024_A.zip": {
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2024_A.zip",
+      "sha256": "03234cc27fe4e7eb835a66d4f37aaec11bdac8dfa278f971584e1b20d03e1159"
+    },
+    "GR2023.zip": {
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/GR2023.zip",
+      "sha256": "f00c7140d4dbbb056043689aa82835eec5f6101b907b047a2933372505fa54bd"
+    },
+    "cdict.zip": {
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/C2024_A_Dict.zip",
+      "sha256": "a586396973828cd09fefdfe0f33432df300248189343e7e6b796ba931e998921"
+    },
+    "grdict.zip": {
+      "url": "https://nces.ed.gov/ipeds/datacenter/data/GR2023_Dict.zip",
+      "sha256": "3af73a2b952262771f9a935e03d44f699c18cd3b00f01f713dfa298e48298f88"
+    },
+    "crosswalk.xlsx": {
+      "url": "https://nces.ed.gov/ipeds/cipcode/Files/CIP2020_SOC2018_Crosswalk.xlsx",
+      "sha256": "ba3d59a191b9d977a5c457a66b9348c4f2f7963aafacf72c0b80113b46bf0ab8"
+    },
+    "sch.zip": {
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_sch_029_2425_w_0a_051425.zip",
+      "sha256": "cb84b58b399ec3134b2dafe7e0d16bde446e6738136024cacad1cc8a5cd6402d"
+    },
+    "lea.zip": {
+      "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_029_2425_w_0a_051425.zip",
+      "sha256": "a2092e3630858286e6241a70de07ec4920b1fee6176db6cde6bacc47a83df5a4"
+    },
+    "pss.zip": {
+      "url": "https://nces.ed.gov/surveys/pss/zip/pss2324_pu_csv.zip",
+      "sha256": "b9c85d08071b9e85bca5678e56fc9d78da0af97774703e4f332775f58283f01f"
+    },
+    "finance.txt": {
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/elsec23t.txt",
+      "sha256": "3851792ced69c6d163bdc99c7858d43b67d701c94b1f88fbff85273a14e0ab38"
+    },
+    "acgr.html": {
+      "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_219.46.asp",
+      "sha256": "e9e199d51f6c01646a97baf0bc36f6c196c3d09e984a8aa49ed7fc7a1362d416"
+    },
+    "pss-layout.pdf": {
+      "url": "https://nces.ed.gov/surveys/pss/pdf/layout2023_24.pdf",
+      "sha256": "c2c28b0bc969c08d7b807bb6c0b242060851f4e549e74056ab77c5aa8b3967b2"
+    },
+    "schdoc.zip": {
+      "url": "https://nces.ed.gov/ccd/Data/zip/2024-25_Sch_Documentation_prelim.zip",
+      "sha256": "0b5d0f622c3b4fd06199bf76fd02d6be2ebe3fa6791f38fce9aff8f79d6c2b89"
+    },
+    "finance-doc.docx": {
+      "url": "https://www2.census.gov/programs-surveys/school-finances/tables/2023/secondary-education-finance/school23doc.docx",
+      "sha256": "b84dc80887cd47d29ff4bdaf0c9bf3f63543614d08d5a6f71d1c08f2a09cd37a"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+'use strict';
+const assert=require('node:assert/strict'),{chromium}=require('playwright'),fs=require('node:fs');
+(async()=>{
+ const b=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+ try{
+ const p=await b.newPage({viewport:{width:1440,height:900},acceptDownloads:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const base=process.env.EDUCATION_URL||'http://localhost:8765/education/';
+ await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#ei-results').waitFor({state:'visible',timeout:60000});
+ if(await p.locator('#cookie-decline').isVisible())await p.locator('#cookie-decline').click();
+ assert.match(await p.locator('#ei-title').innerText(),/Cameron County/);
+ assert.match(await p.locator('#ei-labor').innerText(),/State employment/);assert.match(await p.locator('#ei-programs').innerText(),/51\.3801/);
+ await p.locator('#ei-geosearch').fill('no county 123');assert.equal(await p.locator('#ei-results').isVisible(),false);
+ await p.locator('#ei-geosearch').fill('48061');assert.match(await p.locator('#ei-title').innerText(),/Cameron County/);
+ await p.locator('#ei-kind').selectOption('colleges');await p.locator('#ei-location').selectOption('county');assert.match(await p.locator('#ei-directory').innerText(),/48061/);
+ await p.locator('#ei-kind').selectOption('schools');assert.equal(await p.locator('#ei-location').inputValue(),'state');
+ await p.locator('#ei-directory-search').fill('Crosbyton');assert.match(await p.locator('#ei-directory').innerText(),/480000101146/);
+ await p.locator('#ei-finance-search').fill('4813200');assert.match(await p.locator('#ei-finance-facts').innerText(),/17,249/);
+ await p.locator('#ei-college-search').fill('222178');assert.match(await p.locator('#ei-college-facts').innerText(),/60.2%/);
+ await p.locator('#ei-soc-search').fill('29-1141');assert.match(await p.locator('#ei-programs').innerText(),/51\.3801/);
+ await p.locator('#ei-award').selectOption('5');
+ await p.locator('#ei-compare-search').fill('48029');assert.match(await p.locator('#ei-comparison').innerText(),/Bexar County/);
+ for(const [id,need] of [['profile-export','48061'],['directory-export','480000101146'],['alignment-export','51.3801'],['compare-export','Bexar'],['report-export','DISTRICT FINANCE']]){
+  const event=p.waitForEvent('download');await p.locator('#ei-'+id).click();const d=await event;assert.match(fs.readFileSync(await d.path(),'utf8'),new RegExp(need.replace('.','\\.')));
+ }
+ await p.locator('.ab-tool-nav a[href="#ei-alignment"]').click();await p.waitForTimeout(500);
+ const pos=await p.evaluate(()=>({nav:document.querySelector('.ab-tool-nav').getBoundingClientRect().top,head:document.querySelector('.navbar').getBoundingClientRect().bottom,section:document.querySelector('#ei-alignment').getBoundingClientRect().top,bottom:document.querySelector('.ab-tool-nav').getBoundingClientRect().bottom}));
+ assert.ok(Math.abs(pos.nav-pos.head)<4,JSON.stringify(pos));assert.ok(pos.section>=pos.bottom-4,JSON.stringify(pos));
+ await p.locator('#ei-state').selectOption('06');await p.locator('#ei-title').filter({hasText:'California'}).waitFor();assert.match(await p.locator('#ei-alignment-note').innerText(),/California/);
+ await p.locator('#ei-reset').click();await p.locator('#ei-title').filter({hasText:'Cameron County'}).waitFor();
+ await p.setViewportSize({width:390,height:844});await p.waitForTimeout(150);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ assert.deepEqual(errors,[]);console.log('Education browser tests passed');
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
