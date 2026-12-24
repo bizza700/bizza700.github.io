@@ -11,20 +11,30 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright'),fs=r
  assert.match(await p.locator('#ei-labor').innerText(),/State employment/);assert.match(await p.locator('#ei-programs').innerText(),/51\.3801/);
  await p.locator('#ei-geosearch').fill('no county 123');assert.equal(await p.locator('#ei-results').isVisible(),false);
  await p.locator('#ei-geosearch').fill('48061');assert.match(await p.locator('#ei-title').innerText(),/Cameron County/);
- await p.locator('#ei-kind').selectOption('colleges');await p.locator('#ei-location').selectOption('county');assert.match(await p.locator('#ei-directory').innerText(),/48061/);
- await p.locator('#ei-kind').selectOption('schools');assert.equal(await p.locator('#ei-location').inputValue(),'state');
- await p.locator('#ei-directory-search').fill('Crosbyton');assert.match(await p.locator('#ei-directory').innerText(),/480000101146/);
+ // Directory inherits the main geography for every kind, with no scope toggle.
+ assert.match(await p.locator('#ei-directory-note').innerText(),/Cameron County.*172 matching records/);
+ assert.ok((await p.locator('#ei-directory tbody tr td:last-child').allTextContents()).every(x=>x==='48061'));
+ await p.locator('#ei-kind').selectOption('districts');assert.match(await p.locator('#ei-directory-note').innerText(),/Cameron County/);assert.ok((await p.locator('#ei-directory tbody tr').allTextContents()).every(x=>x.includes('48061')));
+ for(const kind of ['private','colleges']){await p.locator('#ei-kind').selectOption(kind);assert.match(await p.locator('#ei-directory-note').innerText(),/Cameron County/);assert.ok((await p.locator('#ei-directory tbody tr td:nth-child(4)').allTextContents()).every(x=>x==='48061'))}
+ await p.locator('#ei-kind').selectOption('schools');
+ await p.locator('#ei-geosearch').fill('48029');assert.match(await p.locator('#ei-directory-note').innerText(),/Bexar County/);
+ assert.ok((await p.locator('#ei-directory tbody tr td:last-child').allTextContents()).every(x=>x==='48029'));
+ await p.locator('#ei-geosearch').fill('48061');
+ await p.locator('#ei-directory-search').fill('Crosbyton');assert.match(await p.locator('#ei-directory-note').innerText(),/0 matching records/);
+ await p.locator('#ei-directory-search').fill('BRYSS ACADEMY');assert.match(await p.locator('#ei-directory').innerText(),/480002209256/);
  await p.locator('#ei-finance-search').fill('4813200');assert.match(await p.locator('#ei-finance-facts').innerText(),/17,249/);
  await p.locator('#ei-college-search').fill('222178');assert.match(await p.locator('#ei-college-facts').innerText(),/60.2%/);
  await p.locator('#ei-soc-search').fill('29-1141');assert.match(await p.locator('#ei-programs').innerText(),/51\.3801/);
  await p.locator('#ei-award').selectOption('5');
  await p.locator('#ei-compare-search').fill('48029');assert.match(await p.locator('#ei-comparison').innerText(),/Bexar County/);
- for(const [id,need] of [['profile-export','48061'],['directory-export','480000101146'],['alignment-export','51.3801'],['compare-export','Bexar'],['report-export','DISTRICT FINANCE']]){
+ for(const [id,need] of [['profile-export','48061'],['directory-export','480002209256'],['alignment-export','51.3801'],['compare-export','Bexar'],['report-export','DISTRICT FINANCE']]){
   const event=p.waitForEvent('download');await p.locator('#ei-'+id).click();const d=await event;assert.match(fs.readFileSync(await d.path(),'utf8'),new RegExp(need.replace('.','\\.')));
  }
  await p.locator('.ab-tool-nav a[href="#ei-alignment"]').click();await p.waitForFunction(()=>{const nav=document.querySelector('.ab-tool-nav').getBoundingClientRect(),section=document.querySelector('#ei-alignment').getBoundingClientRect();return section.top>=nav.bottom-4&&section.top<nav.bottom+50},{},{timeout:5000});
  const pos=await p.evaluate(()=>({nav:document.querySelector('.ab-tool-nav').getBoundingClientRect().top,head:document.querySelector('.navbar').getBoundingClientRect().bottom,section:document.querySelector('#ei-alignment').getBoundingClientRect().top,bottom:document.querySelector('.ab-tool-nav').getBoundingClientRect().bottom}));
  assert.ok(Math.abs(pos.nav-pos.head)<4,JSON.stringify(pos));assert.ok(pos.section>=pos.bottom-4,JSON.stringify(pos));
+ await p.locator('#ei-geosearch').fill('48000');assert.match(await p.locator('#ei-directory-note').innerText(),/Texas/);
+ await p.locator('#ei-directory-search').fill('Crosbyton');assert.match(await p.locator('#ei-directory').innerText(),/480000101146/);
  await p.locator('#ei-state').selectOption('06');await p.locator('#ei-title').filter({hasText:'California'}).waitFor();assert.match(await p.locator('#ei-alignment-note').innerText(),/California/);
  await p.locator('#ei-reset').click();await p.locator('#ei-title').filter({hasText:'Cameron County'}).waitFor();
  await p.setViewportSize({width:390,height:844});await p.waitForTimeout(150);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));

@@ -28,7 +28,7 @@ const metrics=[
 ];
 const control={1:'Public',2:'Private nonprofit',3:'Private for-profit'}, levels={1:'Four-year',2:'Two-year',3:'Less than two-year'};
 const labelGeo=r=>r.name+' ('+r.id+')';
-const S={manifest:null,geo:[],rows:{},data:null,state:null,walk:null,projections:null,workIndex:null,labor:new Map(),page:0,request:0,ready:false,cache:new Map()};
+const S={manifest:null,edge:null,districtCounties:new Map(),geo:[],rows:{},data:null,state:null,walk:null,projections:null,workIndex:null,labor:new Map(),page:0,request:0,ready:false,cache:new Map()};
 async function read(url){
  const res=await fetch(url);if(!res.ok)throw Error('Data request failed ('+res.status+'): '+url);const bytes=new Uint8Array(await res.arrayBuffer());
  return bytes[0]===31&&bytes[1]===139?new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json():JSON.parse(new TextDecoder().decode(bytes));
@@ -48,18 +48,38 @@ function selectGeo(prefer){
  const rows=S.geo.filter(r=>r.id.startsWith(s)&&match([r.name,r.id],q));
  options($('county'),rows.map(r=>[r.id,labelGeo(r)]),prefer);
 }
-const dirHeaders={schools:['NCES school ID','School','City','District ID','Level','Charter'],districts:['NCES district ID','Agency','City','Agency type','Operational schools'],private:['PSS ID','School','City','County FIPS','Reported students'],colleges:['UNITID','Institution','City','County FIPS','Control','Level','Adjusted cohort','Completed in 150% time']};
+const dirHeaders={schools:['NCES school ID','School','City','District ID','Level','Charter','County FIPS'],districts:['NCES district ID','Agency','City','Agency type','Operational schools','Office county FIPS','School-location county FIPS'],private:['PSS ID','School','City','County FIPS','Reported students'],colleges:['UNITID','Institution','City','County FIPS','Control','Level','Adjusted cohort','Completed in 150% time']};
+function schoolCounties(schools,edge){
+ const byDistrict=new Map();
+ for(const r of schools){const county=edge.schools[r[0]];if(!county)continue;if(!byDistrict.has(r[3]))byDistrict.set(r[3],new Set());byDistrict.get(r[3]).add(county)}
+ return byDistrict;
+}
+function directoryMatch(k,r,c,edge,byDistrict){
+ if(!c)return false;
+ if(c.endsWith('000'))return true;
+ if(k==='schools')return edge.schools[r[0]]===c;
+ if(k==='districts')return edge.districts[r[0]]===c||!!byDistrict.get(r[0])?.has(c);
+ return r[3]===c;
+}
+function directoryDisplay(k,r){
+ if(k==='schools')return [...r,S.edge.schools[r[0]]??null];
+ if(k==='districts')return [...r,S.edge.districts[r[0]]??null,[...(S.districtCounties.get(r[0])??[])].sort().join('; ')||null];
+ if(k==='colleges')return [...r.slice(0,4),control[r[4]]??'N/A',levels[r[5]]??'N/A',...r.slice(6).map(v=>fmt(v))];
+ return r;
+}
 function dirRows(){
- const k=$('kind').value, q=$('directory-search').value,c=$('county').value;
- return S.data[k].filter(r=>match(r,q)&&($('location').value!=='county'||r[3]===c));
+ const k=$('kind').value,q=$('directory-search').value,c=$('county').value;
+ return S.data[k].filter(r=>directoryMatch(k,r,c,S.edge,S.districtCounties)&&match(directoryDisplay(k,r),q));
 }
 function directory(){
- const k=$('kind').value;const ok=['private','colleges'].includes(k)&&!$('county').value.endsWith('000')&&!!$('county').value;
- $('location').options[1].disabled=!ok;if(!ok)$('location').value='state';
- const data=dirRows(), max=Math.max(0,Math.ceil(data.length/25)-1);S.page=Math.min(S.page,max);
- const display=r=>k==='colleges'?[...r.slice(0,4),control[r[4]]??'N/A',levels[r[5]]??'N/A',...r.slice(6).map(v=>fmt(v))]:r;
- $('directory').innerHTML=table(dirHeaders[k],data.slice(S.page*25,S.page*25+25).map(display));
- $('directory-note').textContent=(k==='private'?'Unweighted listed PSS respondents; not a count estimate. ':k==='schools'||k==='districts'?'Reporting state only; no county boundary assignment. ':'Active IPEDS directory; location, not residence. ')+( $('location').value==='county'?'Exact county FIPS match only. ':'Selected reporting state. ')+data.length.toLocaleString()+' matching records.';
+ const k=$('kind').value,c=$('county').value,g=geo();
+ const data=dirRows(),max=Math.max(0,Math.ceil(data.length/25)-1);S.page=Math.min(Math.max(0,S.page),max);
+ $('directory').innerHTML=table(dirHeaders[k],data.slice(S.page*25,S.page*25+25).map(r=>directoryDisplay(k,r)));
+ const scope=g?.name??'No geography selected';
+ const note=k==='schools'?'NCES EDGE physical school county. ':k==='districts'?'NCES EDGE agency office or at least one listed public school located in the county; not district boundaries. ':k==='private'?'Unweighted listed PSS respondents; not a count estimate. ':'Active IPEDS directory; location, not residence. ';
+ const missing=(k==='schools'||k==='districts')?S.edge.counts[S.state][k]:null;
+ const unmatched=missing&&missing.total>missing.matched?' '+(missing.total-missing.matched)+' statewide records lack a matched '+(k==='districts'?'agency office':'school location')+' county code; unmatched codes are not inferred.':'';
+ $('directory-note').textContent=scope+' · '+data.length.toLocaleString()+' matching records. '+note+(c.endsWith('000')?'All records in the selected reporting state.':'Exact selected county FIPS match only.')+unmatched;
  $('page').textContent=data.length?(S.page*25+1)+'–'+Math.min(data.length,S.page*25+25)+' of '+data.length:'0 records';
  $('prev').disabled=S.page===0;$('next').disabled=S.page>=max;$('directory-export').disabled=!data.length;
 }
@@ -129,7 +149,7 @@ async function loadState(prefer){
    S.cache.set(s,[data,bundle['area-2-'+s]]);
   }
   if(request!==S.request)return;
-  const [data,labor]=S.cache.get(s);S.state=s;S.data=data;S.labor=new Map(labor.filter(x=>x[12]==='detailed').map(x=>[x[0],x]));
+  const [data,labor]=S.cache.get(s);S.state=s;S.data=data;S.districtCounties=schoolCounties(data.schools,S.edge);S.labor=new Map(labor.filter(x=>x[12]==='detailed').map(x=>[x[0],x]));
   selectGeo(prefer);selectRows('college','college-search',data.colleges);selectRows('finance-district','finance-search',data.finance);
   options($('soc'),Object.entries(S.walk.soc).filter(([id,n])=>match([id,n],$('soc-search').value)).sort((a,b)=>a[1].localeCompare(b[1])).map(([id,n])=>[id,n+' ('+id+')']),'29-1141');
   S.ready=true;S.page=0;render();
@@ -137,27 +157,27 @@ async function loadState(prefer){
 }
 async function init(){
  $('retry').hidden=true;$('status').textContent='Loading public data…';
- try{const [m,w,p,idx,econ,...bundles]=await Promise.all([read('data/manifest.json'),read('data/crosswalk.json.gz'),read('../workforce/data/projections.json'),read('../workforce/data/bundle-index.json'),read('../economic/data/manifest.json.gz'),...range(0,5).map(i=>read('../economic/data/region-'+i+'.json.gz')),...range(0,5).map(i=>read('../community/data/region-'+i+'.json.gz'))]);
- if(m.version!=='1.0')throw Error('Unexpected snapshot version');
- S.manifest=m;S.walk=w;S.projections=p;S.workIndex=idx;S.geo=econ.catalog.filter(x=>x.id!=='00000');const e=Object.assign({},...bundles.slice(0,6)),c=Object.assign({},...bundles.slice(6));S.rows=Object.fromEntries(S.geo.map(x=>[x.id,{a:{...e[x.id]?.a,...c[x.id]?.a}}]));
+ try{const [m,edge,w,p,idx,econ,...bundles]=await Promise.all([read('data/manifest.json'),read('data/edge-counties-2425.json.gz'),read('data/crosswalk.json.gz'),read('../workforce/data/projections.json'),read('../workforce/data/bundle-index.json'),read('../economic/data/manifest.json.gz'),...range(0,5).map(i=>read('../economic/data/region-'+i+'.json.gz')),...range(0,5).map(i=>read('../community/data/region-'+i+'.json.gz'))]);
+ if(m.version!=='1.0'||edge.version!=='2024-25')throw Error('Unexpected snapshot version');
+ S.manifest=m;S.edge=edge;S.walk=w;S.projections=p;S.workIndex=idx;S.geo=econ.catalog.filter(x=>x.id!=='00000');const e=Object.assign({},...bundles.slice(0,6)),c=Object.assign({},...bundles.slice(6));S.rows=Object.fromEntries(S.geo.map(x=>[x.id,{a:{...e[x.id]?.a,...c[x.id]?.a}}]));
  options($('state'),Object.entries(m.states).map(([id,n])=>[id,n]),'48');$('geosearch').disabled=false;await loadState('48061');
  }catch(e){$('status').setAttribute('role','alert');$('status').textContent='Unable to load snapshot. '+e.message;$('retry').hidden=false}
 }
 function on(id,event,fn){$(id).addEventListener(event,fn)}
 function events(){
  on('retry','click',()=>S.manifest?loadState():init());on('state','change',()=>{$('geosearch').value='';$('directory-search').value='';$('college-search').value='';$('finance-search').value='';$('compare-search').value='';loadState($('state').value+'000')});
- on('geosearch','input',()=>{if(S.ready){selectGeo();render()}});on('county','change',()=>{S.page=0;render()});
- on('reset','click',()=>{if(!S.manifest)return;for(const id of ['geosearch','directory-search','college-search','finance-search','soc-search','compare-search'])$(id).value='';$('state').value='48';$('kind').value='schools';$('location').value='state';$('award').value='all';$('compare-kind').value='geo';loadState('48061')});
- for(const id of ['kind','location'])on(id,'change',()=>{S.page=0;directory()});on('directory-search','input',()=>{S.page=0;directory()});on('prev','click',()=>{S.page--;directory()});on('next','click',()=>{S.page++;directory()});
+ on('geosearch','input',()=>{if(S.ready){S.page=0;selectGeo();render()}});on('county','change',()=>{S.page=0;render()});
+ on('reset','click',()=>{if(!S.manifest)return;for(const id of ['geosearch','directory-search','college-search','finance-search','soc-search','compare-search'])$(id).value='';$('state').value='48';$('kind').value='schools';$('award').value='all';$('compare-kind').value='geo';loadState('48061')});
+ on('kind','change',()=>{S.page=0;directory()});on('directory-search','input',()=>{S.page=0;directory()});on('prev','click',()=>{S.page--;directory()});on('next','click',()=>{S.page++;directory()});
  on('college-search','input',()=>{selectRows('college','college-search',S.data.colleges);outcomes();compare();report()});on('college','change',()=>{outcomes();compare();report()});
  on('finance-search','input',()=>{selectRows('finance-district','finance-search',S.data.finance);finance();compare();report()});on('finance-district','change',()=>{finance();compare();report()});
  on('soc-search','input',()=>{options($('soc'),Object.entries(S.walk.soc).filter(([id,n])=>match([id,n],$('soc-search').value)).map(([id,n])=>[id,n+' ('+id+')']));alignment();report()});
  for(const id of ['soc','award'])on(id,'change',()=>{alignment();report()});
  for(const id of ['compare-kind','compare-target'])on(id,'change',compare);on('compare-search','input',compare);
- on('profile-export','click',()=>download('education-profile.csv',profileRows()));on('directory-export','click',()=>download('education-directory.csv',[dirHeaders[$('kind').value],...dirRows()]));
+ on('profile-export','click',()=>download('education-profile.csv',profileRows()));on('directory-export','click',()=>download('education-directory.csv',[dirHeaders[$('kind').value],...dirRows().map(r=>['schools','districts'].includes($('kind').value)?directoryDisplay($('kind').value,r):r)]));
  on('alignment-export','click',()=>download('education-workforce-alignment.csv',alignRows()));on('compare-export','click',()=>{const c=comparisonRows();download('education-comparison.csv',[c.headers,...c.rows])});
  on('report-export','click',()=>download('education-report.csv',reportRows()));on('print','click',()=>window.print());
 }
-if(typeof module!=='undefined')module.exports={ratio,sum,share,awardTotal,metrics,csvText,fmt,match};
+if(typeof module!=='undefined')module.exports={ratio,sum,share,awardTotal,metrics,csvText,fmt,match,schoolCounties,directoryMatch};
 if(typeof document!=='undefined'){events();init()}
 })();
