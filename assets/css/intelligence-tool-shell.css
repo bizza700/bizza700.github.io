@@ -1,0 +1,96 @@
+/* Shared Intelligence Lab application navigation. Load after tool-specific CSS. */
+.ab-tool-shell {
+  --site-header-height: 80px;
+  --tool-nav-height: 68px;
+}
+.ab-tool-shell .ab-tool-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding: 14px 4%;
+  min-height: 60px;
+  background: #111716;
+  color: #fff;
+  border-bottom: 1px solid #34423d;
+  position: sticky;
+  top: var(--site-header-height);
+  z-index: 12;
+  font: 16px/1.5 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.ab-tool-shell .ab-tool-name {
+  font-size: .92rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  color: #fff;
+}
+.ab-tool-shell .ab-tool-nav nav {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: auto;
+  gap: 12px 22px;
+}
+.ab-tool-shell .ab-tool-nav nav a {
+  margin: 0;
+  color: #dde3df;
+  font-size: .9rem;
+  font-weight: 500;
+  padding: 3px 0;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ab-tool-shell .ab-tool-nav nav a:hover { color: #fff; text-decoration: underline; }
+.ab-tool-shell .ab-tool-nav button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #70827b;
+  border-radius: 7px;
+  padding: 9px 13px;
+  font: 600 .88rem/1.5 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+.ab-tool-shell .ab-tool-nav a:focus-visible,
+.ab-tool-shell .ab-tool-nav button:focus-visible,
+.ab-tool-shell .ab-tool-breadcrumb a:focus-visible {
+  outline: 2px solid #ebcb74;
+  outline-offset: 3px;
+}
+.ab-tool-shell .ab-tool-breadcrumb {
+  color: #ebcb74;
+  font-size: .72rem;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin: 0 0 13px;
+}
+.ab-tool-shell .ab-tool-breadcrumb a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ab-tool-shell section[id] {
+  scroll-margin-top: calc(var(--site-header-height) + var(--tool-nav-height) + 20px);
+}
+/* Match specificity of legacy workforce anchor rules. */
+.ab-tool-shell #explorer, .ab-tool-shell #profile,
+.ab-tool-shell #comparison, .ab-tool-shell #sources {
+  scroll-margin-top: calc(var(--site-header-height) + var(--tool-nav-height) + 20px);
+}
+@media (max-width: 1000px) {
+  .ab-tool-shell .ab-tool-nav nav { gap: 10px 16px; }
+}
+@media (max-width: 680px) {
+  .ab-tool-shell { --tool-nav-height: 0px; }
+  .ab-tool-shell .ab-tool-nav { position: static; padding: 12px 4%; gap: 9px; }
+  .ab-tool-shell .ab-tool-nav nav { order: 3; flex-basis: 100%; width: 100%; gap: 7px 15px; }
+  .ab-tool-shell .ab-tool-nav nav a { font-size: .79rem; }
+  .ab-tool-shell .ab-tool-nav button { font-size: .78rem; padding: 7px 9px; }
+}
+@media print {
+  .ab-tool-shell .ab-tool-nav { display: none !important; }
+  .ab-tool-shell .ab-tool-breadcrumb { color: #555; }
+}

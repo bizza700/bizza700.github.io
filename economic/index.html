@@ -6,11 +6,13 @@ author: Advanced Bytes LLC
 permalink: /economic/
 ---
 <link rel="stylesheet" href="{{ '/economic/economic-v1.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/intelligence-tool-shell.css' | relative_url }}">
+<script defer src="{{ '/assets/js/intelligence-tool-shell.js' | relative_url }}"></script>
 <script defer src="{{ '/economic/economic-v1.js' | relative_url }}"></script>
-<div class="economic-tool">
-  <div class="ec-nav"><a href="{{ '/intelligence-lab/' | relative_url }}">Intelligence Lab</a><strong>Economic Intelligence</strong><nav aria-label="Application navigation"><a href="#ec-explore">Explore</a><a href="#ec-industry">Industries</a><a href="#ec-trends">Growth</a><a href="#ec-compare">Compare</a><a href="#ec-sources">Sources</a></nav><button id="ec-print" type="button">Print report</button></div>
+<div class="economic-tool ab-tool-shell">
+  <div class="ec-nav ab-tool-nav"><div class="ab-tool-name">Economic Intelligence</div><nav aria-label="Application navigation"><a href="#ec-explore">Explore</a><a href="#ec-industry">Industries</a><a href="#ec-trends">Growth</a><a href="#ec-compare">Compare</a><a href="#ec-sources">Sources</a></nav><button id="ec-print" type="button">Print report</button></div>
   <div class="ec-content">
-    <header class="ec-hero"><div><p class="ec-kicker">PUBLIC DATA. PRACTICAL INTELLIGENCE.</p><h1>Understand the economy behind the opportunity.</h1><p>Explore local economic conditions, employer activity and household characteristics across the United States.</p></div><div class="ec-vintage"><strong>3 data programs</strong><span>BEA 2025 · ACS 2020–2024 · CBP 2023</span></div></header>
+    <header class="ec-hero"><div><p class="ec-kicker ab-tool-breadcrumb"><a href="{{ '/intelligence-lab/' | relative_url }}">INTELLIGENCE LAB</a> / ECONOMIC INTELLIGENCE / EXPLORER</p><h1>Understand the economy behind the opportunity.</h1><p>Explore local economic conditions, employer activity and household characteristics across the United States.</p></div><div class="ec-vintage"><strong>3 data programs</strong><span>BEA 2025 · ACS 2020–2024 · CBP 2023</span></div></header>
     <section class="ec-panel ec-controls" id="ec-explore"><div class="ec-heading"><h2>Explore a market</h2><button id="ec-reset" type="button">Reset</button></div>
       <div class="ec-filter-grid"><label>State or district<select id="ec-state"></select></label><label>Find a county<input id="ec-search" type="search" placeholder="Name or five-digit FIPS" autocomplete="off"></label><label>County or equivalent<select id="ec-county" size="1"></select></label></div>
       <p class="ec-muted" id="ec-status" role="status" aria-live="polite">Loading nationwide catalog…</p><noscript>JavaScript is needed to explore the data.</noscript>

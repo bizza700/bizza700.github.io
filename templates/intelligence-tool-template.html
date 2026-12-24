@@ -6,13 +6,19 @@ author: Advanced Bytes LLC
 permalink: /your-tool/
 ---
 <!-- Copy to the tool directory; provide scoped CSS and a functional JS module before release. -->
-<div class="your-tool">
-  <nav aria-label="Application navigation">
-    <a href="{{ '/intelligence-lab/' | relative_url }}">Intelligence Lab</a>
-    <a href="#workspace">Explorer</a>
-    <a href="#sources">Sources &amp; methodology</a>
-  </nav>
+<link rel="stylesheet" href="{{ '/your-tool/tool.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/intelligence-tool-shell.css' | relative_url }}">
+<script defer src="{{ '/assets/js/intelligence-tool-shell.js' | relative_url }}"></script>
+<div class="your-tool ab-tool-shell">
+  <div class="ab-tool-nav">
+    <div class="ab-tool-name">Solution name</div>
+    <nav aria-label="Application navigation">
+      <a href="#workspace">Explorer</a>
+      <a href="#sources">Data sources</a>
+    </nav>
+  </div>
   <header>
+    <p class="ab-tool-breadcrumb"><a href="{{ '/intelligence-lab/' | relative_url }}">INTELLIGENCE LAB</a> / SOLUTION NAME / EXPLORER</p>
     <h1>Solution name</h1>
     <p>Describe the question the tool helps answer.</p>
   </header>

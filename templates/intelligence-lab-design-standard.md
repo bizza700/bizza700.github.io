@@ -1,6 +1,6 @@
 # Advanced Bytes Intelligence Lab | Application design standard
 
-Status: development review. Version 1.0.
+Status: development review. Version 1.1.
 
 ## Brand and product principles
 
@@ -13,10 +13,12 @@ Status: development review. Version 1.0.
 
 - Use Jekyll front matter with `layout: default`, title, description, author and stable permalink. The layout owns the corporate logo, header, primary navigation, footer, consent and site SEO. Do not duplicate them or nest a second main landmark.
 - Put new tools in their own directory (e.g. `economic/`), with `index.html`, scoped CSS, a deferred versioned JavaScript entry and `data/` where applicable. Use Liquid `relative_url` for site links and assets; use relative public dataset URLs inside the app.
-- Keep tool-specific navigation visible on desktop and mobile. Provide a labeled link to Intelligence Lab; maintain a clear current section. If navigation is sticky, account for the corporate header height and set anchor offsets. Do not restructure a working tool solely to standardize visuals.
+- Use the shared application shell: load `assets/css/intelligence-tool-shell.css` after tool-specific CSS and defer `assets/js/intelligence-tool-shell.js`. Apply `.ab-tool-shell` to the tool wrapper, `.ab-tool-nav` to the toolbar, `.ab-tool-name` to the solution name, and `.ab-tool-breadcrumb` to the hero breadcrumb.
+- Keep the solution name at the left, section links in the middle and the report action (if supported) at the right. On desktop, the toolbar stays sticky immediately below the corporate header. On screens up to 680px, the toolbar is in normal flow with section links on a second row to preserve vertical workspace. The shared script measures both header heights for accurate anchor offsets.
+- Display the gold uppercase breadcrumb inside the hero: linked INTELLIGENCE LAB / SOLUTION NAME / EXPLORER. Do not duplicate the catalog link in the toolbar. Preserve each solution's own section links, controls, hero content, sources and data.
 - Scope app styles to its wrapper (e.g. `.economic-tool`), including CSS variables, cards and form elements; use the existing shared corporate stylesheet for the shell. `assets/css/intelligence-lab.css` supplies reusable catalog styling.
 - Use accessible labels, keyboard-operable searchable filters for long lists, visible focus, responsive layouts, text equivalents for charts, and readable loading, empty and error states. Do not use color alone to communicate status.
-- Provide reset, compare, export or print actions only where useful and functional. Use meaningful headings, clear units, data vintage and contextual notes. Test narrow screens and ensure wide tables scroll locally.
+- Provide reset, compare, export or print actions only where useful and functional. Use meaningful headings, clear units, data vintage and contextual notes. Test narrow screens and ensure wide tables scroll locally. Verify that the toolbar remains under the corporate header while scrolling and that each section anchor is unobscured.
 
 ## Data and operational standard
 
