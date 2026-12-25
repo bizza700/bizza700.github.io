@@ -92,6 +92,14 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh Funding Intelligence public source snapshots"
           git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Require complete official SAM snapshot for development release review
+        if: always() && github.ref_name == 'development' && (steps.sam.outcome == 'success' || steps.sam.outcome == 'failure')
+        run: |
+          if [ ! -f funding/data/sam-listings.json.gz ]; then
+            echo "Initial official SAM.gov snapshot is incomplete. Staged quota checkpoint was preserved; retry this development job on a later UTC day."
+            exit 1
+          fi
+          node .github/tests/funding.test.cjs
       - name: Request Pages rebuild after approved production release
         if: always() && github.ref_name == github.event.repository.default_branch && (steps.existing.outcome == 'success' || steps.sam.outcome == 'success')
         env:

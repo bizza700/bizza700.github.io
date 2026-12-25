@@ -59,4 +59,15 @@ if(fs.existsSync(samFile)){
  assert.equal(listings.filter(x=>x.status==='Active').length,sam.activeCount);
  console.log('Official SAM.gov snapshot: '+sam.count+' listings; '+listings.filter(x=>Object.hasOwn(programs.programs,x.aln)).length+' USAspending reference overlaps; '+new Set(g.records.flatMap(x=>x.alns||[]).filter(x=>Object.hasOwn(sam.listings,x))).size+' opportunity ALN overlaps');
 }
+const checkpoint='.github/funding-sam-progress.json.gz';
+if(fs.existsSync(checkpoint)){
+ const stage=read(checkpoint), b=stage.batch;
+ assert.ok(Number.isInteger(stage.requests)&&stage.requests>=0&&stage.requests<=100);
+ if(b){
+   const keys=Object.keys(b.rows);
+   assert.ok(b.done>0&&b.done<b.pages&&keys.length<=b.count);
+   assert.ok(keys.every(k=>/^\d{2}\.[A-Z0-9]{3}$/.test(k)&&b.rows[k].aln===k&&b.rows[k].title&&['Active','Inactive'].includes(b.rows[k].status)));
+   console.log('Staged official SAM.gov coverage: '+keys.length+'/'+b.count+'; '+keys.filter(k=>Object.hasOwn(programs.programs,k)).length+' USAspending reference overlaps; '+new Set(g.records.flatMap(x=>x.alns||[]).filter(k=>Object.hasOwn(b.rows,k))).size+' opportunity ALN overlaps');
+ }
+}
 console.log('Funding v1.1 matching, join, eligibility and fallback tests passed');

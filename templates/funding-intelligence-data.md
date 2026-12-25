@@ -105,7 +105,7 @@ and printable reports.
   after approval/merge. The tested mock quota checkpoint can span multiple days.
   An initial live run is required to establish actual authentication, returned
   page limit, national coverage and exact ALN overlap. Review Actions logs without
-  revealing the secret before releasing.
+  revealing the secret before releasing. The development SAM refresh job commits validated staged progress but intentionally fails its release-readiness gate until the first complete official snapshot is available; it can be rerun on a later UTC day.
 
 ### Validation
 
