@@ -81,7 +81,7 @@ and printable reports.
   specific grant notice remain distinct.
 - Pagination: start with API default page number, honor 0- or 1-based response
   index, then request contiguous pages. Try documented 1,000 page size; fall back
-  to 100 on an initial HTTP 400 or 406. GSA documentation gives a 10 daily request limit
+  to 100 on an initial HTTP 400. On HTTP 406, retry standard Accept header negotiation without logging the response body. GSA documentation gives a 10 daily request limit
   for non-federal personal keys without a role, 1,000 for users with roles/federal
   users. Default budget is eight requests per UTC day, persisted in a GitHub-only
   checkpoint under `.github/`, with rate-limit and response validation. The public

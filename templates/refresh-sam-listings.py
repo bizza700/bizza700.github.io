@@ -76,13 +76,17 @@ def normalize(row):
             'application': text(obj(application.get('applicationProcedure')).get('description')),
             'publishedFiscalYear': row.get('fiscalYear') if isinstance(row.get('fiscalYear'), int) else None}
 
-def fetch_page(key, size, page):
+ACCEPT_MODES = ('application/json, */*', '*/*', 'application/json;charset=UTF-8', None)
+
+def fetch_page(key, size, page, accept_mode=0):
     params = {'api_key': key, 'status': 'ALL', 'pageSize': size}
     if page is not None:
         params['pageNumber'] = page
     try:
-        req = urllib.request.Request(ENDPOINT + '?' + urllib.parse.urlencode(params),
-                                     headers={'Accept': 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'AdvancedBytes-FundingIntelligence/1.1'})
+        headers = {'Content-Type': 'application/json', 'User-Agent': 'AdvancedBytes-FundingIntelligence/1.1'}
+        if ACCEPT_MODES[accept_mode] is not None:
+            headers['Accept'] = ACCEPT_MODES[accept_mode]
+        req = urllib.request.Request(ENDPOINT + '?' + urllib.parse.urlencode(params), headers=headers)
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=120) as response:
             data = json.load(response)
     except urllib.error.HTTPError as exc:
@@ -95,6 +99,9 @@ def fetch_page(key, size, page):
         kind = ('JSON error' if 'json' in media else 'HTML error' if 'html' in media else 'other error response')
         if 'accept header' in body or 'acceptable representation' in body:
             kind += '; media-type negotiation'
+            hints = [m for m in ('application/json', 'application/zip', 'application/problem+json', 'text/html', 'text/plain', 'application/xml', '*/*') if m in body]
+            if hints:
+                kind += '; media types named: ' + ', '.join(hints)
         elif 'api key' in body or 'api_key' in body:
             kind += '; API key-related response'
         elif 'pagesize' in body or 'page size' in body:
@@ -147,6 +154,10 @@ def refresh(key, snapshot=SNAPSHOT, progress=PROGRESS, budget=8, fetch=fetch_pag
     if state.get('day') != day:
         state['day'], state['requests'] = day, 0
     batch = state.get('batch')
+    # A newly configured client negotiation strategy can retry the preferred size
+    # but must retain the current day's request count.
+    if not batch and state.get('clientVersion') != 2:
+        state.update(clientVersion=2, size=1000, acceptMode=0)
     if state.get('completeDay') == day and not batch:
         print('SAM.gov complete snapshot already refreshed today.')
         return 'complete'
@@ -159,9 +170,14 @@ def refresh(key, snapshot=SNAPSHOT, progress=PROGRESS, budget=8, fetch=fetch_pag
         state['batch'] = batch
         write(progress, state, key)
         try:
-            data = fetch(key, size, page)
+            data = fetch(key, size, page, state.get('acceptMode', 0)) if fetch is fetch_page else fetch(key, size, page)
         except SamError as exc:
-            if exc.status in (400, 406) and not batch and size > 100:
+            if exc.status == 406 and not batch and fetch is fetch_page and state.get('acceptMode', 0) + 1 < len(ACCEPT_MODES):
+                print(str(exc) + ' Retrying with another standard Accept header.')
+                state['acceptMode'] = state.get('acceptMode', 0) + 1
+                write(progress, state, key)
+                continue
+            if exc.status == 400 and not batch and size > 100:
                 state['size'] = 100
                 write(progress, state, key)
                 continue
