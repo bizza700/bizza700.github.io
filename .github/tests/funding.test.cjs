@@ -32,3 +32,31 @@ assert.equal(F.assess(o,{org:'05'},F.defaults,day).coverage,30);
 assert.equal(F.assess(o,answers,[20,20,20,20,5,5],day).score,null);
 assert.match(F.csv([['=2+2','"quote"',-8]]),/"'=2\+2","""quote""","-8"/);
 console.log('Funding data and model tests passed: '+g.count+' opportunities; '+h.years.join(', ')+'; '+econ.catalog.length+' catalog geographies');
+
+// v1.1 preliminary matching and exact official ALN joins.
+const p={org:'05',priority:'ED',request:'4000',project:'school'};
+const candidates=F.preliminary([o,b,c,d,{...o,id:'5',applicants:['23']},{...o,id:'6',ceiling:3000}],p,day);
+assert.deepEqual(candidates.map(m=>m.r.id),['1','4','2']);
+assert.ok(candidates.every(m=>m.unknown.some(v=>v.includes('Geographic'))));
+assert.equal(F.preliminary([o],{},day).length,0);
+assert.equal(F.preliminary([{...o,instruments:['PC']}],p,day).length,0);
+assert.deepEqual(F.queryRows([o,{...o,id:'99',title:'84.010 mentioned but not linked',alns:['84.011']}],{search:'84.010'},day).map(r=>r.id),['1']);
+const catalog=F.joinedPrograms({'84.010':'Historical title','84.002':'Reference only'},{'84.010':{title:'Official title',status:'Active'},'84.099':{title:'Inactive official',status:'Inactive'}},[o,{...o,id:'2',alns:['84.010','84.010','84.011']}]);
+assert.equal(catalog.find(x=>x.key==='84.010').name,'Official title');
+assert.equal(catalog.find(x=>x.key==='84.010').posted,2);
+assert.equal(catalog.find(x=>x.key==='84.002').official,null);
+assert.equal(catalog.find(x=>x.key==='84.099').official.status,'Inactive');
+assert.equal(F.assess(o,{...answers,match:'0'},F.defaults,day).blocked,true);
+assert.equal(F.assess(o,{...answers,registration:'0'},F.defaults,day).score,null);
+assert.equal(F.assess(o,{...answers,deadlineCheck:''},F.defaults,day).gate,'Mandatory checks incomplete');
+const samFile='funding/data/sam-listings.json.gz';
+if(fs.existsSync(samFile)){
+ const sam=read(samFile), listings=Object.values(sam.listings);
+ assert.equal(sam.source,'https://api.sam.gov/assistance-listings/v1/search');
+ assert.equal(sam.statusFilter,'All');
+ assert.ok(sam.count>=1000);assert.equal(sam.count,listings.length);assert.equal(sam.activeCount+sam.inactiveCount,sam.count);
+ assert.ok(listings.every(x=>/^\d{2}\.[A-Z0-9]{3}$/.test(x.aln)&&sam.listings[x.aln]===x&&x.title&&['Active','Inactive'].includes(x.status)));
+ assert.equal(listings.filter(x=>x.status==='Active').length,sam.activeCount);
+ console.log('Official SAM.gov snapshot: '+sam.count+' listings; '+listings.filter(x=>Object.hasOwn(programs.programs,x.aln)).length+' USAspending reference overlaps; '+new Set(g.records.flatMap(x=>x.alns||[]).filter(x=>Object.hasOwn(sam.listings,x))).size+' opportunity ALN overlaps');
+}
+console.log('Funding v1.1 matching, join, eligibility and fallback tests passed');

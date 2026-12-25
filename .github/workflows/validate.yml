@@ -349,6 +349,7 @@ jobs:
         run: |
           set -e
           node .github/tests/funding.test.cjs
+          python3 .github/tests/sam-refresh.test.py
           node --check funding/funding-v1.js
           test -f _site/funding/index.html
           test -f _site/funding/data/opportunities.json.gz
@@ -379,4 +380,5 @@ jobs:
           name: advanced-bytes-preview
           path: _site/
           retention-days: 7
+
 

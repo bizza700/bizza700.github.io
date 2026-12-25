@@ -21,3 +21,23 @@
 .funding-tool #fi-report-summary{min-width:0;overflow-wrap:anywhere}
 .funding-tool #fi-report-summary .ec-table-wrap{max-width:100%}
 .funding-tool #fi-detail{scroll-margin-top:calc(var(--site-header-height) + var(--tool-nav-height) + 20px)}
+
+
+/* Funding 1.1: the shared Intelligence Lab layout remains the visual foundation. */
+.funding-tool .fi-goals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+.funding-tool .fi-goals button{white-space:normal;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px;height:100%;border:1px solid var(--ec-line);background:#fff;color:var(--ec-ink)}
+.funding-tool .fi-goals button[aria-pressed="true"]{border-color:var(--ec-gold);background:#fff7e6;box-shadow:inset 0 3px 0 var(--ec-gold)}
+.funding-tool .fi-goals button span{font-size:.82rem;font-weight:400;color:var(--ec-muted)}
+.funding-tool .fi-guide{display:flex;justify-content:space-between;align-items:center;gap:18px;border-left:4px solid var(--ec-gold);border-radius:6px;padding:14px 18px;background:#f9fbfa}
+.funding-tool .fi-guide h3{margin:0 0 6px}.funding-tool .fi-guide p{margin:0;line-height:1.5}
+.funding-tool .fi-profile-actions{margin-top:16px}.funding-tool .fi-check{display:flex;align-items:center;gap:8px;cursor:pointer}.funding-tool .fi-check input{width:auto;min-height:0}
+.funding-tool .fi-match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.funding-tool .fi-match-card{border:1px solid var(--ec-line);border-radius:8px;padding:16px;min-width:0;overflow-wrap:anywhere;background:#fff}
+.funding-tool .fi-match-card h3{margin:0 0 8px}.funding-tool .fi-match-card p{margin:8px 0;color:var(--ec-muted);font-size:.88rem}
+.funding-tool .fi-match-card ul{padding-left:18px;margin:10px 0;font-size:.86rem}.funding-tool .fi-match-card li{margin:4px 0}
+.funding-tool .fi-shortlist{display:grid;gap:8px;margin:12px 0}.funding-tool .fi-shortlist-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--ec-line);border-radius:6px;padding:10px;overflow-wrap:anywhere}
+.funding-tool .fi-shortlist-item .fi-actions{flex-shrink:0}.funding-tool .fi-shortlist-item button[aria-pressed="true"],.funding-tool .fi-match-card button[aria-pressed="true"]{background:#e6eee8;color:var(--ec-ink)}
+.funding-tool .fi-program-fields p{white-space:pre-wrap}.funding-tool .fi-actions a{font-weight:600}
+@media(max-width:1000px){.funding-tool .fi-goals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.funding-tool .fi-goals{grid-template-columns:repeat(2,minmax(0,1fr))}.funding-tool .fi-goals button{padding:12px}.funding-tool .fi-match-grid{grid-template-columns:1fr}.funding-tool .fi-guide,.funding-tool .fi-shortlist-item{align-items:flex-start;flex-direction:column}}
+@media print{.funding-tool #fi-start,.funding-tool #fi-matches{display:none!important}}
