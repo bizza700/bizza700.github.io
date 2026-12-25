@@ -1,5 +1,7 @@
 """Offline contract tests, synthetic records only. Never publish test fixtures."""
 import importlib.util
+import contextlib
+import io
 import pathlib
 import tempfile
 import unittest
@@ -31,7 +33,8 @@ class RefreshTests(unittest.TestCase):
         self.progress=pathlib.Path(self.temp.name)/'progress.gz'
     def tearDown(self): self.temp.cleanup()
     def call(self, fetch, budget=8, date=NOW):
-        return sam.refresh(KEY,self.snap,self.progress,budget,fetch,lambda:date)
+        with contextlib.redirect_stdout(io.StringIO()):
+            return sam.refresh(KEY,self.snap,self.progress,budget,fetch,lambda:date)
     def test_complete_and_daily_cap(self):
         requests=[]
         def fetch(key,size,page):

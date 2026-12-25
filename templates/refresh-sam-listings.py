@@ -77,16 +77,33 @@ def normalize(row):
             'publishedFiscalYear': row.get('fiscalYear') if isinstance(row.get('fiscalYear'), int) else None}
 
 def fetch_page(key, size, page):
-    params = {'api_key': key, 'status': 'All', 'pageSize': size}
+    params = {'api_key': key, 'status': 'ALL', 'pageSize': size}
     if page is not None:
         params['pageNumber'] = page
     try:
         req = urllib.request.Request(ENDPOINT + '?' + urllib.parse.urlencode(params),
-                                     headers={'Accept': 'application/json', 'User-Agent': 'AdvancedBytes-FundingIntelligence/1.1'})
+                                     headers={'Accept': 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'AdvancedBytes-FundingIntelligence/1.1'})
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=120) as response:
             data = json.load(response)
     except urllib.error.HTTPError as exc:
-        raise SamError(f'SAM.gov HTTP {exc.code}; check API access or quota.', exc.code) from None
+        # Classify an error without emitting any raw response, headers, URL or credentials.
+        media = (exc.headers.get('Content-Type') or '').lower()
+        try:
+            body = exc.read(8192).decode('utf-8', errors='replace').lower()
+        except Exception:
+            body = ''
+        kind = ('JSON error' if 'json' in media else 'HTML error' if 'html' in media else 'other error response')
+        if 'accept header' in body or 'acceptable representation' in body:
+            kind += '; media-type negotiation'
+        elif 'api key' in body or 'api_key' in body:
+            kind += '; API key-related response'
+        elif 'pagesize' in body or 'page size' in body:
+            kind += '; page-size-related response'
+        elif 'rate limit' in body or 'quota' in body:
+            kind += '; quota-related response'
+        elif 'access denied' in body or 'request rejected' in body or 'forbidden' in body:
+            kind += '; access restriction'
+        raise SamError(f'SAM.gov HTTP {exc.code} ({kind}); check API access or quota.', exc.code) from None
     except (urllib.error.URLError, TimeoutError, OSError, ValueError):
         raise SamError('SAM.gov response unavailable or invalid; retry in a later run.') from None
     if not isinstance(data, dict):
@@ -144,7 +161,7 @@ def refresh(key, snapshot=SNAPSHOT, progress=PROGRESS, budget=8, fetch=fetch_pag
         try:
             data = fetch(key, size, page)
         except SamError as exc:
-            if exc.status == 400 and not batch and size > 100:
+            if exc.status in (400, 406) and not batch and size > 100:
                 state['size'] = 100
                 write(progress, state, key)
                 continue
