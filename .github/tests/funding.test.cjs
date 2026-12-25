@@ -50,7 +50,7 @@ assert.equal(F.assess(o,{...answers,match:'0'},F.defaults,day).blocked,true);
 assert.equal(F.assess(o,{...answers,registration:'0'},F.defaults,day).score,null);
 assert.equal(F.assess(o,{...answers,deadlineCheck:''},F.defaults,day).gate,'Mandatory checks incomplete');
 const samFile='funding/data/sam-listings.json.gz';
-if(fs.existsSync(samFile)){
+if(!process.argv.includes('--core')&&fs.existsSync(samFile)){
  const sam=read(samFile), listings=Object.values(sam.listings);
  assert.equal(sam.source,'https://api.sam.gov/assistance-listings/v1/search');
  assert.equal(sam.statusFilter,'All');
@@ -60,7 +60,7 @@ if(fs.existsSync(samFile)){
  console.log('Official SAM.gov snapshot: '+sam.count+' listings; '+listings.filter(x=>Object.hasOwn(programs.programs,x.aln)).length+' USAspending reference overlaps; '+new Set(g.records.flatMap(x=>x.alns||[]).filter(x=>Object.hasOwn(sam.listings,x))).size+' opportunity ALN overlaps');
 }
 const checkpoint='.github/funding-sam-progress.json.gz';
-if(fs.existsSync(checkpoint)){
+if(!process.argv.includes('--core')&&fs.existsSync(checkpoint)){
  const stage=read(checkpoint), b=stage.batch;
  assert.ok(Number.isInteger(stage.requests)&&stage.requests>=0&&stage.requests<=100);
  if(b){

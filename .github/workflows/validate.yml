@@ -348,13 +348,14 @@ jobs:
       - name: Verify Funding Intelligence
         run: |
           set -e
-          node .github/tests/funding.test.cjs
-          python3 .github/tests/sam-refresh.test.py
+          node .github/tests/funding.test.cjs --core
           node --check funding/funding-v1.js
           test -f _site/funding/index.html
           test -f _site/funding/data/opportunities.json.gz
           test -f _site/funding/data/history.json.gz
           test -f _site/funding/data/programs.json.gz
+          test ! -f _site/funding/data/sam-listings.json.gz
+          grep -Fq 'data-sam-catalog="disabled"' _site/funding/index.html
           grep -Fq "assets/icons/AB_logo.png" _site/funding/index.html
           grep -Fq "Privacy Policy" _site/funding/index.html
           grep -Fq "intelligence-tool-shell.css" _site/funding/index.html

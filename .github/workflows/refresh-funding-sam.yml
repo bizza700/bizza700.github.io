@@ -1,0 +1,50 @@
+name: Funding Intelligence v1.2 SAM.gov development snapshot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: funding-refresh-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # v1.2 only. Production never uses this secret or retrieves this catalog.
+    if: github.ref_name == 'development'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: development
+      - name: Test SAM.gov refresh contracts
+        run: python3 .github/tests/sam-refresh.test.py
+      - name: Authenticate and refresh official SAM.gov listings
+        id: sam
+        env:
+          SAM_GOV_API_KEY: ${{ secrets.SAM_GOV_API_KEY }}
+        run: python3 templates/refresh-sam-listings.py --budget 8
+      - name: Commit validated SAM snapshot or quota checkpoint
+        if: always() && (steps.sam.outcome == 'success' || steps.sam.outcome == 'failure')
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for f in funding/data/sam-listings.json.gz .github/funding-sam-progress.json.gz; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          node .github/tests/funding.test.cjs
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh official SAM.gov assistance listings"
+          git push origin "HEAD:development"
+      - name: Require complete official SAM snapshot for v1.2 review
+        if: always() && (steps.sam.outcome == 'success' || steps.sam.outcome == 'failure')
+        run: |
+          if [ ! -f funding/data/sam-listings.json.gz ]; then
+            echo "Initial official SAM.gov snapshot is incomplete. Staged quota checkpoint was preserved; retry this development job on a later UTC day."
+            exit 1
+          fi
+          node .github/tests/funding.test.cjs

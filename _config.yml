@@ -32,6 +32,8 @@ exclude:
   - README.md
   - templates
   - archive
+  # v1.2 official assistance catalog is development-only until explicitly approved.
+  - funding/data/sam-listings.json.gz
 
 # Default Article Settings
 defaults:

@@ -42,7 +42,7 @@ Initial gzip SHA-256:
 Deferred: full SAM.gov catalog (requires private server-side key), private foundations and state programs; additional candidate federal sources (USDA RD, EDA, FAC) are not represented as integrated datasets. Shared community and education/workforce links provide context rather than inferring individual eligibility. No data claims beyond verified sources.
 
 
-## v1.1 guided funding workflow and SAM.gov snapshot
+## v1.1 guided funding workflow (independent of SAM.gov)
 
 The existing Grants.gov, USAspending and ACS datasets remain unchanged. The shared
 browser profile consists of organization type, funding activity, optional requested
@@ -65,7 +65,9 @@ keep the gate incomplete. Saved shortlist, matching evidence, selected geography
 source vintages and reviewed opportunity program records appear in strategic CSV
 and printable reports.
 
-### Official SAM.gov Assistance Listings
+v1.1 uses Grants.gov, USAspending and ACS only; the program index links reference program titles and notices by exact ALN. Current SAM.gov status and program-level restrictions are not verified in v1.1. The app requires no SAM.gov request, key, or snapshot. The inactive status filter is hidden. Core refreshes and release checks do not depend on SAM.gov.
+
+## v1.2 official SAM.gov Assistance Listings (development only)
 
 - Endpoint: https://api.sam.gov/assistance-listings/v1/search
 - API and data dictionary: https://open.gsa.gov/api/assistance-listings-api/
@@ -98,22 +100,33 @@ and printable reports.
   real retrieval. No sample or fabricated records are shipped. The UI falls back
   to reference data while unavailable. Metadata includes actual retrieval time,
   start time, total, active/inactive counts and pagination.
-- Refresh: development push touching the SAM refresh script/workflow invokes
-  authenticated validation without requesting a Pages build. Manual runs on
-  development can select sam (or all); scheduled daily SAM and Grants.gov refresh
-  and weekly history/reference refresh take effect on the default branch only
-  after approval/merge. The tested mock quota checkpoint can span multiple days.
-  An initial live run is required to establish actual authentication, returned
-  page limit, national coverage and exact ALN overlap. Review Actions logs without
-  revealing the secret before releasing. The development SAM refresh job commits validated staged progress but intentionally fails its release-readiness gate until the first complete official snapshot is available; it can be rerun on a later UTC day.
+- Refresh separation: `.github/workflows/refresh-funding.yml` runs only the
+  v1.1 Grants.gov and USAspending source refreshes, daily and weekly after
+  production approval. The dedicated `.github/workflows/refresh-funding-sam.yml`
+  is development-only and manually dispatched. The existing quota-aware
+  development run can be retried on later UTC days to complete the initial
+  staged retrieval. No additional SAM requests or Pages rebuilds are initiated
+  by the v1.1 workflow. A successful complete snapshot and exact ALN overlap
+  validation are required for v1.2 review, not v1.1.
+- Activation: the v1.1 page deliberately sets `data-sam-catalog="disabled"`;
+  the Jekyll build excludes the official gzip file, even if the development
+  retrieval has completed. To activate v1.2 after a separate approval, validate
+  the real complete catalog, enable the page feature flag, remove the Jekyll
+  exclusion, verify the official-data UI and export, and review the independent
+  refresh scheduling and credentials before production release.
+
 
 ### Validation
 
-`node .github/tests/funding.test.cjs` validates the existing compressed snapshots,
-preliminary matching, eligibility gates, exact joined program IDs and the complete
-SAM snapshot when present. `python3 .github/tests/sam-refresh.test.py` uses synthetic
+`node .github/tests/funding.test.cjs --core` validates the existing compressed snapshots,
+preliminary matching, eligibility gates and exact joined program IDs without reading
+SAM data or its checkpoint. The same test without `--core` also validates staged
+SAM progress and the complete official snapshot when present. `python3 .github/tests/sam-refresh.test.py` uses synthetic
 in-memory responses for pagination, fallback page size, resumable quotas,
 authentication failure, duplicates and secret guard. Browser tests verify guided
-profile, persistence, shortlist, eligibility, cross-navigation, mocked SAM and
-USAspending success/failure, exports, sticky navigation and mobile overflow.
+profile, persistence, shortlist, eligibility, cross-navigation, USAspending response
+success/failure (mocked), exports, sticky navigation and mobile overflow, and
+assert zero SAM snapshot requests in v1.1. Run the browser test separately with
+`FUNDING_SAM_PREVIEW=1` to test the optional v1.2 catalog via an intercepted synthetic
+fixture; this flag is never available to public site users.
 The CI build artifact is the approval preview; production remains unchanged.
