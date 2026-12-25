@@ -1,0 +1,42 @@
+# Advanced Bytes Funding Intelligence v1.0 data and release notes
+
+Initial source validation: December 24, 2026. No credentials or paid APIs required by the public tool. Development review only, pending production approval.
+
+## Sources and transformation
+
+| Source | Release / retrieval | Fields, coverage and treatment |
+|---|---|---|
+| [Grants.gov XML v2](https://www.grants.gov/xml-extract) and [Search2](https://www.grants.gov/api/common/search2) | Daily XML extract December 24, 2026; search retrieved December 24, 2026 23:29 UTC | Search pages contain 1,351 unique source-listed posted / forecasted records (803 posted, 548 forecasted); exact ID and record-type joins match 1,351 XML detail records. Store title, opportunity number, agency code/name, ALN, applicant and funding activity/instrument codes, floor, ceiling, estimated total, matching, description, posted/due/estimated dates, and eligibility terms. Source-listed does not mean presently accepting applications. Two procurement-only listings are excluded in the default assistance explorer; multi-instrument listings may include procurement. $0 does not establish a usable ceiling. Forecast dates are not final. |
+| [USAspending advanced search](https://api.usaspending.gov/docs/endpoints) | Retrieved December 24, 2026 23:34 UTC | Five completed federal fiscal years FY 2022–2026. Prime grant/cooperative net transaction obligations, including negative deobligations, in nominal USD. [Award-type reference](https://api.usaspending.gov/api/v2/references/award_types/) includes legacy 02, 03, 04, 05 and newer F001, F002; all six included. Two distinct location bases: reported place of performance and recipient location. The state and county aggregation endpoint is queried separately for each year and each location basis. National domestic totals use the corresponding country=USA transaction filter. They can include territories and locations without county assignments. |
+| [USAspending assistance listing reference](https://api.usaspending.gov/api/v2/references/assistance_listing/) | Retrieved December 24, 2026 23:37 UTC | 4,249 distinct valid ALNs and source descriptions, joined exactly by normalized published ALN to current Grants.gov opportunities. Includes historical codes and titles, not an official current listing-status determination. |
+| [SAM.gov Assistance Listings](https://sam.gov/search/?index=al) / [API](https://open.gsa.gov/api/assistance-listings-api/) | Documentation verified December 24, 2026 | Bulk API requires a SAM account and personal/system API key. No key provided. Full SAM eligibility and current listing status are not replicated. Direct source link and ALN lookup index are provided. |
+| [Census ACS](https://www.census.gov/programs-surveys/acs) via Economic Intelligence | 2020–2024 five-year estimates, existing shared dataset | Reuse existing 3,196 geography catalog (3,144 county and equivalents, 51 states/DC, U.S.). B01003 population, B19013 median household income, B17001 poverty, B23025 civilian unemployment, B15003 bachelor's or higher. Source estimates; derived ratios do not include derived margins of error. |
+
+Publicly downloadable federal government information is reused with source attribution. No claim of government endorsement. Full notice, source definitions and any applicable third-party terms remain controlling. No contact-field harvesting or private source datasets. Data bundles contain only public source records; no credentials in browser or repository.
+
+## Geographic coverage and methodology
+
+Exact five-digit FIPS join to the shared economic geography catalog; state USPS code maps to two-digit FIPS + `000`; national key `00000`. For FY 2026, place-of-performance amounts match 3,130 of 3,144 county equivalents; recipient-location amounts match 3,086. All 51 state/DC and source national totals are available. Missing/changed boundary/unmatched codes are not treated as zero or assigned to another location. Both location bases are reported separately; they are not additive. Latest completed FY is subject to revised reporting. Monthly and current partial years are not projected.
+
+Example validation: FY 2026 Hidalgo County, Texas (48215), place-of-performance obligation snapshot = $386,569,858.67. Verify against `spending_over_time` using the same six award codes, dates and location. The exact sample matched a separate source time-series request. Current recipient type filter values use the source website’s snake_case keys (e.g. local_government) rather than display labels; tested against live geographic totals. A live query can return revised amounts. Live recipient / agency / program detail is limited to the first 20 results by net transaction obligations; award-record rows show full award value, not annual spending. Live requests are user-initiated and provide status, retry, and source links if unavailable.
+
+## Eligibility and scoring
+
+The selected county supplies geographic and socioeconomic context; it does NOT filter the national grant catalog by presumed geographic eligibility. User must verify geography and other mandatory restrictions from the full notice. Applicant code mismatch, known geographic ineligibility, a failed mandatory check or a posted deadline in the past block the score. Other/unknown applicant codes require verification. Opportunity category match, stated positive floor/ceiling, user-reviewed community need and readiness supply other factor values. Default weights 30/25/20/15/5/5. Unknown factors are excluded and the known weight is disclosed; total weights must be 100. A score is an alignment heuristic, never eligibility confirmation or award probability.
+
+## Refresh
+
+`python3 templates/build-funding-data.py grants|history|programs|all` reproduces data. Extract metadata, counts and source URLs are embedded in bundles. The script fails on truncated pagination, anomalous detail coverage or geographic counts. Previous validated files remain when retrieval fails. Workflow manual runs operate on development before production approval; scheduled runs start only when workflow is on default branch. Daily grants, Monday weekly history/program names. The automation commits only validated data bundles and requests GitHub Pages rebuild on the default branch after the release has been approved. No production changes authorized as part of v1.0 development. GitHub environment permissions and Pages rebuild must be verified when publishing.
+
+Initial gzip SHA-256:
+- opportunities.json.gz: 3499531fb510c7afc63aa42e0fe1c7c66eb934300c7107679e8a8157187d5aab
+- history.json.gz: 88a704398b6bfd41d37d23cc80abe0377a4e67e6942083d35e34e625c6d159ab
+- programs.json.gz: 9e2dc3c1cd32647eda95aefb5b0ffcdb06d60ae5150307c18b2dd389a69f4e8d
+
+## Validation
+
+- JS syntax and Node model/data tests: snapshot uniqueness, county joins, source program names, fiscal year and location filters, new grant types, eligibility blocking/unknown weights, forecast calendar and CSV escaping.
+- Chromium browser tests: shared sticky nav, county/FIPS search, recipient vs performance scope, matching opportunities, selected notice, score blocking and weight validation, mock live request contract, program search, all eight CSV downloads, live-state invalidation, responsive overflow and page errors. Local browser preview resolves relative URLs using the actual shared header/footer and CSS. Full Jekyll build and browser tests on generated site are included in repository CI.
+- API live responses verified directly for search2, daily XML, USAspending snapshots and detailed endpoints; browser tests use mocked detail responses for repeatability only, not production data. Source error shows an explicit unavailable state; never silently substituted.
+
+Deferred: full SAM.gov catalog (requires private server-side key), private foundations and state programs; additional candidate federal sources (USDA RD, EDA, FAC) are not represented as integrated datasets. Shared community and education/workforce links provide context rather than inferring individual eligibility. No data claims beyond verified sources.

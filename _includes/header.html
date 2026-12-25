@@ -25,7 +25,7 @@
       </a>
 
       <a href="{{ '/intelligence-lab/' | relative_url }}"
-         {% if page.url == '/intelligence-lab/' %}class="active" aria-current="page"{% elsif page.url contains '/workforce/' or page.url contains '/economic/' or page.url contains '/business-location/' or page.url contains '/community/' %}class="active" aria-current="location"{% endif %}>
+         {% if page.url == '/intelligence-lab/' %}class="active" aria-current="page"{% elsif page.url contains '/workforce/' or page.url contains '/economic/' or page.url contains '/business-location/' or page.url contains '/community/' or page.url contains '/education/' or page.url contains '/funding/' %}class="active" aria-current="location"{% endif %}>
         Intelligence Lab
       </a>
 
@@ -39,6 +39,7 @@
         Resources
       </a>
 
+      <a href="{{ '/support/' | relative_url }}" {% if page.url == '/support/' %}class="active" aria-current="page"{% endif %}>Support Our Mission</a>
     </nav>
 
     <a href="{{ '/pages/contact.html' | relative_url }}" class="button">

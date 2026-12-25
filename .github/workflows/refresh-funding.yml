@@ -1,0 +1,66 @@
+name: Refresh Funding Intelligence snapshots
+
+on:
+  schedule:
+    - cron: '35 12 * * *'
+    - cron: '15 14 * * 1'
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: Snapshot to refresh
+        type: choice
+        required: true
+        default: all
+        options:
+          - grants
+          - history
+          - programs
+          - all
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: funding-refresh-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # Scheduled jobs exist on the default branch only after production approval/merge.
+    # Manual runs on development never request a Pages build.
+    if: github.ref_name == 'development' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Refresh source snapshots
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          DATASET: ${{ inputs.dataset }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = 'workflow_dispatch' ]; then
+            python3 templates/build-funding-data.py "$DATASET"
+          elif [ "$SCHEDULE" = '15 14 * * 1' ]; then
+            python3 templates/build-funding-data.py history
+            python3 templates/build-funding-data.py programs
+          else
+            python3 templates/build-funding-data.py grants
+          fi
+          node .github/tests/funding.test.cjs
+      - name: Commit only validated funding snapshots
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add funding/data/opportunities.json.gz funding/data/history.json.gz funding/data/programs.json.gz
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh Funding Intelligence public source snapshots"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Request Pages rebuild after approved production release
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

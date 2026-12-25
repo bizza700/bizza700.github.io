@@ -1,0 +1,95 @@
+---
+layout: default
+title: Funding Intelligence
+description: Discover federal grant opportunities, compare historical geographic investments and screen funding alignment with community priorities.
+author: Advanced Bytes LLC
+permalink: /funding/
+---
+<link rel="stylesheet" href="{{ '/economic/economic-v1.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/funding/funding-v1.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/intelligence-tool-shell.css' | relative_url }}">
+<script defer src="{{ '/assets/js/intelligence-tool-shell.js' | relative_url }}"></script>
+<script defer src="{{ '/funding/funding-v1.js' | relative_url }}?v=1.0"></script>
+<div class="economic-tool funding-tool ab-tool-shell">
+  <div class="ec-nav ab-tool-nav"><div class="ab-tool-name">Funding Intelligence</div><nav aria-label="Application navigation"><a href="#fi-opportunities">Opportunities</a><a href="#fi-geography">Geography</a><a href="#fi-alignment">Alignment</a><a href="#fi-history">History</a><a href="#fi-programs">Programs</a><a href="#fi-calendar">Calendar</a><a href="#fi-report">Report</a><a href="#fi-sources">Sources</a></nav><button id="fi-nav-report">Export report</button></div>
+  <div class="ec-content">
+    <header class="ec-hero"><div><p class="ec-kicker ab-tool-breadcrumb"><a href="{{ '/intelligence-lab/' | relative_url }}">INTELLIGENCE LAB</a> / FUNDING INTELLIGENCE / EXPLORER</p><h1>Discover funding. Drive investment.</h1><p>Find federal funding opportunities, understand previous investments and connect funding priorities to the communities you serve.</p></div><div class="ec-vintage"><strong>Federal funding</strong><span>50 states + D.C. · county context</span><span>Grants.gov · USAspending · Census</span></div></header>
+    <div class="ec-panel fi-load"><p id="fi-status" role="status">Loading published funding datasets…</p><button id="fi-retry" hidden>Retry loading</button></div>
+    <div id="fi-results" hidden>
+      <section class="ec-panel" id="fi-opportunities">
+        <div class="ec-heading"><div><h2>Funding opportunity explorer</h2><p class="ec-muted" id="fi-grants-vintage"></p></div><div class="fi-actions"><button id="fi-reset-opps">Reset filters</button><button id="fi-export-opps">Export results CSV</button></div></div>
+        <div class="ec-metrics" id="fi-opp-metrics"></div>
+        <div class="ec-filter-grid fi-filters">
+          <label>Search opportunities<input id="fi-search" type="search" placeholder="Title, keyword, number, ALN"></label>
+          <label>Opportunity status<select id="fi-status-filter"><option value="">Posted and forecasted</option><option value="posted">Posted</option><option value="forecasted">Forecasted</option><option value="upcoming">Posted, deadline today or later / no date</option></select></label>
+          <label>Agency<input type="search" id="fi-agency" list="fi-agency-list" placeholder="Search agency name or code"><datalist id="fi-agency-list"></datalist></label>
+          <label>Applicant category<select id="fi-applicant"><option value="">All applicant types</option></select></label>
+          <label>Funding activity<select id="fi-category"><option value="">All activities</option></select></label>
+          <label>Funding instrument<select id="fi-instrument"><option value="">All instruments</option><option value="G">Grant</option><option value="CA">Cooperative agreement</option><option value="O">Other</option></select></label>
+          <label>Minimum stated award ceiling ($)<input id="fi-min" type="number" min="0" step="1" placeholder="Any amount"></label>
+          <label>Deadline on or before<input id="fi-deadline" type="date"></label>
+          <label>Sort results<select id="fi-sort"><option value="deadline">Deadline, soonest first</option><option value="new">Posting date, newest first</option><option value="amount">Stated ceiling, highest first</option><option value="title">Title A–Z</option></select></label>
+        </div>
+        <p class="ec-note">National assistance opportunity catalog; procurement-only listings are excluded. Selecting a county below changes historical and community evidence, not eligibility for national opportunities. Verify the official announcement and dates, especially forecasts and undated listings. A $0 published ceiling does not establish a usable award amount.</p>
+        <p id="fi-opp-note" class="ec-note" role="status"></p><div class="ec-table-wrap fi-scroll" tabindex="0"><table id="fi-opp-table"></table></div>
+        <div class="fi-pagination"><button id="fi-prev">Previous</button><span id="fi-page" role="status"></span><button id="fi-next">Next</button></div>
+        <div class="fi-detail" id="fi-detail"><h3>Review an opportunity</h3><p>Choose Review on a result to see eligibility, funding and official announcement details.</p></div>
+      </section>
+      <section class="ec-panel" id="fi-geography">
+        <div class="ec-heading"><div><h2>Geographic funding landscape</h2><p class="ec-muted" id="fi-history-vintage"></p></div><button id="fi-export-geo">Export geographic CSV</button></div>
+        <div class="ec-filter-grid">
+          <label>State or district<select id="fi-state"></select></label><label>Find geography<input id="fi-geo-search" type="search" placeholder="County or FIPS"></label><label>Selected geography<select id="fi-county"></select></label>
+          <label>Funding location basis<select id="fi-scope"><option value="place_of_performance">Place of performance</option><option value="recipient_location">Recipient location</option></select></label><label>Fiscal year<select id="fi-year"></select></label>
+        </div>
+        <p class="ec-note" id="fi-geo-note" role="status"></p>
+        <div id="fi-geo-metrics" class="ec-metrics"></div><div id="fi-geo-table" class="ec-table-wrap" tabindex="0"></div>
+        <h3>Community context</h3><div id="fi-context" class="ec-metrics"></div>
+        <p class="ec-note">Community indicators describe residents, not eligibility or need demonstrated by an individual applicant. ACS 2020–2024 five-year estimates; unemployment is the ACS civilian labor force estimate, not BLS monthly unemployment. <a href="{{ '/community/' | relative_url }}">Community</a> · <a href="{{ '/economic/' | relative_url }}">Economic</a> · <a href="{{ '/education/' | relative_url }}">Education</a> · <a href="{{ '/workforce/' | relative_url }}">Workforce</a> · <a href="{{ '/business-location/' | relative_url }}">Business location</a></p>
+      </section>
+      <section class="ec-panel" id="fi-alignment">
+        <div class="ec-heading"><div><h2>Funding eligibility and alignment</h2><p class="ec-muted">Screen the reviewed opportunity against your organization and priorities. This is not an eligibility determination or award probability.</p></div><button id="fi-export-score">Export alignment CSV</button></div>
+        <div id="fi-score-opportunity" class="fi-detail"></div>
+        <div class="ec-filter-grid">
+          <label>Organization type<select id="fi-org"><option value="">Not selected</option></select></label>
+          <label>Strategic funding priority<select id="fi-priority"><option value="">Not selected</option></select></label>
+          <label>Requested award amount ($)<input id="fi-request" type="number" min="1" placeholder="Optional"></label>
+          <label>Geographic restriction verified?<select id="fi-geo-check"><option value="">Not reviewed</option><option value="1">Location qualifies per notice</option><option value="0">Location does not qualify</option></select></label>
+          <label>Community need documented?<select id="fi-need"><option value="">Not reviewed</option><option value="1">Relevant need documented</option><option value="0">No relevant need documented</option></select></label>
+          <label>Application readiness<select id="fi-ready"><option value="">Not reviewed</option><option value="1">Ready</option><option value="0.5">Partially ready</option><option value="0">Not ready</option></select></label>
+          <label>Other mandatory requirements verified?<select id="fi-other"><option value="">Not reviewed</option><option value="1">Confirmed in official notice</option><option value="0">Does not meet a requirement</option></select></label>
+        </div>
+        <p class="ec-note">Review matching funds, notice-specific restrictions, permitted activities, deadlines and registrations in the full announcement. Changing opportunity or geography resets notice-specific reviews. Unknown factors are excluded and shown as incomplete evidence.</p>
+        <div class="ec-heading"><h3>Customize scoring weights</h3><button id="fi-reset-weights">Reset weights</button></div><div id="fi-weights" class="ec-filter-grid"></div>
+        <div id="fi-score-result" role="status" class="fi-score"></div><div id="fi-score-table" class="ec-table-wrap" tabindex="0"></div>
+      </section>
+      <section class="ec-panel" id="fi-history">
+        <div class="ec-heading"><div><h2>Historical funding analysis</h2><p class="ec-muted">Completed fiscal years, net prime grant and cooperative agreement obligations, nominal dollars.</p></div><button id="fi-export-trend">Export trend CSV</button></div>
+        <p id="fi-trend-scope" class="ec-note"></p><div id="fi-trend" class="ec-bars"></div><div id="fi-trend-table" class="ec-table-wrap" tabindex="0"></div>
+        <h3>Detailed funding and recipients</h3><p class="ec-muted">Optional live USAspending query for the selected geography, location basis and fiscal year. These filters apply only to live detail, not the snapshot totals above.</p>
+        <div class="ec-filter-grid"><label>Awarding department (exact name, optional)<input id="fi-history-agency" list="fi-history-agencies" type="search" placeholder="Department of Education"><datalist id="fi-history-agencies"><option>Department of Education</option><option>Department of Health and Human Services</option><option>Department of Transportation</option><option>Department of Housing and Urban Development</option><option>Department of Agriculture</option><option>Department of Commerce</option><option>Department of Labor</option></datalist></label><label>Assistance Listing Number (optional)<input id="fi-history-aln" type="search" pattern="[0-9]{2}\.[0-9A-Z]{3}" placeholder="84.010"></label><label>Recipient type<select id="fi-recipient-type"><option value="">All reported recipient types</option><option value="regional_and_state_government">Regional and state government</option><option value="local_government">Local government</option><option value="nonprofit">Nonprofit</option><option value="higher_education">Higher education</option><option value="public_institution_of_higher_education">Public higher education</option><option value="private_institution_of_higher_education">Private higher education</option><option value="small_business">Small business</option><option value="business">Business</option><option value="indian_native_american_tribal_government">Tribal government</option><option value="individuals">Individuals</option></select></label></div>
+        <div class="fi-actions"><button id="fi-live">Load detailed funding</button><button id="fi-export-live" disabled>Export detailed CSV</button></div><p id="fi-live-status" class="ec-note" role="status">No live query requested.</p><div id="fi-live-result"></div>
+      </section>
+      <section class="ec-panel" id="fi-programs">
+        <div class="ec-heading"><div><h2>Funding agency and program explorer</h2><p class="ec-muted">Explore the USAspending Assistance Listing Number (ALN, formerly CFDA) reference catalog, joined to current Grants.gov opportunity counts by exact ALN. The agency index covers current opportunities. Historical detail shows agency and program obligations.</p></div><button id="fi-export-programs">Export program index CSV</button></div>
+        <div class="ec-filter-grid"><label>Search agency or ALN<input id="fi-program-search" type="search" placeholder="84.010 or Education"></label><label>Index type<select id="fi-program-type"><option value="aln">Assistance listings</option><option value="agency">Opportunity agencies</option></select></label></div><p id="fi-program-note" class="ec-note" role="status"></p><div class="ec-table-wrap" tabindex="0"><table id="fi-program-table"></table></div><div class="fi-pagination"><button id="fi-program-prev">Previous</button><span id="fi-program-page"></span><button id="fi-program-next">Next</button></div>
+        <p class="ec-note">The USAspending reference includes historical listings and is not a determination of current SAM.gov status. For program descriptions, restrictions, current status and full eligibility, look up the ALN in <a href="https://sam.gov/search/?index=al" target="_blank" rel="noopener">SAM.gov Assistance Listings</a>. Its bulk API requires an account key, which is not exposed in this public site.</p>
+      </section>
+      <section class="ec-panel" id="fi-calendar">
+        <div class="ec-heading"><div><h2>Funding calendar</h2><p class="ec-muted">Calendar follows the opportunity filters. Forecast dates remain estimates; missing deadlines are listed separately.</p></div><button id="fi-export-calendar">Export calendar CSV</button></div>
+        <div class="ec-filter-grid"><label>Upcoming window<select id="fi-window"><option value="30">Next 30 days</option><option value="90" selected>Next 90 days</option><option value="180">Next 180 days</option><option value="365">Next year</option><option value="all">All future dates</option></select></label></div><p id="fi-calendar-note" class="ec-note" role="status"></p><div class="ec-table-wrap" tabindex="0"><table id="fi-calendar-table"></table></div><div class="fi-pagination"><button id="fi-cal-prev">Previous</button><span id="fi-cal-page"></span><button id="fi-cal-next">Next</button></div>
+      </section>
+      <section class="ec-panel" id="fi-report">
+        <div class="ec-heading"><div><h2>Strategic funding report</h2><p class="ec-muted">Download selected geography, historical evidence, community context, matching opportunities and reviewed alignment.</p></div><div class="fi-actions"><button id="fi-export-report">Download report CSV</button><button id="fi-print">Print / save PDF</button></div></div>
+        <div id="fi-report-summary"></div>
+      </section>
+    </div>
+    <section class="ec-panel" id="fi-sources"><h2>Sources &amp; methodology</h2>
+      <ul><li><a href="https://www.grants.gov/xml-extract">Grants.gov daily v2 XML extract</a> and <a href="https://www.grants.gov/api/common/search2">public Search2 API</a>. Active and forecasted IDs come from Search2, joined to XML by opportunity ID and record type. Grants.gov can change between refreshes; verify the live announcement. Unmatched details are unavailable. Source-coded applicants and categories are not complete eligibility determinations.</li>
+      <li><a href="https://www.usaspending.gov/">USAspending.gov</a> public <a href="https://api.usaspending.gov/docs/endpoints">API</a>, award types 02, 03, 04, 05, F001 and F002. Transactions grouped by fiscal year and source place of performance or recipient location, matched on exact county FIPS and state codes. Net obligations include deobligations; they are not outlays, cash received, grant counts or total multi-year awards. State and national totals are source-reported, not county sums. Domestic national location includes source-reported U.S. locations, potentially territories; county catalog covers 50 states and D.C. Missing data are not zero. Recent fiscal-year records remain subject to agency reporting and revisions. Historical geography boundaries can differ; unmatched codes are not remapped. Live award-amount rows are whole award values, not annual transaction obligations.</li>
+      <li><a href="https://open.gsa.gov/api/assistance-listings-api/">SAM.gov Assistance Listings API</a> requires a personal or system key. The linked ALN index uses the <a href="https://api.usaspending.gov/api/v2/references/assistance_listing/">USAspending reference API</a> and Grants.gov opportunity IDs; it is not a full SAM.gov mirror.</li>
+      <li><a href="{{ '/economic/' | relative_url }}">Economic Intelligence shared catalog and ACS</a>, 2020–2024 five-year estimates: population B01003, median household income B19013, poverty B17001, labor force B23025 and education B15003. Derived rates divide corresponding published estimates; derived margins of error are not calculated.</li></ul>
+      <p>Public source data with attribution; no paid APIs, login, private data or government endorsement. Snapshot refresh targets: opportunities daily, historical obligations weekly, shared community indicators upon official release. Live detail requests selected geographic filters directly from USAspending. <a href="data/opportunities.json.gz">Opportunity data bundle</a> · <a href="data/history.json.gz">Historical data bundle</a> · <a href="data/programs.json.gz">Program reference bundle</a>. Report actual snapshot timestamps, not scheduled refresh dates.</p>
+    </section>
+    <p class="ec-footer">Funding Intelligence · Development review v1.0 · Advanced Bytes Intelligence Lab</p>
+  </div>
+</div>
